@@ -1,0 +1,6 @@
+{
+  "name": "CRAA - Centre de Recherche en Agro-Alimentaire",
+  "description": "Portail institutionnel du Centre de Recherche en Agro-Alimentaire (CRAA - Lubumbashi, RDC) : Laboratoires de pointe, analyses microbiologiques et physico-chimiques, recherche et innovation agro-industrielle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
