@@ -31,8 +31,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAnalysisModal, onOpenBroch
     { name: t.nav.research, href: '#recherche' },
     { name: t.nav.news, href: '#news' },
     { name: t.nav.media, href: '#medias' },
+    { name: 'Partenaires', href: '#partenaires' },
     { name: t.nav.social, href: '#flux-social' },
-    { name: t.nav.quotes, href: '#citations' },
     { name: t.nav.contact, href: '#contact' },
   ];
 

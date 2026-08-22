@@ -13,13 +13,17 @@ import {
   Filter,
   Microscope,
   FileCheck,
-  ChevronRight
+  ChevronRight,
+  Download,
+  Printer,
 } from 'lucide-react';
 import { NewsArticle } from '../types';
 import { CRAA_NEWS } from '../data/craaData';
 import { useLanguage } from '../context/LanguageContext';
 import { Breadcrumbs } from './Breadcrumbs';
 import { useSeo } from '../hooks/useSeo';
+import { useToast } from '../context/ToastContext';
+import { generateArticlePdf } from '../utils/pdfGenerator';
 
 interface NewsSectionProps {
   onOpenAnalysisModal?: () => void;
@@ -27,6 +31,7 @@ interface NewsSectionProps {
 
 export const NewsSection: React.FC<NewsSectionProps> = ({ onOpenAnalysisModal }) => {
   const { t, language } = useLanguage();
+  const { toast } = useToast();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedArticle, setSelectedArticle] = useState<NewsArticle | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
@@ -309,14 +314,47 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ onOpenAnalysisModal })
               </div>
 
               {/* Footer Modal Actions */}
-              <div className="p-4 sm:p-5 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                <button
-                  onClick={() => handleShare(selectedArticle)}
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-900 dark:hover:text-amber-400 transition-colors cursor-pointer"
-                >
-                  <Share2 className="w-4 h-4" />
-                  <span>{copiedLink ? t.news.copied : t.news.shareBtn}</span>
-                </button>
+              <div className="p-4 sm:p-5 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => handleShare(selectedArticle)}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-900 dark:hover:text-amber-400 transition-colors cursor-pointer px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800"
+                  >
+                    <Share2 className="w-3.5 h-3.5" />
+                    <span>{copiedLink ? t.news.copied : t.news.shareBtn}</span>
+                  </button>
+
+                  <button
+                    id="news-pdf-btn"
+                    onClick={() => {
+                      generateArticlePdf(selectedArticle);
+                      toast.download(
+                        selectedArticle.title,
+                        language === 'en'
+                          ? 'Scientific publication downloaded in official PDF format.'
+                          : 'L’article a été généré et téléchargé en PDF institutionnel.'
+                      );
+                    }}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-emerald-900 dark:hover:text-amber-400 transition-colors cursor-pointer px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    title="Télécharger l'article au format PDF"
+                  >
+                    <Download className="w-3.5 h-3.5 text-emerald-700 dark:text-amber-400" />
+                    <span>PDF</span>
+                  </button>
+
+                  <button
+                    id="news-print-btn"
+                    onClick={() => {
+                      toast.info('Impression', 'Préparation de l’article pour impression...');
+                      setTimeout(() => window.print(), 200);
+                    }}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-emerald-900 dark:hover:text-amber-400 transition-colors cursor-pointer px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    title="Imprimer l'article"
+                  >
+                    <Printer className="w-3.5 h-3.5 text-slate-500" />
+                    <span>Imprimer</span>
+                  </button>
+                </div>
 
                 <div className="flex items-center gap-2">
                   {onOpenAnalysisModal && (

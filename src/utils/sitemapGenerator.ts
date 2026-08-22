@@ -64,6 +64,14 @@ export function getDynamicSitemapEntries(): SitemapEntry[] {
       category: 'Médias',
     },
     {
+      url: `${baseUrl}/#partenaires`,
+      lastMod: today,
+      changeFreq: 'monthly',
+      priority: 0.75,
+      title: 'Partenaires Institutionnels, Tutelle ESURSI & OCC',
+      category: 'Partenariats',
+    },
+    {
       url: `${baseUrl}/#flux-social`,
       lastMod: today,
       changeFreq: 'daily',

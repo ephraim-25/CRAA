@@ -23,9 +23,11 @@ import { MediaModal } from './components/MediaModal';
 import { PricingModal } from './components/PricingModal';
 import { BrochureModal } from './components/BrochureModal';
 import { DynamicSitemapModal } from './components/DynamicSitemapModal';
+import { PartnersSection } from './components/PartnersSection';
 import { Footer } from './components/Footer';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { ToastProvider } from './context/ToastContext';
 import { Laboratory, MediaItem } from './types';
 import { useSeo } from './hooks/useSeo';
 
@@ -46,7 +48,9 @@ export default function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
-        <AppContent />
+        <ToastProvider>
+          <AppContent />
+        </ToastProvider>
       </LanguageProvider>
     </ThemeProvider>
   );
@@ -213,7 +217,10 @@ function AppContent() {
           <MediaSection onSelectMedia={handleSelectMedia} />
         </motion.div>
 
-        {/* 9. Widget Flux Social Officiel CRAA (En direct du Siège de Lubumbashi) */}
+        {/* 9. Section Nos Partenaires Institutionnels (Carrousel de logos, niveaux de gris au repos, couleur au survol) */}
+        <PartnersSection />
+
+        {/* 10. Widget Flux Social Officiel CRAA (En direct du Siège de Lubumbashi) */}
         <motion.div
           initial="hidden"
           whileInView="visible"

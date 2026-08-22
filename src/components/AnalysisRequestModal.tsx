@@ -15,9 +15,14 @@ import {
   Check,
   Info,
   Sparkles,
+  Download,
+  Printer,
+  FileText,
 } from 'lucide-react';
 import { AnalysisRequestFormData } from '../types';
 import { useLanguage } from '../context/LanguageContext';
+import { useToast } from '../context/ToastContext';
+import { generateAnalysisReceiptPdf } from '../utils/pdfGenerator';
 
 interface AnalysisRequestModalProps {
   isOpen: boolean;
@@ -36,6 +41,7 @@ const AVAILABLE_ANALYSES = [
 
 export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOpen, onClose }) => {
   const { language } = useLanguage();
+  const { toast } = useToast();
   const [formData, setFormData] = useState<AnalysisRequestFormData>({
     organizationName: '',
     contactPerson: '',
@@ -53,6 +59,7 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitAttempted, setSubmitAttempted] = useState(false);
+  const [generatedRef, setGeneratedRef] = useState<string>('');
 
   if (!isOpen) return null;
 
@@ -159,8 +166,46 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
     });
 
     if (isValid) {
+      const refNumber = `CRAA-REC-${Math.floor(100000 + Math.random() * 900000)}`;
+      setGeneratedRef(refNumber);
       setIsSubmitted(true);
+
+      toast.success(
+        language === 'en' ? 'Analysis Request Submitted!' : 'Demande d’Analyse Transmise !',
+        language === 'en'
+          ? `File registered under reference ${refNumber}. Confirmation sent to ${formData.email}.`
+          : `Votre dossier a été enregistré sous la référence ${refNumber}. Un accusé de réception a été préparé.`
+      );
+    } else {
+      toast.error(
+        language === 'en' ? 'Form Incomplete' : 'Formulaire Incomplet',
+        language === 'en'
+          ? 'Please correct the highlighted fields before submitting.'
+          : 'Veuillez renseigner tous les champs obligatoires avant de soumettre.'
+      );
     }
+  };
+
+  const handleDownloadReceipt = () => {
+    try {
+      generateAnalysisReceiptPdf(formData, generatedRef || 'CRAA-REC-001');
+      toast.download(
+        language === 'en' ? 'Deposit Receipt (PDF)' : 'Récépissé de Pré-Dépôt (PDF)',
+        language === 'en'
+          ? 'Official pre-deposit PDF voucher downloaded.'
+          : 'Le bordereau officiel de pré-dépôt a été généré et téléchargé en PDF.'
+      );
+    } catch (err) {
+      console.error(err);
+      toast.error(
+        language === 'en' ? 'Error Generating Receipt' : 'Erreur de génération',
+        language === 'en' ? 'Failed to produce PDF receipt.' : 'Impossible de générer le fichier PDF.'
+      );
+    }
+  };
+
+  const handlePrint = () => {
+    window.print();
   };
 
   return (
@@ -237,12 +282,14 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
                 {language === 'en'
                   ? 'Your pre-deposit folder has been registered under reference '
                   : 'Votre dossier de pré-dépôt a été enregistré sous la référence '}
-                <strong className="text-emerald-700 dark:text-amber-400">
-                  CRAA-REC-{Math.floor(100000 + Math.random() * 900000)}
+                <strong className="text-emerald-700 dark:text-amber-400 font-mono text-base block mt-1">
+                  {generatedRef || 'CRAA-REC-2026-042'}
                 </strong>
-                {language === 'en'
-                  ? '. The CRAA technical secretariat will contact you within 24 business hours for sample reception.'
-                  : '. Le secrétariat technique du CRAA vous contactera sous 24h ouvrées pour la réception des échantillons.'}
+                <span className="block mt-1">
+                  {language === 'en'
+                    ? 'The CRAA technical secretariat will contact you within 24 business hours for sample reception.'
+                    : 'Le secrétariat technique du CRAA vous contactera sous 24h ouvrées pour la réception des échantillons.'}
+                </span>
               </p>
               
               <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-left space-y-2">
@@ -261,17 +308,38 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
                 </div>
               </div>
 
-              <button
-                id="close-success-btn"
-                onClick={() => {
-                  setIsSubmitted(false);
-                  setSubmitAttempted(false);
-                  onClose();
-                }}
-                className="bg-emerald-800 hover:bg-emerald-900 dark:bg-amber-400 dark:hover:bg-amber-300 dark:text-emerald-950 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition-colors cursor-pointer shadow-md"
-              >
-                {language === 'en' ? 'Close Window' : 'Fermer la fenêtre'}
-              </button>
+              {/* PDF Voucher Download & Actions */}
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button
+                  id="download-receipt-pdf-btn"
+                  onClick={handleDownloadReceipt}
+                  className="w-full sm:w-auto flex items-center justify-center space-x-2 bg-emerald-800 hover:bg-emerald-900 dark:bg-amber-400 dark:hover:bg-amber-300 dark:text-emerald-950 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition-all shadow-md cursor-pointer"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>{language === 'en' ? 'Download PDF Receipt Voucher' : 'Télécharger le Récépissé (PDF)'}</span>
+                </button>
+
+                <button
+                  id="print-receipt-btn"
+                  onClick={handlePrint}
+                  className="w-full sm:w-auto flex items-center justify-center space-x-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold px-4 py-2.5 rounded-xl text-xs transition-colors cursor-pointer border border-slate-300 dark:border-slate-700"
+                >
+                  <Printer className="w-4 h-4" />
+                  <span>{language === 'en' ? 'Print' : 'Imprimer'}</span>
+                </button>
+
+                <button
+                  id="close-success-btn"
+                  onClick={() => {
+                    setIsSubmitted(false);
+                    setSubmitAttempted(false);
+                    onClose();
+                  }}
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer"
+                >
+                  {language === 'en' ? 'Close' : 'Fermer'}
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6" noValidate>

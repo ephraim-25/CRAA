@@ -17,6 +17,8 @@ import {
   Printer
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useToast } from '../context/ToastContext';
+import { generateBrochurePdf } from '../utils/pdfGenerator';
 
 interface BrochureModalProps {
   isOpen: boolean;
@@ -30,6 +32,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
   onOpenAnalysisModal,
 }) => {
   const { t, language } = useLanguage();
+  const { toast } = useToast();
   const [activeTab, setActiveTab] = useState<'overview' | 'labs' | 'pricing' | 'protocol'>('overview');
   const [isDownloading, setIsDownloading] = useState(false);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
@@ -39,92 +42,40 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
   const handleDownloadPDF = () => {
     setIsDownloading(true);
 
-    // Build institutional brochure summary text as a downloadable structured PDF / text blob
-    const brochureContent = `
-================================================================================
-                    RÉPUBLIQUE DÉMOCRATIQUE DU CONGO
-                      MINISTÈRE DE L'ESURSI
-       CENTRE DE RECHERCHE EN AGRO-ALIMENTAIRE (CRAA - RDC)
-================================================================================
+    try {
+      // Real vector PDF generation via jsPDF
+      setTimeout(() => {
+        generateBrochurePdf();
+        setIsDownloading(false);
+        setDownloadSuccess(true);
 
-DOCUMENT OFFICIEL : BROCHURE INSTITUTIONNELLE & GUIDE DES SERVICES 2026
-Site web : https://craa-rdc.org | Contact : contact@craa-rdc.org
-Siège : Avenue du CRAA, Lubumbashi (Haut-Katanga) / Bureau de liaison : Kinshasa
-Téléphone : +243 81 234 5678 / +243 99 700 0000
+        toast.download(
+          language === 'en' ? 'Official CRAA Brochure (PDF)' : 'Brochure Officielle CRAA (PDF)',
+          language === 'en'
+            ? 'The 2026 Institutional Service Guide PDF has been generated and downloaded successfully.'
+            : 'Le guide officiel des services et tarifs 2026 a été téléchargé avec succès au format PDF.'
+        );
 
---------------------------------------------------------------------------------
-1. MISSION INSTITUTIONNELLE & TUTELLE
---------------------------------------------------------------------------------
-Établissement public scientifique sous la tutelle du Ministère de l'ESURSI
-(Enseignement Supérieur, Universitaire, Recherche Scientifique et Innovation).
-
-Le CRAA est le centre national de référence pour :
-- Le contrôle de la qualité sanitaire et nutritionnelle des aliments
-- L'appui technique et la certification des PME, minoteries et coopératives
-- La recherche appliquée pour la substitution des importations (Manioc HQCF, Maïs, Soja)
-- La valorisation de la recherche universitaire et le transfert technologique
-
-Directeur Général : Professeur Olivier BOMOLO
-
---------------------------------------------------------------------------------
-2. NOS 4 PLATEFORMES ANALYTIQUES DE POINTE
---------------------------------------------------------------------------------
-A) LABORATOIRE DE MICROBIOLOGIE ALIMENTAIRE
-   - Détection des pathogènes (Salmonella spp., Listeria, E. coli, Staphylocoques)
-   - Dénombrement flore totale, levures et moisissures
-   - Contrôle de stérilité des conserves et jus
-   - Validation DLC / DLUO
-
-B) LABORATOIRE DE PHYSICO-CHIMIE & NUTRITION
-   - Profil nutritionnel (Protéines Kjeldahl, Matières grasses Soxhlet, Glucides)
-   - Humidité, cendres totales, acidité titrable, pH
-   - Dosage des métaux lourds par Spectrométrie d'Absorption Atomique (Pb, Cd, As, Hg)
-   - Détection des mycotoxines et aflatoxines par HPLC
-
-C) PÔLE R&D & FORMULATION ALIMENTAIRE
-   - Formulation de farines panifiables au manioc (HQCF) et céréales locales
-   - Conception de farines infantiles fortifiées (CRAA-Nutri+)
-   - Unité pilote de panification et analyse sensorielle normalisée
-
-D) DÉPARTEMENT CERTIFICATION & AUDIT QUALITÉ
-   - Délivrance de Bulletins Officiels d'Analyse CRAA
-   - Audit d'usines et mise en place des protocoles HACCP
-   - Accompagnement à l'homologation OCC et labels d'exportation SADC
-
---------------------------------------------------------------------------------
-3. PROTOCOLE DE SOUMISSION DES ÉCHANTILLONS
---------------------------------------------------------------------------------
-- Quantité minimale : 500g pour les solides / farines, 1L pour les liquides / eaux
-- Conditionnement : Récipients hermétiques, étanches et étiquetés avec date et lot
-- Délais standards : 3 à 5 jours ouvrés (Microbiologie), 5 à 7 jours (Physico-chimie)
-- Option Express disponible : Traitement prioritaire en 48h
-
---------------------------------------------------------------------------------
-© 2026 CRAA RDC — Établissement sous tutelle du Ministère de l'ESURSI.
-Tous droits réservés.
-================================================================================
-`;
-
-    // Trigger download
-    setTimeout(() => {
-      const blob = new Blob([brochureContent], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `Brochure_Institutionnelle_CRAA_RDC_2026.txt`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-
+        setTimeout(() => setDownloadSuccess(false), 4000);
+      }, 600);
+    } catch (err) {
+      console.error('PDF generation error:', err);
       setIsDownloading(false);
-      setDownloadSuccess(true);
-      setTimeout(() => setDownloadSuccess(false), 4000);
-    }, 900);
+      toast.error(
+        language === 'en' ? 'Download Error' : 'Erreur de téléchargement',
+        language === 'en' ? 'Unable to generate PDF document.' : 'Impossible de générer le document PDF.'
+      );
+    }
   };
 
   const handlePrint = () => {
-    window.print();
+    toast.info(
+      language === 'en' ? 'Preparing Print Layout' : 'Impression en cours',
+      language === 'en' ? 'Formatting document for official print layout...' : 'Mise en page optimisée pour document officiel...'
+    );
+    setTimeout(() => {
+      window.print();
+    }, 200);
   };
 
   return (
@@ -366,6 +317,16 @@ Tous droits réservés.
             </div>
 
             <div className="flex items-center gap-2.5 w-full sm:w-auto">
+              <button
+                id="brochure-print-btn"
+                onClick={handlePrint}
+                className="px-3.5 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer flex items-center gap-1.5"
+                title="Imprimer cette brochure"
+              >
+                <Printer className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" />
+                <span className="hidden sm:inline">Imprimer</span>
+              </button>
+
               {onOpenAnalysisModal && (
                 <button
                   onClick={() => {

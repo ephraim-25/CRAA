@@ -111,6 +111,21 @@ export interface SocialPost {
   url: string;
 }
 
+export interface Partner {
+  id: string;
+  name: string;
+  acronym: string;
+  category: 'tutelle' | 'international' | 'academic' | 'industry';
+  categoryLabel: string;
+  categoryLabelEn: string;
+  description: string;
+  descriptionEn: string;
+  logo: string;
+  website?: string;
+  partnershipScope: string;
+  partnershipScopeEn: string;
+}
+
 export interface AnalysisRequestFormData {
   organizationName: string;
   contactPerson: string;

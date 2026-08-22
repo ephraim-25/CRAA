@@ -17,10 +17,14 @@ import {
   Tv,
   Film,
   RotateCcw,
+  Printer,
+  FileText,
 } from 'lucide-react';
 import { MediaItem } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { useSeo } from '../hooks/useSeo';
+import { useToast } from '../context/ToastContext';
+import { generateArticlePdf } from '../utils/pdfGenerator';
 
 interface MediaModalProps {
   media: MediaItem | null;
@@ -29,6 +33,7 @@ interface MediaModalProps {
 
 export const MediaModal: React.FC<MediaModalProps> = ({ media, onClose }) => {
   const { language } = useLanguage();
+  const { toast } = useToast();
   const [copied, setCopied] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -278,6 +283,18 @@ export const MediaModal: React.FC<MediaModalProps> = ({ media, onClose }) => {
               </button>
 
               <button
+                id="media-print-btn"
+                onClick={() => {
+                  toast.info(language === 'en' ? 'Print Sheet' : 'Fiche Média', language === 'en' ? 'Preparing print layout...' : 'Préparation de la mise en page...');
+                  setTimeout(() => window.print(), 200);
+                }}
+                className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer transition-colors"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                <span>{language === 'en' ? 'Print' : 'Imprimer'}</span>
+              </button>
+
+              <button
                 onClick={toggleFullscreen}
                 className="text-xs font-semibold text-emerald-800 dark:text-amber-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg border border-emerald-200 dark:border-emerald-800 cursor-pointer transition-colors"
               >
@@ -288,17 +305,38 @@ export const MediaModal: React.FC<MediaModalProps> = ({ media, onClose }) => {
 
             <div className="flex items-center space-x-2">
               {media.type === 'bulletin' ? (
-                <a
-                  href="#download"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    alert(`Téléchargement de "${media.title}" en cours...`);
+                <button
+                  id="download-media-pdf-btn"
+                  onClick={() => {
+                    generateArticlePdf({
+                      id: media.id,
+                      title: media.title,
+                      titleEn: media.title,
+                      summary: media.description,
+                      summaryEn: media.description,
+                      date: media.date,
+                      dateEn: media.date,
+                      category: media.category,
+                      categoryEn: media.category,
+                      readTime: '4 min',
+                      readTimeEn: '4 min',
+                      image: media.thumbnail,
+                      author: 'Direction Scientifique CRAA',
+                      tags: ['Recherche', 'Normes', 'RDC'],
+                      tagsEn: ['Research', 'Standards', 'DRC'],
+                      content: [media.description, 'Ce document officiel du Centre de Recherche en Agro-Alimentaire (CRAA) résume les conclusions scientifiques et recommandations techniques relatives aux essais menés.'],
+                      contentEn: [media.description, 'This official document from CRAA summarizes scientific conclusions and technical guidelines regarding tests conducted.'],
+                    });
+                    toast.download(
+                      media.title,
+                      language === 'en' ? 'PDF publication successfully downloaded.' : 'La publication a été téléchargée avec succès au format PDF.'
+                    );
                   }}
                   className="bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs sm:text-sm font-bold px-5 py-2 rounded-xl transition-all inline-flex items-center space-x-2 shadow-sm cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   <span>{language === 'en' ? 'Download PDF' : 'Télécharger le PDF'} ({media.fileSize})</span>
-                </a>
+                </button>
               ) : (
                 <a
                   href="https://youtube.com"
