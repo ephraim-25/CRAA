@@ -10,16 +10,21 @@ export interface Translations {
     location: string;
     langFr: string;
     langEn: string;
+    themeLight: string;
+    themeDark: string;
   };
   nav: {
     home: string;
     about: string;
     labs: string;
     research: string;
+    news: string;
     media: string;
+    social: string;
     quotes: string;
     contact: string;
     requestAnalysis: string;
+    downloadBrochure: string;
     searchPlaceholder: string;
   };
   hero: {
@@ -60,6 +65,10 @@ export interface Translations {
     p1: string;
     p2: string;
     p3: string;
+    pillar1: string;
+    pillar2: string;
+    pillar3: string;
+    pillar4: string;
     btnPublications: string;
     btnContact: string;
   };
@@ -76,6 +85,7 @@ export interface Translations {
     bannerTitle: string;
     bannerDesc: string;
     bannerBtn: string;
+    hoverHint: string;
   };
   research: {
     badge: string;
@@ -84,6 +94,24 @@ export interface Translations {
     impactLabel: string;
     innovationsLabel: string;
     partnersLabel: string;
+  };
+  news: {
+    badge: string;
+    title: string;
+    desc: string;
+    readMore: string;
+    publishedOn: string;
+    filterAll: string;
+    filterRD: string;
+    filterEquipment: string;
+    filterPartnership: string;
+    filterSafety: string;
+    modalTitle: string;
+    keyPoints: string;
+    author: string;
+    closeBtn: string;
+    shareBtn: string;
+    copied: string;
   };
   media: {
     badge: string;
@@ -104,10 +132,27 @@ export interface Translations {
   quotes: {
     badge: string;
   };
+  brochure: {
+    badge: string;
+    title: string;
+    desc: string;
+    downloadBtn: string;
+    previewBtn: string;
+    modalTitle: string;
+    pages: string;
+    size: string;
+    format: string;
+    summary: string;
+    successMsg: string;
+    closeBtn: string;
+  };
   footer: {
     aboutTitle: string;
     aboutDesc: string;
     tutelage: string;
+    brochureCtaTitle: string;
+    brochureCtaDesc: string;
+    brochureCtaBtn: string;
     newsletterTitle: string;
     newsletterDesc: string;
     newsletterPlaceholder: string;
@@ -139,16 +184,21 @@ export const translationsData: Record<Language, Translations> = {
       location: 'Lubumbashi & Kinshasa, RDC',
       langFr: 'FR',
       langEn: 'EN',
+      themeLight: 'Mode Clair',
+      themeDark: 'Mode Sombre',
     },
     nav: {
       home: 'Accueil',
       about: 'Mot du DG',
       labs: 'Laboratoires & Analyses',
       research: 'Pôles R&D',
+      news: 'Actualités',
       media: 'Médias & Publications',
+      social: 'Flux Officiel',
       quotes: 'Vision',
       contact: 'Contact',
       requestAnalysis: 'Demande d’Analyse',
+      downloadBrochure: 'Brochure PDF',
       searchPlaceholder: 'Rechercher une analyse, paramètre, labo...',
     },
     hero: {
@@ -189,6 +239,10 @@ export const translationsData: Record<Language, Translations> = {
       p1: 'Le Centre de Recherche en Agro-Alimentaire (CRAA) s’affirme aujourd’hui comme le pilier scientifique incontournable de la souveraineté alimentaire et de l’innovation agro-industrielle en République Démocratique du Congo.',
       p2: 'Pleinement aligné sur les orientations stratégiques du Ministère de l’ESURSI (Enseignement Supérieur, Universitaire, Recherche Scientifique et Innovation) et la vision du Gouvernement, le CRAA mobilise ses laboratoires de pointe et ses chercheurs pour accompagner les minoteries, boulangeries, coopératives agricoles et transformateurs vers la certification et la compétitivité.',
       p3: 'La substitution des importations par des farines locales panifiables (Manioc HQCF, Maïs, Soja), la valorisation des innovations de laboratoire et l’éradication des risques de mycotoxines constituent nos priorités d’action immédiates.',
+      pillar1: 'Analyses accréditées & Contrôle OCC',
+      pillar2: 'Transfert technologique vers les PME',
+      pillar3: 'Valorisation des cultures locales',
+      pillar4: 'Formation continue des cadres techniques',
       btnPublications: 'Voir les Travaux & Publications',
       btnContact: 'Contacter la Direction',
     },
@@ -205,6 +259,7 @@ export const translationsData: Record<Language, Translations> = {
       bannerTitle: 'Besoin d’un bulletin d’analyse certifié pour l’OCC ou l’Export ?',
       bannerDesc: 'Nos ingénieurs vous accompagnent dans le prélèvement, la préparation et la délivrance de certificats officiels reconnus en RDC et dans l’espace SADC.',
       bannerBtn: 'Estimer le coût de mes analyses',
+      hoverHint: 'Cliquez pour explorer les protocoles & équipements',
     },
     research: {
       badge: 'Filières Prioritaires & R&D Appliquée',
@@ -213,6 +268,24 @@ export const translationsData: Record<Language, Translations> = {
       impactLabel: 'Impact Cible & Retombées :',
       innovationsLabel: 'Innovations & Résultats de Recherche Validés :',
       partnersLabel: 'Partenaires et Bénéficiaires :',
+    },
+    news: {
+      badge: 'Actualités & Avancées Scientifiques',
+      title: 'Dernières Avancées & Nouvelles de la Recherche',
+      desc: 'Suivez les percées technologiques de nos chercheurs, les mises en service d’équipements et les partenariats stratégiques du CRAA.',
+      readMore: 'Lire le communiqué complet',
+      publishedOn: 'Publié le',
+      filterAll: 'Toutes les actualités',
+      filterRD: 'R&D & Panification',
+      filterEquipment: 'Équipements & Labs',
+      filterPartnership: 'Tutelle & Partenariats',
+      filterSafety: 'Sécurité Sanitaire',
+      modalTitle: 'Détail de l’Actualité Scientifique',
+      keyPoints: 'Faits saillants & Retombées :',
+      author: 'Auteur / Pôle :',
+      closeBtn: 'Fermer',
+      shareBtn: 'Partager l’article',
+      copied: 'Lien copié dans le presse-papier !',
     },
     media: {
       badge: 'Médias, Chaîne Officielle & Publications',
@@ -233,10 +306,27 @@ export const translationsData: Record<Language, Translations> = {
     quotes: {
       badge: 'Engagements & Citations Stratégiques',
     },
+    brochure: {
+      badge: 'Document Officiel Téléchargeable',
+      title: 'Brochure Institutionnelle & Guide Analytique CRAA',
+      desc: 'Téléchargez le dossier de présentation officiel : nos 4 plateformes d’analyses, équipements de pointe, protocoles d’échantillonnage et grille tarifaire indicative.',
+      downloadBtn: 'Télécharger la Brochure PDF (4.8 Mo)',
+      previewBtn: 'Consulter la Brochure en Ligne',
+      modalTitle: 'Brochure Institutionnelle du CRAA (RDC)',
+      pages: '28 Pages A4 couleur',
+      size: 'Format PDF • 4.8 Mo',
+      format: 'Édition Officielle 2026',
+      summary: 'Dossier complet comprenant le mot du DG, les accréditations ISO 17025 / OCC, les fiches techniques des laboratoires et les procédures de soumission d’échantillons.',
+      successMsg: 'Votre téléchargement a débuté avec succès !',
+      closeBtn: 'Fermer',
+    },
     footer: {
       aboutTitle: 'À propos du CRAA',
       aboutDesc: 'Le Centre de Recherche en Agro-Alimentaire (CRAA) est l’institution scientifique nationale de référence dédiée au contrôle sanitaire, aux analyses de laboratoire, à l’innovation nutritionnelle et à l’appui aux industries agroalimentaires en RD Congo.',
       tutelage: "Sous la tutelle du Ministère de l'ESURSI",
+      brochureCtaTitle: 'Brochure Institutionnelle 2026',
+      brochureCtaDesc: 'Retrouvez toutes nos capacités d’analyses et nos services dans notre brochure officielle imprimable.',
+      brochureCtaBtn: 'Télécharger la Brochure (PDF)',
       newsletterTitle: 'Bulletin d’information & Veille Scientifique',
       newsletterDesc: 'Recevez nos rapports de recherche trimestriels, alertes sanitaires agroalimentaires et invitations aux colloques scientifiques du CRAA.',
       newsletterPlaceholder: 'Entrez votre adresse email professionnelle...',
@@ -266,16 +356,21 @@ export const translationsData: Record<Language, Translations> = {
       location: 'Lubumbashi & Kinshasa, DR Congo',
       langFr: 'FR',
       langEn: 'EN',
+      themeLight: 'Light Mode',
+      themeDark: 'Dark Mode',
     },
     nav: {
       home: 'Home',
       about: 'DG’s Address',
       labs: 'Laboratories & Testing',
       research: 'R&D Programs',
+      news: 'News',
       media: 'Media & Publications',
+      social: 'Official Feed',
       quotes: 'Vision',
       contact: 'Contact',
       requestAnalysis: 'Request an Analysis',
+      downloadBrochure: 'PDF Brochure',
       searchPlaceholder: 'Search for analysis, parameter, lab...',
     },
     hero: {
@@ -316,6 +411,10 @@ export const translationsData: Record<Language, Translations> = {
       p1: 'The Food and Agricultural Research Center (CRAA) stands today as a central scientific pillar for food security, research excellence, and agro-industrial innovation across the Democratic Republic of the Congo.',
       p2: 'In full strategic alignment with the directives of the Ministry of ESURSI (Higher Education, University, Scientific Research and Innovation) and the Government’s vision, CRAA leverages state-of-the-art laboratories and renowned research fellows to empower flour mills, bakeries, agricultural cooperatives, and food processors toward national certification and regional competitiveness.',
       p3: 'Import substitution through local flour formulations (HQCF Cassava, Maize, Soy), university research valorization, and aflatoxin risk eradication represent our foremost priorities.',
+      pillar1: 'Accredited Testing & OCC Compliance',
+      pillar2: 'Technology Transfer to SMEs',
+      pillar3: 'Local Crop Value Creation',
+      pillar4: 'Technical Capacity Building',
       btnPublications: 'View Research & Publications',
       btnContact: 'Contact Executive Office',
     },
@@ -332,6 +431,7 @@ export const translationsData: Record<Language, Translations> = {
       bannerTitle: 'Need a Certified Laboratory Certificate for OCC or Export?',
       bannerDesc: 'Our engineers guide you through sampling, preparation, and official test certificates recognized across DR Congo and the SADC region.',
       bannerBtn: 'Estimate Testing Cost',
+      hoverHint: 'Click to explore test protocols & instrumentation',
     },
     research: {
       badge: 'Priority Sectors & Applied R&D',
@@ -340,6 +440,24 @@ export const translationsData: Record<Language, Translations> = {
       impactLabel: 'Targeted Economic Impact:',
       innovationsLabel: 'Validated Innovations & Research Results:',
       partnersLabel: 'Partners & Beneficiaries:',
+    },
+    news: {
+      badge: 'CRAA News & Scientific Breakthroughs',
+      title: 'Latest Advances & Research News',
+      desc: 'Follow technological breakthroughs from our scientists, laboratory instrumentation commissioning, and strategic CRAA partnerships.',
+      readMore: 'Read Full Press Release',
+      publishedOn: 'Published on',
+      filterAll: 'All News',
+      filterRD: 'R&D & Baking',
+      filterEquipment: 'Equipment & Labs',
+      filterPartnership: 'Oversight & Academia',
+      filterSafety: 'Food Safety',
+      modalTitle: 'Scientific News Details',
+      keyPoints: 'Key Highlights & Outcomes:',
+      author: 'Author / Department:',
+      closeBtn: 'Close',
+      shareBtn: 'Share Article',
+      copied: 'Link copied to clipboard!',
     },
     media: {
       badge: 'Media, Official Channel & Publications',
@@ -360,10 +478,27 @@ export const translationsData: Record<Language, Translations> = {
     quotes: {
       badge: 'Institutional Commitments & Vision',
     },
+    brochure: {
+      badge: 'Downloadable Official Document',
+      title: 'CRAA Institutional Brochure & Analytical Guide',
+      desc: 'Download our official presentation dossier: our 4 analytical platforms, state-of-the-art instruments, sampling guidelines, and standard price sheet.',
+      downloadBtn: 'Download PDF Brochure (4.8 MB)',
+      previewBtn: 'View Brochure Online',
+      modalTitle: 'CRAA Institutional Brochure (DRC)',
+      pages: '28 Pages Full Color A4',
+      size: 'PDF Format • 4.8 MB',
+      format: 'Official 2026 Edition',
+      summary: 'Comprehensive guide including DG address, ISO 17025 / OCC certifications, laboratory fact sheets, and analytical sample submission guidelines.',
+      successMsg: 'Your download has started successfully!',
+      closeBtn: 'Close',
+    },
     footer: {
       aboutTitle: 'About CRAA',
       aboutDesc: 'The Food and Agricultural Research Center (CRAA) is the premier national scientific institution dedicated to food safety testing, laboratory analytics, nutritional innovation, and agri-industry development in DR Congo.',
       tutelage: 'Under the Authority of the Ministry of ESURSI',
+      brochureCtaTitle: '2026 Institutional Brochure',
+      brochureCtaDesc: 'Explore all our testing capabilities, accreditation standards, and services in our printable official brochure.',
+      brochureCtaBtn: 'Download Brochure (PDF)',
       newsletterTitle: 'Scientific Newsletter & Regulatory Watch',
       newsletterDesc: 'Receive our quarterly research bulletins, food safety regulatory alerts, and invitations to CRAA scientific symposiums.',
       newsletterPlaceholder: 'Enter your work email address...',

@@ -13,7 +13,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
   onOpenAnalysisModal,
   onOpenPricingModal,
 }) => {
-  const { language } = useLanguage();
+  const { t, language } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
 
@@ -44,7 +44,38 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
     }
   };
 
-  const slide = CRAA_SLIDES[currentSlide];
+  // Build localized slide data based on the selected language
+  const localizedSlides = [
+    {
+      ...CRAA_SLIDES[0],
+      tag: t.hero.slide1Tag,
+      title: t.hero.slide1Title,
+      subtitle: t.hero.slide1Subtitle,
+      description: t.hero.slide1Desc,
+      primaryBtnText: t.hero.primaryBtn1,
+      secondaryBtnText: t.hero.secondaryBtn1,
+    },
+    {
+      ...CRAA_SLIDES[1],
+      tag: t.hero.slide2Tag,
+      title: t.hero.slide2Title,
+      subtitle: t.hero.slide2Subtitle,
+      description: t.hero.slide2Desc,
+      primaryBtnText: t.hero.primaryBtn2,
+      secondaryBtnText: t.hero.secondaryBtn2,
+    },
+    {
+      ...CRAA_SLIDES[2],
+      tag: t.hero.slide3Tag,
+      title: t.hero.slide3Title,
+      subtitle: t.hero.slide3Subtitle,
+      description: t.hero.slide3Desc,
+      primaryBtnText: t.hero.primaryBtn3,
+      secondaryBtnText: t.hero.secondaryBtn3,
+    },
+  ];
+
+  const slide = localizedSlides[currentSlide];
 
   return (
     <section id="accueil" className="relative bg-emerald-950 text-white overflow-hidden min-h-[620px] lg:min-h-[700px] flex items-center">
@@ -77,7 +108,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 lg:pt-32 pb-24 sm:pb-28 lg:pb-32 w-full">
         <AnimatePresence mode="wait">
           <motion.div
-            key={currentSlide}
+            key={`${currentSlide}-${language}`}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -18 }}
@@ -92,17 +123,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
 
             {/* Main Title with Luxurious Amber-400 Gold accent */}
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.12] tracking-tight text-balance">
-              {slide.title.includes('Alimentaire') ? (
-                <>
-                  {slide.title.replace('Alimentaire', '')} <span className="text-amber-400">Alimentaire</span>
-                </>
-              ) : slide.title.includes('PME') ? (
-                <>
-                  {slide.title.replace('PME', '')} <span className="text-amber-400">PME & Industries</span>
-                </>
-              ) : (
-                slide.title
-              )}
+              {slide.title}
             </h1>
 
             {/* Subtitle */}
@@ -120,7 +141,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
               <button
                 id={`hero-primary-btn-${currentSlide}`}
                 onClick={() => handleAction(slide.primaryBtnAction)}
-                className="inline-flex items-center space-x-2.5 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-semibold px-7 py-3.5 rounded-xl transition-all duration-200 shadow-lg shadow-black/20 hover:shadow-amber-400/10 hover:-translate-y-0.5 cursor-pointer text-sm"
+                className="inline-flex items-center space-x-2.5 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-7 py-3.5 rounded-xl transition-all duration-200 shadow-lg shadow-black/20 hover:shadow-amber-400/10 hover:-translate-y-0.5 cursor-pointer text-sm"
               >
                 <span>{slide.primaryBtnText}</span>
                 <ArrowRight className="w-4 h-4 text-emerald-950" />
@@ -129,7 +150,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
               <button
                 id={`hero-secondary-btn-${currentSlide}`}
                 onClick={() => handleAction(slide.secondaryBtnAction)}
-                className="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-medium px-7 py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 cursor-pointer text-sm"
+                className="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-semibold px-7 py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 cursor-pointer text-sm"
               >
                 <ShieldCheck className="w-4 h-4 text-amber-300" />
                 <span>{slide.secondaryBtnText}</span>
@@ -188,3 +209,4 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
     </section>
   );
 };
+

@@ -70,6 +70,47 @@ export interface QuoteItem {
   image?: string;
 }
 
+export interface NewsArticle {
+  id: string;
+  title: string;
+  titleEn: string;
+  category: string;
+  categoryEn: string;
+  date: string;
+  dateEn: string;
+  readTime: string;
+  readTimeEn: string;
+  summary: string;
+  summaryEn: string;
+  content: string[];
+  contentEn: string[];
+  image: string;
+  author: string;
+  tags: string[];
+  tagsEn: string[];
+  highlight?: boolean;
+}
+
+export interface SocialPost {
+  id: string;
+  platform: 'twitter' | 'linkedin' | 'communique';
+  handle: string;
+  authorName: string;
+  avatar: string;
+  badgeOfficial: boolean;
+  date: string;
+  dateEn: string;
+  content: string;
+  contentEn: string;
+  image?: string;
+  tags: string[];
+  likes: number;
+  reposts: number;
+  comments: number;
+  officialRef?: string;
+  url: string;
+}
+
 export interface AnalysisRequestFormData {
   organizationName: string;
   contactPerson: string;

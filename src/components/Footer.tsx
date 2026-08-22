@@ -1,20 +1,30 @@
 import React, { useState } from 'react';
-import { Wheat, MapPin, Mail, Phone, ArrowRight, ExternalLink, Shield, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { Wheat, MapPin, Mail, Phone, ArrowRight, ExternalLink, Shield, CheckCircle2, AlertCircle, Loader2, FileDown, Download, FileText, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface FooterProps {
   onOpenAnalysisModal: () => void;
+  onOpenBrochureModal?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenAnalysisModal }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenAnalysisModal, onOpenBrochureModal }) => {
   const { t } = useLanguage();
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [isQuickDownloading, setIsQuickDownloading] = useState(false);
 
   const validateEmail = (email: string) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+  };
+
+  const handleQuickDownloadPDF = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (onOpenBrochureModal) {
+      onOpenBrochureModal();
+      return;
+    }
   };
 
   const handleNewsletter = (e: React.FormEvent) => {
@@ -51,15 +61,47 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAnalysisModal }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className="bg-[#0f382c] text-slate-300 pt-16 pb-8 border-t border-emerald-900 relative"
+      className="bg-[#0b2b22] dark:bg-slate-950 text-slate-300 pt-16 pb-8 border-t border-emerald-900 dark:border-slate-800 relative transition-colors duration-300"
     >
       {/* Decorative Gold Top Accent Bar */}
       <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-500 via-emerald-600 to-amber-400" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
+        {/* Quick Brochure Download Banner Card */}
+        <div className="mb-12 bg-gradient-to-r from-emerald-900/90 to-emerald-950/90 dark:from-slate-900 dark:to-slate-900/90 rounded-2xl p-6 sm:p-7 border border-amber-400/30 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center space-x-4">
+            <div className="w-12 h-12 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center flex-shrink-0 shadow-md">
+              <FileDown className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="inline-flex items-center space-x-1.5 text-amber-300 text-xs font-bold uppercase tracking-wider mb-1">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>{t.footer.brochureCtaTitle}</span>
+              </div>
+              <h3 className="text-lg sm:text-xl font-bold text-white">
+                {t.brochure.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
+                {t.footer.brochureCtaDesc}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+            <button
+              id="footer-quick-brochure-download"
+              onClick={handleQuickDownloadPDF}
+              className="w-full sm:w-auto flex items-center justify-center space-x-2 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs sm:text-sm px-6 py-3 rounded-xl transition-all shadow-md hover:shadow-lg cursor-pointer whitespace-nowrap"
+            >
+              <Download className="w-4 h-4" />
+              <span>{t.footer.brochureCtaBtn}</span>
+            </button>
+          </div>
+        </div>
+
         {/* Main 4-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-emerald-900/80">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-emerald-900/80 dark:border-slate-800">
           
           {/* Col 1: About CRAA (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
@@ -89,7 +131,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAnalysisModal }) => {
 
           {/* Col 2: Tutelles Ministérielles & Liens Utiles (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider border-b border-emerald-800 pb-2">
+            <h4 className="text-sm font-bold text-white uppercase tracking-wider border-b border-emerald-800 dark:border-slate-800 pb-2">
               {t.footer.partnersTitle}
             </h4>
             <ul className="space-y-2 text-xs">
@@ -153,7 +195,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAnalysisModal }) => {
 
           {/* Col 3: Services & Laboratoires (2 cols) */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider border-b border-emerald-800 pb-2">
+            <h4 className="text-sm font-bold text-white uppercase tracking-wider border-b border-emerald-800 dark:border-slate-800 pb-2">
               {t.footer.labsTitle}
             </h4>
             <ul className="space-y-2 text-xs">
@@ -173,8 +215,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAnalysisModal }) => {
                 </a>
               </li>
               <li>
-                <a href="#laboratoires" className="hover:text-amber-300 transition-colors">
-                  R&D & Formulations
+                <a href="#news" className="hover:text-amber-300 transition-colors">
+                  {t.nav.news} & R&D
                 </a>
               </li>
               <li>
@@ -195,7 +237,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAnalysisModal }) => {
 
           {/* Col 4: Contacts du Siège (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider border-b border-emerald-800 pb-2">
+            <h4 className="text-sm font-bold text-white uppercase tracking-wider border-b border-emerald-800 dark:border-slate-800 pb-2">
               {t.footer.contactTitle}
             </h4>
             <div className="space-y-2.5 text-xs">
@@ -231,9 +273,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAnalysisModal }) => {
 
         </div>
 
-        {/* Robust Newsletter Section at the bottom of the footer */}
-        <div className="py-10 border-b border-emerald-900/80">
-          <div className="bg-emerald-950/80 rounded-2xl border border-emerald-800/80 p-6 sm:p-8 backdrop-blur-sm max-w-4xl mx-auto">
+        {/* Newsletter Section */}
+        <div className="py-10 border-b border-emerald-900/80 dark:border-slate-800">
+          <div className="bg-emerald-950/80 dark:bg-slate-900/80 rounded-2xl border border-emerald-800/80 dark:border-slate-800 p-6 sm:p-8 backdrop-blur-sm max-w-4xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
               <div className="md:col-span-5 space-y-1.5">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">
@@ -260,17 +302,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAnalysisModal }) => {
                           if (status === 'error') setStatus('idle');
                         }}
                         placeholder={t.footer.newsletterPlaceholder}
-                        className={`w-full text-xs sm:text-sm pl-9 pr-3 py-3 rounded-xl bg-emerald-900/50 border text-white placeholder-slate-400 focus:outline-none transition-all ${
+                        className={`w-full text-xs sm:text-sm pl-9 pr-3 py-3 rounded-xl bg-emerald-900/50 dark:bg-slate-800/60 border text-white placeholder-slate-400 focus:outline-none transition-all ${
                           status === 'error'
                             ? 'border-red-400 focus:border-red-400 ring-2 ring-red-400/20'
-                            : 'border-emerald-700/60 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20'
+                            : 'border-emerald-700/60 dark:border-slate-700 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20'
                         }`}
                       />
                     </div>
                     <button
                       type="submit"
                       disabled={status === 'loading'}
-                      className="bg-amber-400 hover:bg-amber-300 text-emerald-950 px-6 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all shadow-md flex items-center justify-center space-x-2 flex-shrink-0 cursor-pointer disabled:opacity-75"
+                      className="bg-amber-400 hover:bg-amber-300 text-emerald-950 px-6 py-3 rounded-xl font-bold text-xs sm:text-sm transition-all shadow-md flex items-center justify-center space-x-2 flex-shrink-0 cursor-pointer disabled:opacity-75"
                     >
                       {status === 'loading' ? (
                         <>
@@ -310,7 +352,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAnalysisModal }) => {
         </div>
 
         {/* Bottom Credits & Mentions */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-300/80 gap-3 border-t border-emerald-900/60 font-medium">
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-300/80 gap-3 border-t border-emerald-900/60 dark:border-slate-800 font-medium">
           <div className="text-center md:text-left">
             <span>© 2026 CRAA RDC — Centre de Recherche en Agro-Alimentaire</span>
             <span className="hidden sm:inline mx-2 text-emerald-600">|</span>
@@ -327,3 +369,4 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAnalysisModal }) => {
     </motion.footer>
   );
 };
+

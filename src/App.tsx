@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { TopBar } from './components/TopBar';
 import { Navbar } from './components/Navbar';
 import { HeroSlider } from './components/HeroSlider';
@@ -11,28 +12,48 @@ import { StatsBanner } from './components/StatsBanner';
 import { DirectorWord } from './components/DirectorWord';
 import { LaboratoriesSection } from './components/LaboratoriesSection';
 import { ResearchPolesSection } from './components/ResearchPolesSection';
+import { NewsSection } from './components/NewsSection';
 import { MediaSection } from './components/MediaSection';
+import { SocialFeedSection } from './components/SocialFeedSection';
 import { QuotesSection } from './components/QuotesSection';
 import { AIAssistantWidget } from './components/AIAssistantWidget';
 import { AnalysisRequestModal } from './components/AnalysisRequestModal';
 import { LaboratoryDetailModal } from './components/LaboratoryDetailModal';
 import { MediaModal } from './components/MediaModal';
 import { PricingModal } from './components/PricingModal';
+import { BrochureModal } from './components/BrochureModal';
 import { Footer } from './components/Footer';
 import { LanguageProvider } from './context/LanguageContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { Laboratory, MediaItem } from './types';
+
+// Fade-in-up animation preset for smooth scroll reveals
+const fadeInUpVariants = {
+  hidden: { opacity: 0, y: 36 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
 
 export default function App() {
   return (
-    <LanguageProvider>
-      <AppContent />
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <AppContent />
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }
 
 function AppContent() {
   const [isAnalysisModalOpen, setIsAnalysisModalOpen] = useState(false);
   const [isPricingModalOpen, setIsPricingModalOpen] = useState(false);
+  const [isBrochureModalOpen, setIsBrochureModalOpen] = useState(false);
   const [selectedLab, setSelectedLab] = useState<Laboratory | null>(null);
   const [selectedMedia, setSelectedMedia] = useState<MediaItem | null>(null);
 
@@ -52,6 +73,14 @@ function AppContent() {
     setIsPricingModalOpen(false);
   };
 
+  const handleOpenBrochureModal = () => {
+    setIsBrochureModalOpen(true);
+  };
+
+  const handleCloseBrochureModal = () => {
+    setIsBrochureModalOpen(false);
+  };
+
   const handleSelectLaboratory = (lab: Laboratory) => {
     setSelectedLab(lab);
   };
@@ -69,51 +98,126 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased">
-      {/* 1. Top Bar & Sticky Navbar */}
+    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased transition-colors duration-300">
+      {/* 1. Top Bar & Sticky Navbar with Theme Switcher and Brochure link */}
       <TopBar />
-      <Navbar onOpenAnalysisModal={handleOpenAnalysisModal} />
+      <Navbar
+        onOpenAnalysisModal={handleOpenAnalysisModal}
+        onOpenBrochureModal={handleOpenBrochureModal}
+      />
 
-      {/* Main Content Sections */}
-      <main className="flex-1">
+      {/* Main Content Sections with Framer Motion scroll animations */}
+      <main className="flex-1 overflow-hidden">
+        
         {/* 2. Hero Section (Carrousel / Slider Immersif) */}
-        <HeroSlider
-          onOpenAnalysisModal={handleOpenAnalysisModal}
-          onOpenPricingModal={handleOpenPricingModal}
-        />
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={fadeInUpVariants}
+        >
+          <HeroSlider
+            onOpenAnalysisModal={handleOpenAnalysisModal}
+            onOpenPricingModal={handleOpenPricingModal}
+          />
+        </motion.div>
 
         {/* 3. Bandeau des Chiffres Clés (Stats Banner) */}
-        <StatsBanner />
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeInUpVariants}
+        >
+          <StatsBanner />
+        </motion.div>
 
         {/* 4. Section Mot du Directeur Général (Professeur Olivier BOMOLO) */}
-        <DirectorWord
-          onOpenPublications={() => {
-            const el = document.querySelector('#medias');
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-          }}
-        />
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={fadeInUpVariants}
+        >
+          <DirectorWord
+            onOpenPublications={() => {
+              const el = document.querySelector('#medias');
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }}
+          />
+        </motion.div>
 
         {/* 5. Grille des Laboratoires & Services (Cards Interactives) */}
-        <LaboratoriesSection
-          onSelectLaboratory={handleSelectLaboratory}
-          onOpenAnalysisModal={handleOpenAnalysisModal}
-        />
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={fadeInUpVariants}
+        >
+          <LaboratoriesSection
+            onSelectLaboratory={handleSelectLaboratory}
+            onOpenAnalysisModal={handleOpenAnalysisModal}
+          />
+        </motion.div>
 
         {/* 6. Section Pôles de Recherche & Innovations Filières */}
-        <ResearchPolesSection />
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={fadeInUpVariants}
+        >
+          <ResearchPolesSection />
+        </motion.div>
 
-        {/* 7. Section Médias & Chaîne YouTube (Style FSPEEJ) */}
-        <MediaSection onSelectMedia={handleSelectMedia} />
+        {/* 7. Actualités du CRAA (Avancées de la recherche, publications, missions de terrain) */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={fadeInUpVariants}
+        >
+          <NewsSection />
+        </motion.div>
 
-        {/* 8. Section Citations & Vision Agroalimentaire */}
-        <QuotesSection />
+        {/* 8. Section Médias & Chaîne YouTube (avec mode Plein Écran) */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={fadeInUpVariants}
+        >
+          <MediaSection onSelectMedia={handleSelectMedia} />
+        </motion.div>
+
+        {/* 9. Widget Flux Social Officiel CRAA (En direct du Siège de Lubumbashi) */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={fadeInUpVariants}
+        >
+          <SocialFeedSection />
+        </motion.div>
+
+        {/* 10. Section Citations & Vision Agroalimentaire */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeInUpVariants}
+        >
+          <QuotesSection />
+        </motion.div>
       </main>
 
-      {/* 9. Widget / Bulle d'Assistant IA Flottant */}
+      {/* 11. Widget / Bulle d'Assistant IA Flottant */}
       <AIAssistantWidget onOpenAnalysisModal={handleOpenAnalysisModal} />
 
-      {/* 10. Footer Institutionnel */}
-      <Footer onOpenAnalysisModal={handleOpenAnalysisModal} />
+      {/* 12. Footer Institutionnel with PDF Brochure Download button */}
+      <Footer
+        onOpenAnalysisModal={handleOpenAnalysisModal}
+        onOpenBrochureModal={handleOpenBrochureModal}
+      />
 
       {/* Interactive Modals */}
       <AnalysisRequestModal
@@ -136,6 +240,11 @@ function AppContent() {
         isOpen={isPricingModalOpen}
         onClose={handleClosePricingModal}
         onOpenAnalysisModal={handleOpenAnalysisModal}
+      />
+
+      <BrochureModal
+        isOpen={isBrochureModalOpen}
+        onClose={handleCloseBrochureModal}
       />
     </div>
   );
