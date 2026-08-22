@@ -6,9 +6,10 @@ import { useLanguage } from '../context/LanguageContext';
 interface FooterProps {
   onOpenAnalysisModal: () => void;
   onOpenBrochureModal?: () => void;
+  onOpenSitemapModal?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenAnalysisModal, onOpenBrochureModal }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenAnalysisModal, onOpenBrochureModal, onOpenSitemapModal }) => {
   const { t } = useLanguage();
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -360,8 +361,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAnalysisModal, onOpenBroch
               Établissement Scientifique sous tutelle du Ministère de l'ESURSI
             </span>
           </div>
-          <div className="text-slate-400 text-[11px] text-center md:text-right">
-            République Démocratique du Congo
+          <div className="flex items-center gap-4 text-slate-400 text-[11px] text-center md:text-right">
+            {onOpenSitemapModal && (
+              <button
+                id="footer-open-sitemap-btn"
+                onClick={onOpenSitemapModal}
+                className="hover:text-amber-300 transition-colors flex items-center gap-1.5 cursor-pointer underline underline-offset-2"
+              >
+                <span>Plan du site (sitemap.xml)</span>
+              </button>
+            )}
+            <span>•</span>
+            <span>République Démocratique du Congo</span>
           </div>
         </div>
 

@@ -93,7 +93,9 @@ export const MediaSection: React.FC<MediaSectionProps> = ({ onSelectMedia }) => 
               <div className="relative h-44 bg-slate-200 dark:bg-slate-800 overflow-hidden">
                 <img
                   src={item.thumbnail}
-                  alt={item.title}
+                  alt={`Média & Publication CRAA : ${item.title}`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   referrerPolicy="no-referrer"
                 />

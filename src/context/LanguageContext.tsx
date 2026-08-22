@@ -533,6 +533,29 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>('fr');
 
+  React.useEffect(() => {
+    document.documentElement.lang = language;
+    if (language === 'en') {
+      document.title = 'CRAA | Food & Agricultural Research Center - Lubumbashi (DRC)';
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) {
+        metaDesc.setAttribute(
+          'content',
+          'Official Scientific Research Institution in the DRC: Accredited microbiological and physico-chemical analysis, food safety testing, R&D innovation, and tech transfer.'
+        );
+      }
+    } else {
+      document.title = 'CRAA | Centre de Recherche en Agro-Alimentaire - Lubumbashi (RDC)';
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) {
+        metaDesc.setAttribute(
+          'content',
+          'Établissement public d\'excellence scientifique en RDC : Analyses microbiologiques et physico-chimiques accréditées, contrôle qualité des denrées, recherche & innovation agroalimentaire, transfert technologique et formation.'
+        );
+      }
+    }
+  }, [language]);
+
   const value = {
     language,
     setLanguage,

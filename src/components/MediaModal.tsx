@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { MediaItem } from '../types';
 import { useLanguage } from '../context/LanguageContext';
+import { useSeo } from '../hooks/useSeo';
 
 interface MediaModalProps {
   media: MediaItem | null;
@@ -34,6 +35,15 @@ export const MediaModal: React.FC<MediaModalProps> = ({ media, onClose }) => {
   const [isMuted, setIsMuted] = useState(false);
   const [progress, setProgress] = useState(24);
   const [quality, setQuality] = useState<'1080p HD' | '4K UHD' | '720p'>('1080p HD');
+
+  // Dynamic SEO meta tags for media modal
+  useSeo({
+    title: media ? `${media.title} | Vidéothèque & Médias CRAA RDC` : undefined,
+    description: media ? media.description : undefined,
+    canonical: media ? `https://craa.cd/#media-${media.id}` : undefined,
+    ogImage: media?.thumbnail,
+    ogType: 'video.other',
+  });
 
   // Handle keyboard shortcuts (F for fullscreen, Space for play/pause, Esc handled by browser / close)
   useEffect(() => {
@@ -92,7 +102,9 @@ export const MediaModal: React.FC<MediaModalProps> = ({ media, onClose }) => {
         }`}>
           <img
             src={media.thumbnail}
-            alt={media.title}
+            alt={`Média CRAA : ${media.title}`}
+            loading="eager"
+            decoding="async"
             className={`w-full h-full object-cover transition-opacity duration-300 ${
               isPlaying ? 'opacity-90' : 'opacity-60'
             }`}

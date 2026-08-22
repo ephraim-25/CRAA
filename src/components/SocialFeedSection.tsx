@@ -180,7 +180,9 @@ export const SocialFeedSection: React.FC = () => {
                   <div className="flex items-center space-x-3">
                     <img
                       src={post.avatar}
-                      alt={post.authorName}
+                      alt={`Avatar officiel : ${post.authorName}`}
+                      loading="lazy"
+                      decoding="async"
                       className="w-11 h-11 rounded-full object-cover border-2 border-emerald-700 dark:border-amber-400 shadow-xs"
                       referrerPolicy="no-referrer"
                     />
@@ -224,7 +226,9 @@ export const SocialFeedSection: React.FC = () => {
                     <div className="relative rounded-xl overflow-hidden aspect-video bg-slate-900 border border-slate-200 dark:border-slate-700">
                       <img
                         src={post.image}
-                        alt="Post media"
+                        alt={`Média de la publication officielle : ${post.authorName}`}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
                         referrerPolicy="no-referrer"
                       />

@@ -18,6 +18,8 @@ import {
 import { NewsArticle } from '../types';
 import { CRAA_NEWS } from '../data/craaData';
 import { useLanguage } from '../context/LanguageContext';
+import { Breadcrumbs } from './Breadcrumbs';
+import { useSeo } from '../hooks/useSeo';
 
 interface NewsSectionProps {
   onOpenAnalysisModal?: () => void;
@@ -28,6 +30,24 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ onOpenAnalysisModal })
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedArticle, setSelectedArticle] = useState<NewsArticle | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
+
+  // Dynamic SEO meta tags for current reading article
+  useSeo({
+    title: selectedArticle
+      ? `${language === 'en' ? selectedArticle.titleEn : selectedArticle.title} | Actualités CRAA RDC`
+      : undefined,
+    description: selectedArticle
+      ? language === 'en'
+        ? selectedArticle.summaryEn
+        : selectedArticle.summary
+      : undefined,
+    canonical: selectedArticle ? `https://craa.cd/#article-${selectedArticle.id}` : undefined,
+    keywords: selectedArticle
+      ? `${selectedArticle.tags.join(', ')}, CRAA actualités, recherche agroalimentaire Katanga`
+      : undefined,
+    ogImage: selectedArticle?.image,
+    ogType: 'article',
+  });
 
   const categories = [
     { id: 'all', label: t.news.filterAll },
@@ -115,7 +135,9 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ onOpenAnalysisModal })
                 <div className="relative h-56 sm:h-64 overflow-hidden bg-slate-200 dark:bg-slate-800">
                   <img
                     src={article.image}
-                    alt={title}
+                    alt={`Actualité CRAA RDC : ${title}`}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
@@ -209,6 +231,8 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ onOpenAnalysisModal })
                 <img
                   src={selectedArticle.image}
                   alt={language === 'en' ? selectedArticle.titleEn : selectedArticle.title}
+                  loading="eager"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
@@ -243,6 +267,16 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ onOpenAnalysisModal })
                     <span>{selectedArticle.author}</span>
                   </div>
                 </div>
+              </div>
+
+              {/* Breadcrumbs inside modal */}
+              <div className="px-6 py-2.5 bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800">
+                <Breadcrumbs
+                  items={[
+                    { label: language === 'en' ? 'News & Publications' : 'Actualités & R&D', href: '#news' },
+                    { label: language === 'en' ? selectedArticle.titleEn : selectedArticle.title, isCurrent: true },
+                  ]}
+                />
               </div>
 
               {/* Body Content */}

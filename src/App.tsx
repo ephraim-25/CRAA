@@ -22,10 +22,12 @@ import { LaboratoryDetailModal } from './components/LaboratoryDetailModal';
 import { MediaModal } from './components/MediaModal';
 import { PricingModal } from './components/PricingModal';
 import { BrochureModal } from './components/BrochureModal';
+import { DynamicSitemapModal } from './components/DynamicSitemapModal';
 import { Footer } from './components/Footer';
-import { LanguageProvider } from './context/LanguageContext';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { Laboratory, MediaItem } from './types';
+import { useSeo } from './hooks/useSeo';
 
 // Fade-in-up animation preset for smooth scroll reveals
 const fadeInUpVariants = {
@@ -51,11 +53,25 @@ export default function App() {
 }
 
 function AppContent() {
+  const { language } = useLanguage();
   const [isAnalysisModalOpen, setIsAnalysisModalOpen] = useState(false);
   const [isPricingModalOpen, setIsPricingModalOpen] = useState(false);
   const [isBrochureModalOpen, setIsBrochureModalOpen] = useState(false);
+  const [isSitemapModalOpen, setIsSitemapModalOpen] = useState(false);
   const [selectedLab, setSelectedLab] = useState<Laboratory | null>(null);
   const [selectedMedia, setSelectedMedia] = useState<MediaItem | null>(null);
+
+  // Global Primary SEO meta tags
+  useSeo({
+    title: language === 'en'
+      ? 'CRAA RDC - Centre de Recherche en Agro-Alimentaire | Lubumbashi'
+      : 'CRAA RDC - Centre de Recherche en Agro-Alimentaire | Lubumbashi',
+    description: language === 'en'
+      ? 'Official portal of CRAA RDC: Scientific research, quality control, microbiological & physico-chemical laboratory analyses for the agri-food industry in DR Congo.'
+      : 'Portail officiel du CRAA RDC : Recherche scientifique appliquée, contrôle qualité, analyses en laboratoire microbiologique et physico-chimique pour l’industrie agroalimentaire en RD Congo.',
+    canonical: 'https://craa.cd/',
+    ogImage: 'https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1200&q=80&fm=webp',
+  });
 
   const handleOpenAnalysisModal = () => {
     setIsAnalysisModalOpen(true);
@@ -79,6 +95,14 @@ function AppContent() {
 
   const handleCloseBrochureModal = () => {
     setIsBrochureModalOpen(false);
+  };
+
+  const handleOpenSitemapModal = () => {
+    setIsSitemapModalOpen(true);
+  };
+
+  const handleCloseSitemapModal = () => {
+    setIsSitemapModalOpen(false);
   };
 
   const handleSelectLaboratory = (lab: Laboratory) => {
@@ -213,10 +237,11 @@ function AppContent() {
       {/* 11. Widget / Bulle d'Assistant IA Flottant */}
       <AIAssistantWidget onOpenAnalysisModal={handleOpenAnalysisModal} />
 
-      {/* 12. Footer Institutionnel with PDF Brochure Download button */}
+      {/* 12. Footer Institutionnel with PDF Brochure Download button and Dynamic Sitemap */}
       <Footer
         onOpenAnalysisModal={handleOpenAnalysisModal}
         onOpenBrochureModal={handleOpenBrochureModal}
+        onOpenSitemapModal={handleOpenSitemapModal}
       />
 
       {/* Interactive Modals */}
@@ -245,6 +270,11 @@ function AppContent() {
       <BrochureModal
         isOpen={isBrochureModalOpen}
         onClose={handleCloseBrochureModal}
+      />
+
+      <DynamicSitemapModal
+        isOpen={isSitemapModalOpen}
+        onClose={handleCloseSitemapModal}
       />
     </div>
   );

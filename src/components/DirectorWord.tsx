@@ -109,8 +109,10 @@ export const DirectorWord: React.FC<DirectorWordProps> = ({ onOpenPublications }
               <div className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden relative">
                 <div className="relative rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 aspect-[4/5]">
                   <img
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
-                    alt="Professeur Olivier BOMOLO - Directeur Général du CRAA"
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80&fm=webp"
+                    alt="Professeur Olivier BOMOLO - Directeur Général du Centre de Recherche en Agro-Alimentaire (CRAA Lubumbashi)"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-top"
                     referrerPolicy="no-referrer"
                   />

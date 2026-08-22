@@ -106,7 +106,9 @@ export const LaboratoriesSection: React.FC<LaboratoriesSectionProps> = ({
               <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800">
                 <img
                   src={lab.image}
-                  alt={lab.title}
+                  alt={`Laboratoire d'analyses et de recherche CRAA : ${lab.title}`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-108 transition-all duration-500 ease-out"
                   referrerPolicy="no-referrer"
                 />

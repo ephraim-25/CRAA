@@ -89,7 +89,9 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
         >
           <img
             src={item.image}
-            alt={item.title}
+            alt={`CRAA Lubumbashi - ${item.title}`}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
             className="w-full h-full object-cover object-center"
             referrerPolicy="no-referrer"
           />

@@ -86,7 +86,9 @@ export const ResearchPolesSection: React.FC = () => {
               <div className="relative rounded-xl overflow-hidden shadow-md aspect-[4/3] bg-slate-200 dark:bg-slate-800">
                 <img
                   src={activePole.image}
-                  alt={activePole.title}
+                  alt={`Programme de recherche agroalimentaire CRAA : ${activePole.title} - ${activePole.subtitle}`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />

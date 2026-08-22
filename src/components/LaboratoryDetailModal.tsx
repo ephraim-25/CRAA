@@ -1,6 +1,8 @@
 import React from 'react';
 import { X, CheckCircle, Clock, Award, User, ShieldCheck, Microscope, ArrowRight, FlaskConical } from 'lucide-react';
 import { Laboratory } from '../types';
+import { Breadcrumbs } from './Breadcrumbs';
+import { useSeo } from '../hooks/useSeo';
 
 interface LaboratoryDetailModalProps {
   laboratory: Laboratory | null;
@@ -13,17 +15,28 @@ export const LaboratoryDetailModal: React.FC<LaboratoryDetailModalProps> = ({
   onClose,
   onOpenAnalysisModal,
 }) => {
+  // Dynamic SEO meta tags for selected laboratory
+  useSeo({
+    title: laboratory ? `${laboratory.title} | Laboratoires CRAA Lubumbashi RDC` : undefined,
+    description: laboratory ? laboratory.shortDesc : undefined,
+    canonical: laboratory ? `https://craa.cd/#lab-${laboratory.id}` : undefined,
+    keywords: laboratory ? `CRAA, ${laboratory.title}, ${laboratory.badge}, laboratoire Lubumbashi, RDC, analyses agroalimentaires, ${laboratory.capabilities.slice(0, 3).join(', ')}` : undefined,
+    ogImage: laboratory?.image,
+  });
+
   if (!laboratory) return null;
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-3xl w-full overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 max-w-3xl w-full overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200">
         
         {/* Header with image */}
         <div className="relative h-48 sm:h-56 bg-slate-900 overflow-hidden">
           <img
             src={laboratory.image}
-            alt={laboratory.title}
+            alt={`Laboratoire CRAA : ${laboratory.title}`}
+            loading="eager"
+            decoding="async"
             className="w-full h-full object-cover"
             referrerPolicy="no-referrer"
           />
@@ -31,7 +44,7 @@ export const LaboratoryDetailModal: React.FC<LaboratoryDetailModalProps> = ({
           
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-full bg-black/50 text-white hover:bg-black/80 transition-colors"
+            className="absolute top-4 right-4 p-2 rounded-full bg-black/50 text-white hover:bg-black/80 transition-colors cursor-pointer"
             aria-label="Fermer la vue détaillée"
           >
             <X className="w-5 h-5" />
@@ -45,8 +58,18 @@ export const LaboratoryDetailModal: React.FC<LaboratoryDetailModalProps> = ({
           </div>
         </div>
 
+        {/* Modal Breadcrumbs Navigation */}
+        <div className="px-6 py-2.5 bg-slate-50 dark:bg-slate-850 border-b border-slate-200 dark:border-slate-800">
+          <Breadcrumbs
+            items={[
+              { label: 'Laboratoires & Services', href: '#laboratoires' },
+              { label: laboratory.title, isCurrent: true },
+            ]}
+          />
+        </div>
+
         {/* Modal Body */}
-        <div className="p-6 overflow-y-auto flex-1 text-slate-800 space-y-6">
+        <div className="p-6 overflow-y-auto flex-1 text-slate-800 dark:text-slate-200 space-y-6">
           {/* Overview text */}
           <div>
             <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
