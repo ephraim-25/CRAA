@@ -2,14 +2,78 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+/* ==========================================================================
+   Design tokens — DIRECTIVES_DESIGN_CRAA §3
+   Single source of truth. Utilities like bg-bg / text-ink / border-line /
+   bg-accent / text-on-accent resolve through these variables and flip
+   automatically with the .dark class (see ThemeContext).
+   ========================================================================== */
+:root {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --ink: #111814;
+  --muted: #5b6660;
+  --line: #e6e8e4;
+  --accent: #14533d;
+  --on-accent: #ffffff;
+  --gold: #c8a24a;
+}
+
+.dark {
+  --bg: #0e1210;
+  --surface: #161b18;
+  --ink: #ecefec;
+  --muted: #9ba8a1;
+  --line: #262e2a;
+  --accent: #6fcf9f;
+  --on-accent: #0e1210;
+  --gold: #c8a24a;
+}
+
+@theme inline {
+  /* Semantic colors (flip with .dark) */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-gold: var(--gold);
+
+  /* Legacy CRAA palette — kept until PR3-5 migrate every usage */
   --color-craa-green-dark: #0f382c;
   --color-craa-green: #1b5e48;
   --color-craa-green-light: #16a34a;
   --color-craa-gold: #d4af37;
   --color-craa-gold-light: #fef3c7;
+
+  /* Typography — single family: Plus Jakarta Sans (400/500/600) */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Type scale (desktop); mobile sizes applied responsively in components */
+  --text-h1: 3.25rem;
+  --text-h1--line-height: 3.625rem;
+  --text-h1--font-weight: 600;
+  --text-h2: 2rem;
+  --text-h2--line-height: 2.5rem;
+  --text-h2--font-weight: 600;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.75rem;
+  --text-h3--font-weight: 600;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625rem;
+  --text-body--font-weight: 400;
+  --text-secondary: 0.875rem;
+  --text-secondary--line-height: 1.375rem;
+  --text-secondary--font-weight: 400;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.125rem;
+  --text-caption--font-weight: 500;
+
+  /* Layout — container capped at 1120px per §3.3 */
+  --container-7xl: 70rem;
 }
 
 /* Base styles and transition for theme */
@@ -18,7 +82,20 @@ html {
 }
 
 body {
-  transition: background-color 0.25s ease, color 0.25s ease;
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Visible keyboard focus, using the accent token */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Custom scrollbar */
@@ -27,20 +104,28 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-.dark ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #0f382c;
+  background: var(--line);
   border-radius: 4px;
 }
-.dark ::-webkit-scrollbar-thumb {
-  background: #1b5e48;
-}
 ::-webkit-scrollbar-thumb:hover {
-  background: #1b5e48;
+  background: var(--muted);
+}
+
+/* Motion: respect reduced-motion (§3.5) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ==========================================================================
@@ -138,4 +223,3 @@ body {
     display: block !important;
   }
 }
-
