@@ -4,7 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { Button } from './ui';
 
 const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=1920&q=80&fm=webp';
+  'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1920&q=80&fm=webp';
 
 interface HeroProps {
   onOpenAnalysisModal: () => void;
