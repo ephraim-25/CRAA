@@ -1,37 +1,23 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, FlaskConical, FileText } from 'lucide-react';
+import React, { useState } from 'react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
+import { Button } from './ui';
 
 interface NavbarProps {
   onOpenAnalysisModal: () => void;
-  onOpenBrochureModal?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenAnalysisModal, onOpenBrochureModal }) => {
-  const { t } = useLanguage();
-  const [isScrolled, setIsScrolled] = useState(false);
+export const Navbar: React.FC<NavbarProps> = ({ onOpenAnalysisModal }) => {
+  const { language, setLanguage, t } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   const navLinks = [
-    { name: t.nav.home, href: '#accueil' },
     { name: t.nav.about, href: '#mot-dg' },
     { name: t.nav.labs, href: '#laboratoires' },
     { name: t.nav.research, href: '#recherche' },
     { name: t.nav.news, href: '#news' },
-    { name: t.nav.media, href: '#medias' },
-    { name: 'Partenaires', href: '#partenaires' },
     { name: t.nav.contact, href: '#contact' },
   ];
 
@@ -44,95 +30,34 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAnalysisModal, onOpenBroch
   };
 
   return (
-    <header
-      id="main-navbar"
-      className={`sticky top-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-sm py-2.5 border-b border-slate-200 dark:border-slate-800'
-          : 'bg-white dark:bg-slate-900 py-3 border-b border-slate-200/80 dark:border-slate-800'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-12 sm:h-14">
-          {/* Brand Logo & Tagline */}
+    <header className="sticky top-0 z-40 h-16 bg-surface/90 backdrop-blur border-b border-line">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+        <div className="flex items-center justify-between h-full gap-4">
+          {/* Brand */}
           <a
             href="#accueil"
-            className="flex items-center gap-3 group focus:outline-none"
-            aria-label="CRAA Accueil"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('#accueil');
+            }}
+            className="flex items-baseline gap-2 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 rounded"
+            aria-label="CRAA — retour à l'accueil"
           >
-            {/* Emblem Badge matching theme */}
-            <div className="bg-emerald-950 dark:bg-emerald-900 w-10 h-10 rounded-xl flex items-center justify-center font-black text-amber-400 shadow-sm border border-emerald-900 dark:border-emerald-700 group-hover:scale-105 transition-transform text-sm tracking-tighter">
-              CRAA
-            </div>
-
-            <div className="flex flex-col">
-              <span className="text-emerald-950 dark:text-white font-bold leading-none text-lg tracking-tight">
-                C.R.A.A<span className="text-amber-400">.</span>
-              </span>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold mt-0.5">
-                Centre de Recherche Agro-Alimentaire
-              </span>
-            </div>
+            <span className="text-xl font-semibold tracking-tight text-ink">
+              CRAA<span className="text-gold">.</span>
+            </span>
+            <span className="hidden xl:inline text-caption text-muted font-medium">
+              {language === 'en'
+                ? 'Food & Agricultural Research Center'
+                : 'Centre de Recherche en Agro-Alimentaire'}
+            </span>
           </a>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-xs xl:text-sm font-medium text-slate-700 dark:text-slate-300" aria-label="Menu Principal">
-            {navLinks.map((link, idx) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(link.href);
-                }}
-                className={`transition-colors py-1 hover:text-emerald-900 dark:hover:text-amber-400 ${
-                  idx === 0
-                    ? 'text-emerald-950 dark:text-amber-400 font-bold border-b-2 border-emerald-900 dark:border-amber-400'
-                    : 'text-slate-700 dark:text-slate-300'
-                }`}
-              >
-                {link.name}
-              </a>
-            ))}
-          </nav>
-
-          {/* CTA Buttons & Mobile Toggle */}
-          <div className="flex items-center space-x-2 sm:space-x-3">
-            {onOpenBrochureModal && (
-              <button
-                onClick={onOpenBrochureModal}
-                title={t.nav.downloadBrochure}
-                className="hidden xl:inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-emerald-900 dark:text-amber-300 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900 border border-emerald-200 dark:border-emerald-800 transition-colors cursor-pointer"
-              >
-                <FileText className="w-3.5 h-3.5" />
-                <span>{t.nav.downloadBrochure}</span>
-              </button>
-            )}
-
-            <button
-              id="cta-demander-analyse"
-              onClick={onOpenAnalysisModal}
-              className="hidden sm:inline-flex items-center space-x-2 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs px-4 sm:px-5 py-2.5 rounded-xl transition-all shadow-sm hover:shadow-md cursor-pointer"
-            >
-              <FlaskConical className="w-3.5 h-3.5 text-emerald-950" />
-              <span>{t.nav.requestAnalysis}</span>
-            </button>
-
-            {/* Mobile Menu Button */}
-            <button
-              id="mobile-menu-toggle"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none transition-colors"
-              aria-label="Ouvrir le menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6 text-emerald-950 dark:text-amber-400" /> : <Menu className="w-6 h-6 text-emerald-950 dark:text-white" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden pt-4 pb-4 border-t border-slate-200 dark:border-slate-800 mt-3 space-y-1.5 bg-white dark:bg-slate-900 rounded-b-2xl shadow-lg">
+          {/* Desktop nav — single line from lg (1024px) up */}
+          <nav
+            className="hidden lg:flex items-center gap-6 text-sm font-medium text-muted"
+            aria-label="Menu principal"
+          >
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -141,42 +66,126 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAnalysisModal, onOpenBroch
                   e.preventDefault();
                   handleNavClick(link.href);
                 }}
-                className="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-950 dark:hover:text-amber-400 transition-colors"
+                className="hover:text-ink transition-colors duration-150 py-2"
               >
                 {link.name}
               </a>
             ))}
+          </nav>
 
-            <div className="pt-3 px-2 space-y-2">
-              {onOpenBrochureModal && (
+          {/* Controls: language, theme, CTA */}
+          <div className="flex items-center gap-2 shrink-0">
+            <div
+              className="hidden sm:flex items-center rounded-lg border border-line text-caption font-semibold overflow-hidden"
+              role="group"
+              aria-label="Langue / Language"
+            >
+              {(['fr', 'en'] as const).map((lang) => (
                 <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onOpenBrochureModal();
-                  }}
-                  className="w-full flex items-center justify-center space-x-2 bg-emerald-50 dark:bg-slate-800 text-emerald-950 dark:text-amber-300 font-bold text-xs px-4 py-3 rounded-xl border border-emerald-200 dark:border-slate-700 transition-colors cursor-pointer"
+                  key={lang}
+                  onClick={() => setLanguage(lang)}
+                  aria-pressed={language === lang}
+                  className={`px-2.5 h-11 transition-colors duration-150 cursor-pointer ${
+                    language === lang
+                      ? 'bg-accent text-on-accent'
+                      : 'text-muted hover:text-ink'
+                  }`}
                 >
-                  <FileText className="w-4 h-4" />
-                  <span>{t.nav.downloadBrochure}</span>
+                  {lang.toUpperCase()}
                 </button>
-              )}
-
-              <button
-                id="cta-mobile-demander-analyse"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenAnalysisModal();
-                }}
-                className="w-full flex items-center justify-center space-x-2 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs px-4 py-3 rounded-xl transition-colors shadow-sm cursor-pointer"
-              >
-                <FlaskConical className="w-4 h-4 text-emerald-950" />
-                <span>{t.nav.requestAnalysis}</span>
-              </button>
+              ))}
             </div>
+
+            <button
+              onClick={toggleTheme}
+              aria-label={
+                theme === 'dark'
+                  ? language === 'en' ? 'Switch to light mode' : 'Passer en mode clair'
+                  : language === 'en' ? 'Switch to dark mode' : 'Passer en mode sombre'
+              }
+              className="hidden sm:flex items-center justify-center w-11 h-11 rounded-lg text-muted hover:text-ink hover:bg-bg transition-colors duration-150 cursor-pointer"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+
+            <Button
+              variant="primary"
+              size="sm"
+              className="hidden sm:inline-flex"
+              onClick={onOpenAnalysisModal}
+            >
+              {t.nav.requestAnalysis}
+            </Button>
+
+            {/* Mobile menu toggle */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen
+                ? (language === 'en' ? 'Close menu' : 'Fermer le menu')
+                : (language === 'en' ? 'Open menu' : 'Ouvrir le menu')}
+              className="lg:hidden flex items-center justify-center w-11 h-11 rounded-lg text-ink hover:bg-bg transition-colors duration-150 cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
-        )}
+        </div>
       </div>
+
+      {/* Mobile drawer */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden border-t border-line bg-surface px-4 py-4 space-y-1">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick(link.href);
+              }}
+              className="block px-3 py-3 rounded-lg text-sm font-medium text-ink hover:bg-bg transition-colors duration-150"
+            >
+              {link.name}
+            </a>
+          ))}
+          <div className="flex items-center gap-2 pt-3 border-t border-line mt-2">
+            <div className="flex items-center rounded-lg border border-line text-caption font-semibold overflow-hidden">
+              {(['fr', 'en'] as const).map((lang) => (
+                <button
+                  key={lang}
+                  onClick={() => setLanguage(lang)}
+                  aria-pressed={language === lang}
+                  className={`px-3 h-11 transition-colors duration-150 cursor-pointer ${
+                    language === lang
+                      ? 'bg-accent text-on-accent'
+                      : 'text-muted hover:text-ink'
+                  }`}
+                >
+                  {lang.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <button
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
+              className="flex items-center justify-center w-11 h-11 rounded-lg border border-line text-ink hover:bg-bg transition-colors duration-150 cursor-pointer"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+            <Button
+              variant="primary"
+              size="sm"
+              className="flex-1"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenAnalysisModal();
+              }}
+            >
+              {t.nav.requestAnalysis}
+            </Button>
+          </div>
+        </div>
+      )}
     </header>
   );
 };
-

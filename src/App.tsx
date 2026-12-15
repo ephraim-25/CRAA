@@ -5,16 +5,14 @@
 
 import React, { useState } from 'react';
 import { motion, type Variants } from 'motion/react';
-import { TopBar } from './components/TopBar';
 import { Navbar } from './components/Navbar';
-import { HeroSlider } from './components/HeroSlider';
+import { Hero } from './components/Hero';
 import { StatsBanner } from './components/StatsBanner';
 import { DirectorWord } from './components/DirectorWord';
 import { LaboratoriesSection } from './components/LaboratoriesSection';
 import { ResearchPolesSection } from './components/ResearchPolesSection';
 import { NewsSection } from './components/NewsSection';
 import { MediaSection } from './components/MediaSection';
-import { QuotesSection } from './components/QuotesSection';
 import { AIAssistantWidget } from './components/AIAssistantWidget';
 import { AnalysisRequestModal } from './components/AnalysisRequestModal';
 import { LaboratoryDetailModal } from './components/LaboratoryDetailModal';
@@ -128,37 +126,20 @@ function AppContent() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased transition-colors duration-300">
-      {/* 1. Top Bar & Sticky Navbar with Theme Switcher and Brochure link */}
-      <TopBar />
-      <Navbar
-        onOpenAnalysisModal={handleOpenAnalysisModal}
-        onOpenBrochureModal={handleOpenBrochureModal}
-      />
+      {/* 1. Navbar (64px) with language, theme and analysis CTA */}
+      <Navbar onOpenAnalysisModal={handleOpenAnalysisModal} />
 
       {/* Main Content Sections with Framer Motion scroll animations */}
       <main className="flex-1 overflow-hidden">
         
-        {/* 2. Hero Section (Carrousel / Slider Immersif) */}
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={fadeInUpVariants}
-        >
-          <HeroSlider
-            onOpenAnalysisModal={handleOpenAnalysisModal}
-            onOpenPricingModal={handleOpenPricingModal}
-          />
-        </motion.div>
+        {/* 2. Hero (static image, single H1) */}
+        <Hero
+          onOpenAnalysisModal={handleOpenAnalysisModal}
+          onOpenPricingModal={handleOpenPricingModal}
+        />
 
-        {/* 3. Bandeau des Chiffres Clés (Stats Banner) */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={fadeInUpVariants}
-        >
-          <StatsBanner />
-        </motion.div>
+        {/* 3. Chiffres clés */}
+        <StatsBanner />
 
         {/* 4. Section Mot du Directeur Général (Professeur Olivier BOMOLO) */}
         <motion.div
@@ -215,16 +196,6 @@ function AppContent() {
 
         {/* 9. Section Nos Partenaires Institutionnels (Carrousel de logos, niveaux de gris au repos, couleur au survol) */}
         <PartnersSection />
-
-        {/* 10. Section Citations & Vision Agroalimentaire */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={fadeInUpVariants}
-        >
-          <QuotesSection />
-        </motion.div>
       </main>
 
       {/* 11. Widget / Bulle d'Assistant IA Flottant */}

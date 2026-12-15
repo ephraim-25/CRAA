@@ -1,52 +1,22 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { CRAA_SITE } from '../data/site';
 
 export type Language = 'fr' | 'en';
 
 export interface Translations {
-  topBar: {
-    tutelage: string;
-    phone: string;
-    email: string;
-    location: string;
-    langFr: string;
-    langEn: string;
-    themeLight: string;
-    themeDark: string;
-  };
   nav: {
-    home: string;
     about: string;
     labs: string;
     research: string;
     news: string;
-    media: string;
-    social: string;
-    quotes: string;
     contact: string;
     requestAnalysis: string;
     downloadBrochure: string;
-    searchPlaceholder: string;
   };
   hero: {
-    slide1Tag: string;
-    slide1Title: string;
-    slide1Subtitle: string;
-    slide1Desc: string;
-    slide2Tag: string;
-    slide2Title: string;
-    slide2Subtitle: string;
-    slide2Desc: string;
-    slide3Tag: string;
-    slide3Title: string;
-    slide3Subtitle: string;
-    slide3Desc: string;
-    primaryBtn1: string;
-    secondaryBtn1: string;
-    primaryBtn2: string;
-    secondaryBtn2: string;
-    primaryBtn3: string;
-    secondaryBtn3: string;
+    title: string;
+    description: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
   };
   stats: {
     stat1Label: string;
@@ -130,9 +100,6 @@ export interface Translations {
     youtubeDesc: string;
     youtubeBtn: string;
   };
-  quotes: {
-    badge: string;
-  };
   brochure: {
     badge: string;
     title: string;
@@ -148,79 +115,31 @@ export interface Translations {
     closeBtn: string;
   };
   footer: {
-    aboutTitle: string;
     aboutDesc: string;
     tutelage: string;
-    brochureCtaTitle: string;
-    brochureCtaDesc: string;
-    brochureCtaBtn: string;
-    newsletterTitle: string;
-    newsletterDesc: string;
-    newsletterPlaceholder: string;
-    newsletterBtn: string;
-    newsletterSuccess: string;
-    newsletterError: string;
-    newsletterConsent: string;
-    partnersTitle: string;
-    labsTitle: string;
+    linksTitle: string;
     contactTitle: string;
     copyright: string;
     rights: string;
-  };
-  assistant: {
-    badge: string;
-    title: string;
-    placeholder: string;
-    send: string;
-    quickHelp: string;
   };
 }
 
 export const translationsData: Record<Language, Translations> = {
   fr: {
-    topBar: {
-      tutelage: "Sous la tutelle du Ministère de l'ESURSI",
-      phone: CRAA_SITE.phoneDisplay,
-      email: CRAA_SITE.email,
-      location: 'Lubumbashi & Kinshasa, RDC',
-      langFr: 'FR',
-      langEn: 'EN',
-      themeLight: 'Mode Clair',
-      themeDark: 'Mode Sombre',
-    },
     nav: {
-      home: 'Accueil',
-      about: 'Mot du DG',
-      labs: 'Laboratoires & Analyses',
-      research: 'Pôles R&D',
+      about: 'Le Centre',
+      labs: 'Laboratoires',
+      research: 'Recherche',
       news: 'Actualités',
-      media: 'Médias & Publications',
-      social: 'Flux Officiel',
-      quotes: 'Vision',
       contact: 'Contact',
-      requestAnalysis: 'Demande d’Analyse',
+      requestAnalysis: 'Demander une analyse',
       downloadBrochure: 'Brochure PDF',
-      searchPlaceholder: 'Rechercher une analyse, paramètre, labo...',
     },
     hero: {
-      slide1Tag: 'Centre National de Référence',
-      slide1Title: 'L’Excellence Scientifique au Service de la Sécurité Alimentaire',
-      slide1Subtitle: 'Analyses de pointe, microbiologie et contrôle qualité selon les référentiels internationaux.',
-      slide1Desc: 'Le CRAA garantit la salubrité des denrées, certifie la conformité des productions locales et accompagne les industriels congolais.',
-      slide2Tag: 'Valorisation & Substitution des Importations',
-      slide2Title: 'Recherche & Innovation pour les PME & Industries',
-      slide2Subtitle: 'Formulation de farines composées panifiables (Manioc HQCF, Maïs, Soja) et bioproduits.',
-      slide2Desc: 'Des programmes R&D dédiés à la réduction des importations alimentaires et à l’autonomie nutritionnelle de la RDC.',
-      slide3Tag: 'Contrôle Sanitaire & Accréditation',
-      slide3Title: 'Assistance Technique & Homologation OCC / SADC',
-      slide3Subtitle: 'Certification, détection des mycotoxines HPLC et accompagnement HACCP.',
-      slide3Desc: 'Une équipe de chercheurs docteurs et ingénieurs équipés d’appareillages modernes au cœur de Lubumbashi.',
-      primaryBtn1: 'Demander une Analyse',
-      secondaryBtn1: 'Explorer nos Laboratoires',
-      primaryBtn2: 'Découvrir nos Pôles R&D',
-      secondaryBtn2: 'Grille Tarifaire Indicative',
-      primaryBtn3: 'Soumettre un Échantillon',
-      secondaryBtn3: 'Consulter nos Publications',
+      title: 'L’Excellence Scientifique au Service de la Sécurité Alimentaire',
+      description: 'Le CRAA garantit la salubrité des denrées, certifie la conformité des productions locales et accompagne les industriels congolais.',
+      ctaPrimary: 'Demander une analyse',
+      ctaSecondary: 'Voir les tarifs',
     },
     stats: {
       stat1Label: "Ans d'Expertise",
@@ -304,9 +223,6 @@ export const translationsData: Record<Language, Translations> = {
       youtubeDesc: 'Abonnez-vous pour suivre nos documentaires, interventions du DG et tutoriels de transformation agroalimentaire.',
       youtubeBtn: 'Visiter la Chaîne',
     },
-    quotes: {
-      badge: 'Engagements & Citations Stratégiques',
-    },
     brochure: {
       badge: 'Document Officiel Téléchargeable',
       title: 'Brochure Institutionnelle & Guide Analytique CRAA',
@@ -322,77 +238,29 @@ export const translationsData: Record<Language, Translations> = {
       closeBtn: 'Fermer',
     },
     footer: {
-      aboutTitle: 'À propos du CRAA',
       aboutDesc: 'Le Centre de Recherche en Agro-Alimentaire (CRAA) est l’institution scientifique nationale de référence dédiée au contrôle sanitaire, aux analyses de laboratoire, à l’innovation nutritionnelle et à l’appui aux industries agroalimentaires en RD Congo.',
       tutelage: "Sous la tutelle du Ministère de l'ESURSI",
-      brochureCtaTitle: 'Brochure Institutionnelle 2026',
-      brochureCtaDesc: 'Retrouvez toutes nos capacités d’analyses et nos services dans notre brochure officielle imprimable.',
-      brochureCtaBtn: 'Télécharger la Brochure (PDF)',
-      newsletterTitle: 'Bulletin d’information & Veille Scientifique',
-      newsletterDesc: 'Recevez nos rapports de recherche trimestriels, alertes sanitaires agroalimentaires et invitations aux colloques scientifiques du CRAA.',
-      newsletterPlaceholder: 'Entrez votre adresse email professionnelle...',
-      newsletterBtn: 'S’abonner',
-      newsletterSuccess: 'Merci pour votre confiance ! Votre inscription à notre bulletin a été enregistrée avec succès.',
-      newsletterError: 'Veuillez saisir une adresse email valide (ex: contact@societe.cd).',
-      newsletterConsent: 'Vos données sont protégées. Désinscription possible à tout moment.',
-      partnersTitle: 'Tutelles & Partenaires',
-      labsTitle: 'Laboratoires & Services',
-      contactTitle: 'Coordonnées du Siège',
+      linksTitle: 'Liens',
+      contactTitle: 'Coordonnées',
       copyright: 'CRAA RDC — Centre de Recherche en Agro-Alimentaire | Établissement Scientifique sous tutelle du Ministère de l’ESURSI',
       rights: 'Sous la tutelle du Ministère de l’ESURSI (Enseignement Supérieur, Universitaire, Recherche Scientifique et Innovation)',
     },
-    assistant: {
-      badge: 'Assistant IA CRAA',
-      title: 'Orientation Technique & Devis',
-      placeholder: 'Posez votre question sur nos analyses ou normes...',
-      send: 'Envoyer',
-      quickHelp: 'Questions fréquentes :',
-    },
   },
   en: {
-    topBar: {
-      tutelage: 'Under the Oversight of the Ministry of ESURSI',
-      phone: CRAA_SITE.phoneDisplay,
-      email: CRAA_SITE.email,
-      location: 'Lubumbashi & Kinshasa, DR Congo',
-      langFr: 'FR',
-      langEn: 'EN',
-      themeLight: 'Light Mode',
-      themeDark: 'Dark Mode',
-    },
     nav: {
-      home: 'Home',
-      about: 'DG’s Address',
-      labs: 'Laboratories & Testing',
-      research: 'R&D Programs',
+      about: 'The Centre',
+      labs: 'Laboratories',
+      research: 'Research',
       news: 'News',
-      media: 'Media & Publications',
-      social: 'Official Feed',
-      quotes: 'Vision',
       contact: 'Contact',
-      requestAnalysis: 'Request an Analysis',
+      requestAnalysis: 'Request an analysis',
       downloadBrochure: 'PDF Brochure',
-      searchPlaceholder: 'Search for analysis, parameter, lab...',
     },
     hero: {
-      slide1Tag: 'National Reference Center',
-      slide1Title: 'Scientific Excellence Dedicated to Food Safety',
-      slide1Subtitle: 'Cutting-edge testing, microbiology, and quality control under international frameworks.',
-      slide1Desc: 'CRAA certifies local food safety, inspects domestic production compliance, and empowers Congolese agri-food industries.',
-      slide2Tag: 'Value Creation & Import Substitution',
-      slide2Title: 'Research & Innovation for SMEs & Industries',
-      slide2Subtitle: 'Formulation of fortified composite flours (HQCF Cassava, Maize, Soy) and bioproducts.',
-      slide2Desc: 'Targeted R&D programs focused on reducing food import dependence and boosting nutritional sovereignty in DR Congo.',
-      slide3Tag: 'Sanitary Inspection & Certification',
-      slide3Title: 'Technical Support & OCC / SADC Accreditation',
-      slide3Subtitle: 'Product certification, HPLC mycotoxin screening, and HACCP guidance.',
-      slide3Desc: 'A specialized team of Ph.D. researchers and engineers with modern instrumentation in the heart of Lubumbashi.',
-      primaryBtn1: 'Request Analysis',
-      secondaryBtn1: 'Explore Laboratories',
-      primaryBtn2: 'Explore R&D Programs',
-      secondaryBtn2: 'View Pricing Guide',
-      primaryBtn3: 'Submit a Sample',
-      secondaryBtn3: 'Read Publications',
+      title: 'Scientific Excellence Dedicated to Food Safety',
+      description: 'CRAA certifies local food safety, inspects domestic production compliance, and empowers Congolese agri-food industries.',
+      ctaPrimary: 'Request an analysis',
+      ctaSecondary: 'View pricing',
     },
     stats: {
       stat1Label: 'Years of Expertise',
@@ -476,9 +344,6 @@ export const translationsData: Record<Language, Translations> = {
       youtubeDesc: 'Subscribe to watch our documentaries, Director General keynotes, and food processing technical tutorials.',
       youtubeBtn: 'Visit Channel',
     },
-    quotes: {
-      badge: 'Institutional Commitments & Vision',
-    },
     brochure: {
       badge: 'Downloadable Official Document',
       title: 'CRAA Institutional Brochure & Analytical Guide',
@@ -494,31 +359,12 @@ export const translationsData: Record<Language, Translations> = {
       closeBtn: 'Close',
     },
     footer: {
-      aboutTitle: 'About CRAA',
       aboutDesc: 'The Food and Agricultural Research Center (CRAA) is the premier national scientific institution dedicated to food safety testing, laboratory analytics, nutritional innovation, and agri-industry development in DR Congo.',
       tutelage: 'Under the Authority of the Ministry of ESURSI',
-      brochureCtaTitle: '2026 Institutional Brochure',
-      brochureCtaDesc: 'Explore all our testing capabilities, accreditation pathway, and services in our printable official brochure.',
-      brochureCtaBtn: 'Download Brochure (PDF)',
-      newsletterTitle: 'Scientific Newsletter & Regulatory Watch',
-      newsletterDesc: 'Receive our quarterly research bulletins, food safety regulatory alerts, and invitations to CRAA scientific symposiums.',
-      newsletterPlaceholder: 'Enter your work email address...',
-      newsletterBtn: 'Subscribe',
-      newsletterSuccess: 'Thank you! Your subscription to the scientific bulletin has been successfully registered.',
-      newsletterError: 'Please enter a valid email address (e.g., contact@company.cd).',
-      newsletterConsent: 'Your data is secured. Unsubscribe at any time.',
-      partnersTitle: 'Ministries & Partners',
-      labsTitle: 'Laboratories & Services',
-      contactTitle: 'Headquarters Contacts',
+      linksTitle: 'Links',
+      contactTitle: 'Contacts',
       copyright: 'CRAA DRC — Food and Agricultural Research Center | Scientific Institution under the Authority of the Ministry of ESURSI',
       rights: 'Under the Authority of the Ministry of ESURSI (Higher Education, University, Scientific Research and Innovation)',
-    },
-    assistant: {
-      badge: 'CRAA AI Assistant',
-      title: 'Technical Orientation & Quote',
-      placeholder: 'Ask your question about our laboratory tests or standards...',
-      send: 'Send',
-      quickHelp: 'Common topics:',
     },
   },
 };

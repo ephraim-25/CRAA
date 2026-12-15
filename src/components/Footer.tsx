@@ -1,6 +1,5 @@
 import React from 'react';
-import { Wheat, MapPin, Mail, Phone, ExternalLink, Shield, Download, FileDown, Sparkles } from 'lucide-react';
-import { motion } from 'motion/react';
+import { MapPin, Mail, Phone } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { CRAA_SITE } from '../data/site';
 
@@ -10,262 +9,121 @@ interface FooterProps {
   onOpenSitemapModal?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenAnalysisModal, onOpenBrochureModal, onOpenSitemapModal }) => {
-  const { t } = useLanguage();
+/**
+ * Footer — 3 columns: identity, links, unique contacts.
+ * Brochure is a plain link; no banner, no newsletter (§4.9).
+ */
+export const Footer: React.FC<FooterProps> = ({
+  onOpenAnalysisModal,
+  onOpenBrochureModal,
+  onOpenSitemapModal,
+}) => {
+  const { t, language } = useLanguage();
 
-  const handleQuickDownloadPDF = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (onOpenBrochureModal) {
-      onOpenBrochureModal();
-      return;
-    }
-  };
+  const sectionLinks = [
+    { label: t.nav.about, href: '#mot-dg' },
+    { label: t.nav.labs, href: '#laboratoires' },
+    { label: t.nav.research, href: '#recherche' },
+    { label: t.nav.news, href: '#news' },
+    { label: t.nav.contact, href: '#contact' },
+  ];
 
   return (
-    <motion.footer
-      id="contact"
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-      className="bg-[#0b2b22] dark:bg-slate-950 text-slate-300 pt-16 pb-8 border-t border-emerald-900 dark:border-slate-800 relative transition-colors duration-300"
-    >
-      {/* Decorative Gold Top Accent Bar */}
-      <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-500 via-emerald-600 to-amber-400" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Quick Brochure Download Banner Card */}
-        <div className="mb-12 bg-gradient-to-r from-emerald-900/90 to-emerald-950/90 dark:from-slate-900 dark:to-slate-900/90 rounded-2xl p-6 sm:p-7 border border-amber-400/30 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center space-x-4">
-            <div className="w-12 h-12 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center flex-shrink-0 shadow-md">
-              <FileDown className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="inline-flex items-center space-x-1.5 text-amber-300 text-xs font-bold uppercase tracking-wider mb-1">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>{t.footer.brochureCtaTitle}</span>
-              </div>
-              <h3 className="text-lg sm:text-xl font-bold text-white">
-                {t.brochure.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
-                {t.footer.brochureCtaDesc}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
-            <button
-              id="footer-quick-brochure-download"
-              onClick={handleQuickDownloadPDF}
-              className="w-full sm:w-auto flex items-center justify-center space-x-2 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs sm:text-sm px-6 py-3 rounded-xl transition-all shadow-md hover:shadow-lg cursor-pointer whitespace-nowrap"
-            >
-              <Download className="w-4 h-4" />
-              <span>{t.footer.brochureCtaBtn}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Main 4-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-emerald-900/80 dark:border-slate-800">
-          
-          {/* Col 1: About CRAA (4 cols) */}
-          <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-900 text-amber-400 flex items-center justify-center border border-amber-500/40 shadow-sm">
-                <Wheat className="w-6 h-6" />
-              </div>
-              <div>
-                <span className="font-extrabold text-2xl tracking-tight text-white">
-                  CRAA<span className="text-amber-400">.</span>
-                </span>
-                <span className="block text-[10px] font-bold text-amber-300 uppercase tracking-widest">
-                  République Démocratique du Congo
-                </span>
-              </div>
-            </div>
-
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+    <footer id="contact" className="bg-surface border-t border-line">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          {/* Col 1 — identity */}
+          <div className="space-y-4">
+            <span className="text-xl font-semibold tracking-tight text-ink">
+              CRAA<span className="text-gold">.</span>
+            </span>
+            <p className="text-sm text-muted leading-relaxed max-w-xs">
               {t.footer.aboutDesc}
             </p>
-
-            <div className="pt-2 flex items-center space-x-2 text-xs text-emerald-200">
-              <Shield className="w-4 h-4 text-amber-400" />
-              <span>{t.footer.tutelage}</span>
-            </div>
+            <p className="text-caption text-muted">{t.footer.tutelage}</p>
           </div>
 
-          {/* Col 2: Tutelles Ministérielles & Liens Utiles (3 cols) */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider border-b border-emerald-800 dark:border-slate-800 pb-2">
-              {t.footer.partnersTitle}
-            </h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <a
-                  href="https://esursi.gouv.cd"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-amber-300 transition-colors flex items-center justify-between group"
-                >
-                  <span>Ministère de l'ESURSI (Enseignement Supérieur, Universitaire, Recherche Scientifique & Innovation)</span>
-                  <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100 text-amber-400 flex-shrink-0 ml-1" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://industrie.gouv.cd"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-amber-300 transition-colors flex items-center justify-between group"
-                >
-                  <span>Ministère de l'Industrie (RDC)</span>
-                  <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100 text-amber-400 flex-shrink-0 ml-1" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://occ.cd"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-amber-300 transition-colors flex items-center justify-between group"
-                >
-                  <span>Office Congolais de Contrôle (OCC)</span>
-                  <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100 text-amber-400 flex-shrink-0 ml-1" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://unilu.ac.cd"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-amber-300 transition-colors flex items-center justify-between group"
-                >
-                  <span>Université de Lubumbashi (UNILU)</span>
-                  <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100 text-amber-400 flex-shrink-0 ml-1" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://fpi-rdc.cd"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-amber-300 transition-colors flex items-center justify-between group"
-                >
-                  <span>Fonds de Promotion de l'Industrie (FPI)</span>
-                  <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100 text-amber-400 flex-shrink-0 ml-1" />
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 3: Services & Laboratoires (2 cols) */}
-          <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider border-b border-emerald-800 dark:border-slate-800 pb-2">
-              {t.footer.labsTitle}
-            </h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <a href="#laboratoires" className="hover:text-amber-300 transition-colors">
-                  Microbiologie Alimentaire
-                </a>
-              </li>
-              <li>
-                <a href="#laboratoires" className="hover:text-amber-300 transition-colors">
-                  Physico-Chimie & Minéraux
-                </a>
-              </li>
-              <li>
-                <a href="#recherche" className="hover:text-amber-300 transition-colors">
-                  Farine de Manioc (HQCF)
-                </a>
-              </li>
-              <li>
-                <a href="#news" className="hover:text-amber-300 transition-colors">
-                  {t.nav.news} & R&D
-                </a>
-              </li>
-              <li>
-                <a href="#laboratoires" className="hover:text-amber-300 transition-colors">
-                  Audit HACCP & BPH
-                </a>
-              </li>
+          {/* Col 2 — links */}
+          <nav aria-label="Liens de pied de page">
+            <h3 className="text-sm font-semibold text-ink mb-4">{t.footer.linksTitle}</h3>
+            <ul className="space-y-2.5">
+              {sectionLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="text-sm text-muted hover:text-ink transition-colors duration-150 inline-flex items-center gap-1"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
               <li>
                 <button
                   onClick={onOpenAnalysisModal}
-                  className="text-amber-400 font-bold hover:underline mt-1 text-left cursor-pointer"
+                  className="text-sm text-accent font-medium hover:underline cursor-pointer"
                 >
-                  {t.nav.requestAnalysis} →
+                  {t.nav.requestAnalysis}
                 </button>
+              </li>
+              {onOpenBrochureModal && (
+                <li>
+                  <button
+                    onClick={onOpenBrochureModal}
+                    className="text-sm text-muted hover:text-ink transition-colors duration-150 cursor-pointer"
+                  >
+                    {t.nav.downloadBrochure}
+                  </button>
+                </li>
+              )}
+            </ul>
+          </nav>
+
+          {/* Col 3 — unique contacts */}
+          <div>
+            <h3 className="text-sm font-semibold text-ink mb-4">{t.footer.contactTitle}</h3>
+            <ul className="space-y-3 text-sm text-muted">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-muted" aria-hidden="true" />
+                <span>{CRAA_SITE.address}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-muted" aria-hidden="true" />
+                <span>{CRAA_SITE.kinshasaOffice}</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 shrink-0 text-muted" aria-hidden="true" />
+                <a href={`tel:${CRAA_SITE.phone.replace(/\s/g, '')}`} className="hover:text-ink transition-colors duration-150">
+                  {CRAA_SITE.phoneDisplay}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Mail className="w-4 h-4 shrink-0 text-muted" aria-hidden="true" />
+                <a href={`mailto:${CRAA_SITE.email}`} className="hover:text-ink transition-colors duration-150">
+                  {CRAA_SITE.email}
+                </a>
               </li>
             </ul>
           </div>
-
-          {/* Col 4: Contacts du Siège (3 cols) */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider border-b border-emerald-800 dark:border-slate-800 pb-2">
-              {t.footer.contactTitle}
-            </h4>
-            <div className="space-y-2.5 text-xs">
-              <div className="flex items-start space-x-2.5">
-                <MapPin className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-white block">Siège Principal (Lubumbashi) :</strong>
-                  <span>Avenue du CRAA, Lubumbashi, Haut-Katanga, RD Congo</span>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-2.5">
-                <MapPin className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-white block">Antenne de Kinshasa :</strong>
-                  <span>Gombe, Kinshasa, RD Congo</span>
-                </div>
-              </div>
-
-              <div className="flex items-center space-x-2.5">
-                <Phone className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                <span>{CRAA_SITE.phoneDisplay}</span>
-              </div>
-
-              <div className="flex items-center space-x-2.5">
-                <Mail className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                <a href={`mailto:${CRAA_SITE.email}`} className="hover:underline text-amber-300">
-                  {CRAA_SITE.email} / {CRAA_SITE.directionEmail}
-                </a>
-              </div>
-            </div>
-          </div>
-
         </div>
+      </div>
 
-        {/* Bottom Credits & Mentions */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-300/80 gap-3 border-t border-emerald-900/60 dark:border-slate-800 font-medium">
-          <div className="text-center md:text-left">
-            <span>© 2026 CRAA RDC — Centre de Recherche en Agro-Alimentaire</span>
-            <span className="hidden sm:inline mx-2 text-emerald-600">|</span>
-            <span className="text-amber-300 font-semibold block sm:inline mt-1 sm:mt-0">
-              Établissement Scientifique sous tutelle du Ministère de l'ESURSI
-            </span>
-          </div>
-          <div className="flex items-center gap-4 text-slate-400 text-[11px] text-center md:text-right">
+      {/* Bottom bar */}
+      <div className="border-t border-line">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-caption text-muted">
+          <span>© 2026 CRAA RDC — {t.footer.copyright}</span>
+          <div className="flex items-center gap-4">
             {onOpenSitemapModal && (
               <button
-                id="footer-open-sitemap-btn"
                 onClick={onOpenSitemapModal}
-                className="hover:text-amber-300 transition-colors flex items-center gap-1.5 cursor-pointer underline underline-offset-2"
+                className="hover:text-ink transition-colors duration-150 cursor-pointer underline underline-offset-2"
               >
-                <span>Plan du site (sitemap.xml)</span>
+                {language === 'en' ? 'Sitemap' : 'Plan du site'}
               </button>
             )}
-            <span>•</span>
-            <span>République Démocratique du Congo</span>
+            <span>{t.footer.rights}</span>
           </div>
         </div>
-
       </div>
-    </motion.footer>
+    </footer>
   );
 };
-
