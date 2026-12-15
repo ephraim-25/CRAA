@@ -103,21 +103,8 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
 
-  const getCardStyle = (type: ToastType) => {
-    switch (type) {
-      case 'success':
-        return 'border-emerald-200 dark:border-emerald-800 bg-white/95 dark:bg-slate-900/95 text-slate-900 dark:text-slate-100 shadow-emerald-500/10';
-      case 'download':
-        return 'border-amber-300 dark:border-amber-700 bg-white/95 dark:bg-slate-900/95 text-slate-900 dark:text-slate-100 shadow-amber-500/10';
-      case 'warning':
-        return 'border-amber-300 dark:border-amber-800 bg-white/95 dark:bg-slate-900/95 text-slate-900 dark:text-slate-100 shadow-amber-500/10';
-      case 'error':
-        return 'border-red-200 dark:border-red-800 bg-white/95 dark:bg-slate-900/95 text-slate-900 dark:text-slate-100 shadow-red-500/10';
-      case 'info':
-      default:
-        return 'border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 text-slate-900 dark:text-slate-100 shadow-slate-500/10';
-    }
-  };
+  const getCardStyle = (_type: ToastType) =>
+    'border-line bg-surface/95 text-ink shadow-xl';
 
   const getAccentBar = (type: ToastType) => {
     switch (type) {
@@ -166,11 +153,11 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
               {/* Toast Content */}
               <div className="flex-1 pr-2 space-y-1">
-                <h4 className="text-sm font-bold leading-tight text-slate-900 dark:text-white">
+                <h4 className="text-sm font-semibold leading-tight text-ink">
                   {item.title}
                 </h4>
                 {item.message && (
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <p className="text-xs text-muted leading-relaxed">
                     {item.message}
                   </p>
                 )}
@@ -180,7 +167,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                       item.action?.onClick();
                       dismissToast(item.id);
                     }}
-                    className="mt-2 text-xs font-bold text-emerald-700 dark:text-amber-400 hover:underline cursor-pointer"
+                    className="mt-2 text-xs font-semibold text-accent hover:underline cursor-pointer"
                   >
                     {item.action.label}
                   </button>
@@ -190,7 +177,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               {/* Close Button */}
               <button
                 onClick={() => dismissToast(item.id)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="text-muted hover:text-ink transition-colors p-1 rounded-lg hover:bg-bg cursor-pointer"
                 aria-label="Fermer la notification"
               >
                 <X className="w-4 h-4" />

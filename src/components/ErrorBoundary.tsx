@@ -31,20 +31,20 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
   render() {
     if (this.state.hasError) {
       return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-100 dark:bg-slate-950 p-6">
-          <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center shadow-xl space-y-4">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-bg p-6">
+          <div className="max-w-md w-full bg-surface border border-line rounded-xl p-8 text-center shadow-xl space-y-4">
             <div className="w-12 h-12 rounded-full bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center mx-auto">
               <AlertTriangle className="w-6 h-6" />
             </div>
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+            <h2 className="text-lg font-bold text-ink">
               Une erreur est survenue
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-sm text-muted leading-relaxed">
               Ce module n'a pas pu être affiché. Le reste du site reste accessible.
             </p>
             <button
               onClick={this.handleRetry}
-              className="inline-flex items-center space-x-2 bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 bg-accent hover:opacity-90 text-on-accent text-sm font-semibold px-5 py-2.5 rounded-lg transition-opacity cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Réessayer</span>

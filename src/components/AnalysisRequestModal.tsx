@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from 'react';
 import {
-  X,
   FlaskConical,
   CheckCircle2,
   AlertCircle,
@@ -10,8 +9,6 @@ import {
   Mail,
   Package,
   Calendar,
-  Check,
-  Info,
   Download,
   Printer,
 } from 'lucide-react';
@@ -20,6 +17,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 import { generateAnalysisReceiptPdf } from '../utils/pdfGenerator';
 import { CRAA_SITE } from '../data/site';
+import { Modal, Field, fieldInputClass, Button } from './ui';
 
 interface AnalysisRequestModalProps {
   isOpen: boolean;
@@ -35,6 +33,11 @@ const AVAILABLE_ANALYSES = [
   { id: 'eau-potabilite', label: 'Pack Potabilité Eau Industrielle & Boisson (Complet)', labelEn: 'Industrial & Drinking Water Potability Package', price: 85, lab: 'Microbio & Chimie' },
   { id: 'certif-occ', label: 'Dossier Technique & Bulletin Certifié Homologation OCC', labelEn: 'OCC Technical Compliance & Certification Report', price: 120, lab: 'Certification' },
 ];
+
+const fieldState = (touchedFlag: boolean | undefined, hasError: string | undefined, hasValue: boolean) => ({
+  error: !!(touchedFlag && hasError),
+  valid: !!(touchedFlag && !hasError && hasValue),
+});
 
 export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOpen, onClose }) => {
   const { language } = useLanguage();
@@ -66,21 +69,18 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
   const errors = useMemo(() => {
     const errs: Record<string, string> = {};
 
-    // Organization validation
     if (!formData.organizationName.trim()) {
       errs.organizationName = language === 'en' ? 'Company or organization name is required.' : 'Le nom de l’entreprise ou de la coopérative est obligatoire.';
     } else if (formData.organizationName.trim().length < 3) {
       errs.organizationName = language === 'en' ? 'Must be at least 3 characters long.' : 'Doit contenir au moins 3 caractères.';
     }
 
-    // Contact Person validation
     if (!formData.contactPerson.trim()) {
       errs.contactPerson = language === 'en' ? 'Contact person name is required.' : 'Le nom du responsable ou demandeur est obligatoire.';
     } else if (formData.contactPerson.trim().length < 3) {
       errs.contactPerson = language === 'en' ? 'Must be at least 3 characters long.' : 'Doit contenir au moins 3 caractères.';
     }
 
-    // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.email.trim()) {
       errs.email = language === 'en' ? 'Work email address is required.' : 'L’adresse email professionnelle est obligatoire.';
@@ -88,7 +88,6 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
       errs.email = language === 'en' ? 'Please provide a valid email format (e.g. contact@domain.cd).' : 'Format d’email invalide (ex: qualite@entreprise.cd).';
     }
 
-    // Phone validation (accepts DRC formats like +243..., 081..., 099...)
     const cleanPhone = formData.phone.replace(/[\s().-]/g, '');
     const phoneRegex = /^(\+?\d{8,15})$/;
     if (!formData.phone.trim()) {
@@ -97,14 +96,12 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
       errs.phone = language === 'en' ? 'Invalid phone format (e.g. +243 81 234 5678).' : 'Numéro invalide (ex: +243 81 234 5678 ou 0997000000).';
     }
 
-    // Sample Quantity validation
     if (!formData.sampleQuantity.trim()) {
       errs.sampleQuantity = language === 'en' ? 'Sample quantity is required.' : 'Précisez le volume ou nombre de lots d’échantillons.';
     } else if (formData.sampleQuantity.trim().length < 2) {
       errs.sampleQuantity = language === 'en' ? 'Please provide specific quantity info.' : 'Veuillez préciser la quantité (ex: 2 pots de 500g).';
     }
 
-    // Analysis selection validation
     if (formData.analysisTypes.length === 0) {
       errs.analysisTypes = language === 'en' ? 'Please select at least one analysis parameter.' : 'Veuillez sélectionner au moins un paramètre d’analyse.';
     }
@@ -113,8 +110,8 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
   }, [formData, language]);
 
   const isValid = Object.keys(errors).length === 0;
+  const showError = (field: string) => !!(touched[field] || submitAttempted) && !!errors[field];
 
-  // Calculate completion percentage
   const totalRequiredFields = 5;
   const completedFields = [
     !errors.organizationName && formData.organizationName,
@@ -150,7 +147,6 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
     e.preventDefault();
     setSubmitAttempted(true);
 
-    // Mark all fields as touched to show errors if any
     setTouched({
       organizationName: true,
       contactPerson: true,
@@ -248,372 +244,244 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
     return `mailto:${CRAA_SITE.email}?subject=${subject}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
   };
 
-  if (!isOpen) return null;
+  const modalTitle = language === 'en'
+    ? 'Official Analysis & Quotation Request'
+    : 'Demande Officielle d’Analyse & Devis';
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 max-w-3xl w-full overflow-hidden flex flex-col max-h-[92vh]">
-        
-        {/* Modal Header */}
-        <div className="bg-emerald-950 px-6 py-4 text-white flex items-center justify-between border-b border-emerald-800">
-          <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-xl bg-emerald-800 text-amber-400 border border-amber-500/30 shadow-inner">
-              <FlaskConical className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-lg font-bold text-white leading-snug">
-                {language === 'en' ? 'Official Analysis & Quotation Request' : 'Demande Officielle d’Analyse & Devis'}
-              </h3>
-              <p className="text-xs text-emerald-300">
-                {language === 'en' ? 'Agro-Food Research Center (CRAA - Lubumbashi / Kinshasa)' : 'Centre de Recherche en Agro-Alimentaire (CRAA - Lubumbashi / Kinshasa)'}
-              </p>
-            </div>
-          </div>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={modalTitle}
+      maxWidth="max-w-3xl"
+    >
+      <div className="p-6">
+        <p className="text-sm text-muted mb-4">
+          {language === 'en'
+            ? 'Agro-Food Research Center (CRAA - Lubumbashi / Kinshasa). This form prepares a request sheet with real-time validation — you then download the PDF or send it by email to the CRAA.'
+            : 'Centre de Recherche en Agro-Alimentaire (CRAA - Lubumbashi / Kinshasa). Ce formulaire prépare une fiche de demande avec validation instantanée — vous pourrez ensuite télécharger le PDF ou l’envoyer par email au CRAA.'}
+        </p>
 
-          <button
-            id="close-analysis-modal-btn"
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-emerald-900 transition-colors cursor-pointer"
-            aria-label="Fermer le formulaire"
-          >
-            <X className="w-6 h-6" />
-          </button>
-        </div>
-
-        {/* Real-time Progress Bar */}
         {!isSubmitted && (
-          <div className="bg-slate-100 dark:bg-slate-800/80 px-6 py-2 border-b border-slate-200 dark:border-slate-700/60 flex items-center justify-between text-xs">
-            <div className="flex items-center space-x-2">
-              <span className="font-semibold text-slate-700 dark:text-slate-200">
-                {language === 'en' ? 'Form Validation:' : 'Validation du dossier :'}
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-bg px-4 py-2.5">
+            <div className="flex items-center gap-2 text-sm">
+              <span className="font-medium text-ink">
+                {language === 'en' ? 'Form validation:' : 'Validation du dossier :'}
               </span>
-              <span className={`font-bold px-2 py-0.5 rounded text-[11px] ${
+              <span className={`text-caption font-semibold px-2 py-0.5 rounded-full border ${
                 isValid
-                  ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700'
-                  : 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700'
+                  ? 'border-accent/30 bg-accent/10 text-accent'
+                  : 'border-line bg-surface text-muted'
               }`}>
                 {completedFields} / {totalRequiredFields} {language === 'en' ? 'fields complete' : 'critères validés'}
               </span>
             </div>
-
-            <div className="flex items-center space-x-2 w-32 sm:w-48">
-              <div className="flex-1 bg-slate-200 dark:bg-slate-700 rounded-full h-2 overflow-hidden">
+            <div className="flex items-center gap-2 w-32 sm:w-48">
+              <div className="flex-1 h-1.5 rounded-full bg-line overflow-hidden">
                 <div
-                  className={`h-full transition-all duration-300 ${
-                    isValid ? 'bg-emerald-500' : progressPercent > 50 ? 'bg-amber-400' : 'bg-slate-400'
-                  }`}
+                  className={`h-full transition-all duration-300 ${isValid ? 'bg-accent' : 'bg-muted'}`}
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
-              <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">{progressPercent}%</span>
+              <span className="text-caption text-muted font-mono">{progressPercent}%</span>
             </div>
           </div>
         )}
 
-        {/* Modal Content */}
-        <div className="p-6 overflow-y-auto flex-1 text-slate-800 dark:text-slate-200">
-          {isSubmitted ? (
-            <div className="py-10 text-center space-y-4 max-w-md mx-auto animate-in zoom-in-95">
-              <div className="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-amber-400 rounded-full flex items-center justify-center mx-auto shadow-inner ring-4 ring-emerald-500/20">
-                <CheckCircle2 className="w-10 h-10" />
-              </div>
-              <h4 className="text-xl font-extrabold text-slate-900 dark:text-white">
-                {language === 'en' ? 'Your request sheet is ready' : 'Votre fiche est prête'}
-              </h4>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        {isSubmitted ? (
+          <div className="py-8 text-center space-y-4 max-w-md mx-auto">
+            <div className="w-14 h-14 bg-accent/10 text-accent rounded-full flex items-center justify-center mx-auto">
+              <CheckCircle2 className="w-8 h-8" />
+            </div>
+            <h4 className="text-h3 text-ink">
+              {language === 'en' ? 'Your request sheet is ready' : 'Votre fiche est prête'}
+            </h4>
+            <p className="text-sm text-muted leading-relaxed">
+              {language === 'en'
+                ? 'This sheet summarizes your analysis request under reference '
+                : 'Cette fiche récapitule votre demande d’analyse sous la référence '}
+              <strong className="text-ink font-mono text-base block mt-1">
+                {generatedRef || 'CRAA-REC-2026-042'}
+              </strong>
+              <span className="block mt-1">
                 {language === 'en'
-                  ? 'This sheet summarizes your analysis request under reference '
-                  : 'Cette fiche récapitule votre demande d’analyse sous la référence '}
-                <strong className="text-emerald-700 dark:text-amber-400 font-mono text-base block mt-1">
-                  {generatedRef || 'CRAA-REC-2026-042'}
-                </strong>
-                <span className="block mt-1">
-                  {language === 'en'
-                    ? 'No request has been sent yet: download the PDF or send it by email to the CRAA secretariat to finalize it.'
-                    : 'Aucune demande n’a encore été envoyée : téléchargez le PDF ou envoyez-la par email au secrétariat du CRAA pour la finaliser.'}
-                </span>
-              </p>
-              
-              <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-left space-y-2">
-                <div className="font-bold text-slate-900 dark:text-white flex items-center space-x-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-amber-400" />
-                  <span>{language === 'en' ? 'Sample Packaging Guidelines:' : 'Consignes de conditionnement :'}</span>
-                </div>
-                <div className="text-slate-600 dark:text-slate-300">
-                  • {language === 'en' ? 'Solid samples: min. 500g in sealed sterile bag.' : 'Échantillons solides : min. 500g sous sachet stérile fermé.'}
-                </div>
-                <div className="text-slate-600 dark:text-slate-300">
-                  • {language === 'en' ? 'Liquid samples: min. 1L in leak-proof bottle.' : 'Échantillons liquides : min. 1L sous flaconnage étanche.'}
-                </div>
-                <div className="text-slate-600 dark:text-slate-300">
-                  • {language === 'en' ? 'Drop-off location: CRAA Headquarters, Av. du CRAA, Lubumbashi.' : 'Adresse de dépôt : Siège CRAA, Av. du CRAA, Lubumbashi.'}
-                </div>
+                  ? 'No request has been sent yet: download the PDF or send it by email to the CRAA secretariat to finalize it.'
+                  : 'Aucune demande n’a encore été envoyée : téléchargez le PDF ou envoyez-la par email au secrétariat du CRAA pour la finaliser.'}
+              </span>
+            </p>
+
+            <div className="bg-bg p-4 rounded-xl border border-line text-sm text-left space-y-2">
+              <div className="font-semibold text-ink flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-accent" />
+                <span>{language === 'en' ? 'Sample Packaging Guidelines:' : 'Consignes de conditionnement :'}</span>
               </div>
+              <p className="text-muted">
+                • {language === 'en' ? 'Solid samples: min. 500g in sealed sterile bag.' : 'Échantillons solides : min. 500g sous sachet stérile fermé.'}
+              </p>
+              <p className="text-muted">
+                • {language === 'en' ? 'Liquid samples: min. 1L in leak-proof bottle.' : 'Échantillons liquides : min. 1L sous flaconnage étanche.'}
+              </p>
+              <p className="text-muted">
+                • {language === 'en' ? 'Drop-off location: CRAA Headquarters, Av. du CRAA, Lubumbashi.' : 'Adresse de dépôt : Siège CRAA, Av. du CRAA, Lubumbashi.'}
+              </p>
+            </div>
 
-              {/* PDF Voucher Download & Actions */}
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <button
-                  id="download-receipt-pdf-btn"
-                  onClick={handleDownloadReceipt}
-                  className="w-full sm:w-auto flex items-center justify-center space-x-2 bg-emerald-800 hover:bg-emerald-900 dark:bg-amber-400 dark:hover:bg-amber-300 dark:text-emerald-950 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition-all shadow-md cursor-pointer"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>{language === 'en' ? 'Download PDF Receipt Voucher' : 'Télécharger le Récépissé (PDF)'}</span>
-                </button>
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Button
+                id="download-receipt-pdf-btn"
+                onClick={handleDownloadReceipt}
+                icon={<Download className="w-4 h-4" />}
+                iconPosition="start"
+              >
+                {language === 'en' ? 'Download PDF Receipt' : 'Télécharger le Récépissé (PDF)'}
+              </Button>
 
-                <a
-                  id="send-request-email-btn"
-                  href={buildMailtoLink()}
-                  className="w-full sm:w-auto flex items-center justify-center space-x-2 bg-emerald-800 hover:bg-emerald-900 dark:bg-amber-400 dark:hover:bg-amber-300 dark:text-emerald-950 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition-all shadow-md cursor-pointer"
-                >
-                  <Mail className="w-4 h-4" />
-                  <span>{language === 'en' ? 'Send by Email' : 'Envoyer par email'}</span>
-                </a>
+              <Button
+                id="send-request-email-btn"
+                href={buildMailtoLink()}
+                variant="secondary"
+                icon={<Mail className="w-4 h-4" />}
+                iconPosition="start"
+              >
+                {language === 'en' ? 'Send by Email' : 'Envoyer par email'}
+              </Button>
 
-                <button
-                  id="print-receipt-btn"
-                  onClick={handlePrint}
-                  className="w-full sm:w-auto flex items-center justify-center space-x-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold px-4 py-2.5 rounded-xl text-xs transition-colors cursor-pointer border border-slate-300 dark:border-slate-700"
-                >
-                  <Printer className="w-4 h-4" />
-                  <span>{language === 'en' ? 'Print' : 'Imprimer'}</span>
-                </button>
+              <Button
+                id="print-receipt-btn"
+                variant="secondary"
+                onClick={handlePrint}
+                icon={<Printer className="w-4 h-4" />}
+                iconPosition="start"
+              >
+                {language === 'en' ? 'Print' : 'Imprimer'}
+              </Button>
 
-                <button
-                  id="close-success-btn"
-                  onClick={() => {
-                    setIsSubmitted(false);
-                    setSubmitAttempted(false);
-                    onClose();
-                  }}
-                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer"
+              <Button
+                id="close-success-btn"
+                variant="link"
+                onClick={() => {
+                  setIsSubmitted(false);
+                  setSubmitAttempted(false);
+                  onClose();
+                }}
+              >
+                {language === 'en' ? 'Close' : 'Fermer'}
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+
+            {submitAttempted && !isValid && (
+              <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-lg p-3 flex items-center gap-2 text-sm text-red-700 dark:text-red-300">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>
+                  {language === 'en'
+                    ? 'Please correct the highlighted fields before submitting your analysis request.'
+                    : 'Veuillez corriger les champs surlignés avant de soumettre votre demande.'}
+                </span>
+              </div>
+            )}
+
+            {/* Section 1: Identification */}
+            <div className="space-y-4">
+              <h4 className="text-sm font-semibold text-ink border-b border-line pb-2 flex items-center gap-2">
+                <Building className="w-4 h-4 text-accent" aria-hidden="true" />
+                <span>{language === 'en' ? '1. Applicant & Company Details' : '1. Identification du Demandeur'}</span>
+              </h4>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Field
+                  label={language === 'en' ? 'Organization / Company / Coop' : 'Entreprise / Coopérative / Demandeur'}
+                  required
+                  error={showError('organizationName') ? errors.organizationName : undefined}
                 >
-                  {language === 'en' ? 'Close' : 'Fermer'}
-                </button>
+                  {(fieldProps) => (
+                    <input
+                      {...fieldProps}
+                      type="text"
+                      placeholder="Ex: Minoterie du Katanga SARL"
+                      value={formData.organizationName}
+                      onChange={(e) => setFormData({ ...formData, organizationName: e.target.value })}
+                      onBlur={() => markTouched('organizationName')}
+                      className={fieldInputClass(fieldState(touched.organizationName, errors.organizationName, !!formData.organizationName.trim()))}
+                    />
+                  )}
+                </Field>
+
+                <Field
+                  label={language === 'en' ? 'Quality Manager / Contact' : 'Nom du Contact / Responsable Qualité'}
+                  required
+                  error={showError('contactPerson') ? errors.contactPerson : undefined}
+                >
+                  {(fieldProps) => (
+                    <input
+                      {...fieldProps}
+                      type="text"
+                      placeholder="Ex: Ir. Marc Mukendi"
+                      value={formData.contactPerson}
+                      onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
+                      onBlur={() => markTouched('contactPerson')}
+                      className={fieldInputClass(fieldState(touched.contactPerson, errors.contactPerson, !!formData.contactPerson.trim()))}
+                    />
+                  )}
+                </Field>
+
+                <Field
+                  label={language === 'en' ? 'Professional Email' : 'Email Professionnel'}
+                  required
+                  error={showError('email') ? errors.email : undefined}
+                  hint={errors.email ? undefined : (language === 'en' ? 'We will send the analytical report to this address.' : 'Le bulletin d’analyse certifié sera transmis à cette adresse.')}
+                >
+                  {(fieldProps) => (
+                    <input
+                      {...fieldProps}
+                      type="email"
+                      placeholder="qualite@entreprise.cd"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      onBlur={() => markTouched('email')}
+                      className={fieldInputClass(fieldState(touched.email, errors.email, !!formData.email.trim()))}
+                    />
+                  )}
+                </Field>
+
+                <Field
+                  label={language === 'en' ? 'Phone / WhatsApp' : 'Téléphone / WhatsApp'}
+                  required
+                  error={showError('phone') ? errors.phone : undefined}
+                  hint={errors.phone ? undefined : (language === 'en' ? 'Used for urgent sample confirmation & notifications.' : 'Pour le suivi direct de la réception au laboratoire.')}
+                >
+                  {(fieldProps) => (
+                    <input
+                      {...fieldProps}
+                      type="tel"
+                      placeholder="+243 81 234 5678"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      onBlur={() => markTouched('phone')}
+                      className={fieldInputClass(fieldState(touched.phone, errors.phone, !!formData.phone.trim()))}
+                    />
+                  )}
+                </Field>
               </div>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-              
-              {/* Top Banner Notice */}
-              <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl p-3.5 flex items-start space-x-3 text-xs text-amber-900 dark:text-amber-200">
-                <Info className="w-4 h-4 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
-                <p>
-                  {language === 'en'
-                    ? 'This form helps food manufacturers, flour mills, bakeries, cooperatives and researchers estimate costs and prepare a request sheet with real-time input verification. You will then download the PDF or send it by email to the CRAA.'
-                    : 'Ce formulaire permet aux industriels, minoteries, boulangeries, coopératives et chercheurs d’estimer leurs coûts et de préparer une fiche de demande avec validation instantanée. Vous pourrez ensuite télécharger le PDF ou l’envoyer par email au CRAA.'}
-                </p>
-              </div>
 
-              {/* Submit Error Summary banner */}
-              {submitAttempted && !isValid && (
-                <div className="bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-xl p-3 flex items-center space-x-2.5 text-xs text-red-700 dark:text-red-300 animate-in fade-in">
-                  <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-600 dark:text-red-400" />
-                  <span>
-                    {language === 'en'
-                      ? 'Please correct the highlighted fields before submitting your analysis request.'
-                      : 'Veuillez corriger les champs surlignés en rouge avant de soumettre votre demande.'}
-                  </span>
-                </div>
-              )}
+            {/* Section 2: Matrix / Sample Details */}
+            <div className="space-y-4">
+              <h4 className="text-sm font-semibold text-ink border-b border-line pb-2 flex items-center gap-2">
+                <Package className="w-4 h-4 text-accent" aria-hidden="true" />
+                <span>{language === 'en' ? '2. Food Matrix & Sample Logistics' : '2. Matrice & Type de Produit'}</span>
+              </h4>
 
-              {/* Section 1: Identification */}
-              <div className="space-y-3">
-                <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-1.5 flex items-center space-x-2">
-                  <Building className="w-4 h-4 text-emerald-700 dark:text-amber-400" />
-                  <span>{language === 'en' ? '1. Applicant & Company Details' : '1. Identification du Demandeur'}</span>
-                </h4>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  
-                  {/* Organization Name */}
-                  <div>
-                    <div className="flex justify-between items-center mb-1">
-                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                        {language === 'en' ? 'Organization / Company / Coop *' : 'Entreprise / Coopérative / Demandeur *'}
-                      </label>
-                      {touched.organizationName && !errors.organizationName && (
-                        <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center space-x-0.5">
-                          <Check className="w-3 h-3" />
-                          <span>{language === 'en' ? 'Valid' : 'Valide'}</span>
-                        </span>
-                      )}
-                    </div>
-                    <div className="relative">
-                      <input
-                        id="form-org-name"
-                        type="text"
-                        placeholder="Ex: Minoterie du Katanga SARL"
-                        value={formData.organizationName}
-                        onChange={(e) => {
-                          setFormData({ ...formData, organizationName: e.target.value });
-                        }}
-                        onBlur={() => markTouched('organizationName')}
-                        className={`w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-lg border transition-colors focus:outline-none bg-white dark:bg-slate-800 text-slate-900 dark:text-white ${
-                          touched.organizationName && errors.organizationName
-                            ? 'border-red-500 focus:border-red-600 bg-red-50/20'
-                            : touched.organizationName && !errors.organizationName
-                            ? 'border-emerald-500 focus:border-emerald-600'
-                            : 'border-slate-300 dark:border-slate-700 focus:border-emerald-600 dark:focus:border-amber-400'
-                        }`}
-                      />
-                    </div>
-                    {touched.organizationName && errors.organizationName && (
-                      <p className="mt-1 text-[11px] text-red-600 dark:text-red-400 flex items-center space-x-1">
-                        <AlertCircle className="w-3 h-3 flex-shrink-0" />
-                        <span>{errors.organizationName}</span>
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Contact Person */}
-                  <div>
-                    <div className="flex justify-between items-center mb-1">
-                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                        {language === 'en' ? 'Quality Manager / Contact *' : 'Nom du Contact / Responsable Qualité *'}
-                      </label>
-                      {touched.contactPerson && !errors.contactPerson && (
-                        <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center space-x-0.5">
-                          <Check className="w-3 h-3" />
-                          <span>{language === 'en' ? 'Valid' : 'Valide'}</span>
-                        </span>
-                      )}
-                    </div>
-                    <div className="relative">
-                      <input
-                        id="form-contact-person"
-                        type="text"
-                        placeholder="Ex: Ir. Marc Mukendi"
-                        value={formData.contactPerson}
-                        onChange={(e) => {
-                          setFormData({ ...formData, contactPerson: e.target.value });
-                        }}
-                        onBlur={() => markTouched('contactPerson')}
-                        className={`w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-lg border transition-colors focus:outline-none bg-white dark:bg-slate-800 text-slate-900 dark:text-white ${
-                          touched.contactPerson && errors.contactPerson
-                            ? 'border-red-500 focus:border-red-600 bg-red-50/20'
-                            : touched.contactPerson && !errors.contactPerson
-                            ? 'border-emerald-500 focus:border-emerald-600'
-                            : 'border-slate-300 dark:border-slate-700 focus:border-emerald-600 dark:focus:border-amber-400'
-                        }`}
-                      />
-                    </div>
-                    {touched.contactPerson && errors.contactPerson && (
-                      <p className="mt-1 text-[11px] text-red-600 dark:text-red-400 flex items-center space-x-1">
-                        <AlertCircle className="w-3 h-3 flex-shrink-0" />
-                        <span>{errors.contactPerson}</span>
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Email */}
-                  <div>
-                    <div className="flex justify-between items-center mb-1">
-                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                        {language === 'en' ? 'Professional Email *' : 'Email Professionnel *'}
-                      </label>
-                      {touched.email && !errors.email && (
-                        <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center space-x-0.5">
-                          <Check className="w-3 h-3" />
-                          <span>{language === 'en' ? 'Valid' : 'Valide'}</span>
-                        </span>
-                      )}
-                    </div>
-                    <div className="relative">
-                      <input
-                        id="form-email"
-                        type="email"
-                        placeholder="qualite@entreprise.cd"
-                        value={formData.email}
-                        onChange={(e) => {
-                          setFormData({ ...formData, email: e.target.value });
-                        }}
-                        onBlur={() => markTouched('email')}
-                        className={`w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-lg border transition-colors focus:outline-none bg-white dark:bg-slate-800 text-slate-900 dark:text-white ${
-                          touched.email && errors.email
-                            ? 'border-red-500 focus:border-red-600 bg-red-50/20'
-                            : touched.email && !errors.email
-                            ? 'border-emerald-500 focus:border-emerald-600'
-                            : 'border-slate-300 dark:border-slate-700 focus:border-emerald-600 dark:focus:border-amber-400'
-                        }`}
-                      />
-                    </div>
-                    {touched.email && errors.email ? (
-                      <p className="mt-1 text-[11px] text-red-600 dark:text-red-400 flex items-center space-x-1">
-                        <AlertCircle className="w-3 h-3 flex-shrink-0" />
-                        <span>{errors.email}</span>
-                      </p>
-                    ) : (
-                      <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
-                        {language === 'en' ? 'We will send the analytical report to this address.' : 'Le bulletin d’analyse certifié sera transmis à cette adresse.'}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Phone */}
-                  <div>
-                    <div className="flex justify-between items-center mb-1">
-                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                        {language === 'en' ? 'Phone / WhatsApp *' : 'Téléphone / WhatsApp *'}
-                      </label>
-                      {touched.phone && !errors.phone && (
-                        <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center space-x-0.5">
-                          <Check className="w-3 h-3" />
-                          <span>{language === 'en' ? 'Valid' : 'Valide'}</span>
-                        </span>
-                      )}
-                    </div>
-                    <div className="relative">
-                      <input
-                        id="form-phone"
-                        type="tel"
-                        placeholder="+243 81 234 5678"
-                        value={formData.phone}
-                        onChange={(e) => {
-                          setFormData({ ...formData, phone: e.target.value });
-                        }}
-                        onBlur={() => markTouched('phone')}
-                        className={`w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-lg border transition-colors focus:outline-none bg-white dark:bg-slate-800 text-slate-900 dark:text-white ${
-                          touched.phone && errors.phone
-                            ? 'border-red-500 focus:border-red-600 bg-red-50/20'
-                            : touched.phone && !errors.phone
-                            ? 'border-emerald-500 focus:border-emerald-600'
-                            : 'border-slate-300 dark:border-slate-700 focus:border-emerald-600 dark:focus:border-amber-400'
-                        }`}
-                      />
-                    </div>
-                    {touched.phone && errors.phone ? (
-                      <p className="mt-1 text-[11px] text-red-600 dark:text-red-400 flex items-center space-x-1">
-                        <AlertCircle className="w-3 h-3 flex-shrink-0" />
-                        <span>{errors.phone}</span>
-                      </p>
-                    ) : (
-                      <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
-                        {language === 'en' ? 'Used for urgent sample confirmation & notifications.' : 'Pour le suivi direct de la réception au laboratoire.'}
-                      </p>
-                    )}
-                  </div>
-
-                </div>
-              </div>
-
-              {/* Section 2: Matrix / Sample Details */}
-              <div className="space-y-3">
-                <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-1.5 flex items-center space-x-2">
-                  <Package className="w-4 h-4 text-emerald-700 dark:text-amber-400" />
-                  <span>{language === 'en' ? '2. Food Matrix & Sample Logistics' : '2. Matrice & Type de Produit'}</span>
-                </h4>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                      {language === 'en' ? 'Product Category' : 'Catégorie de Denrée'}
-                    </label>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <Field label={language === 'en' ? 'Product Category' : 'Catégorie de Denrée'}>
+                  {(fieldProps) => (
                     <select
-                      id="form-product-type"
+                      {...fieldProps}
                       value={formData.productType}
                       onChange={(e) => setFormData({ ...formData, productType: e.target.value })}
-                      className="w-full text-xs sm:text-sm px-3.5 py-2.5 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-emerald-700 dark:focus:border-amber-400 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                      className={fieldInputClass()}
                     >
                       <option>Farine de Maïs / Semoule</option>
                       <option>Farine de Manioc (HQCF) / Panifiable</option>
@@ -624,191 +492,166 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
                       <option>Conserves & Produits transformés</option>
                       <option>Autre matrice alimentaire</option>
                     </select>
-                  </div>
+                  )}
+                </Field>
 
-                  <div>
-                    <div className="flex justify-between items-center mb-1">
-                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                        {language === 'en' ? 'Quantity & Batches *' : 'Quantité & Nombre de lots *'}
-                      </label>
-                      {touched.sampleQuantity && !errors.sampleQuantity && (
-                        <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center space-x-0.5">
-                          <Check className="w-3 h-3" />
-                          <span>{language === 'en' ? 'Valid' : 'Valide'}</span>
-                        </span>
-                      )}
-                    </div>
+                <Field
+                  label={language === 'en' ? 'Quantity & Batches' : 'Quantité & Nombre de lots'}
+                  required
+                  error={showError('sampleQuantity') ? errors.sampleQuantity : undefined}
+                >
+                  {(fieldProps) => (
                     <input
-                      id="form-sample-quantity"
+                      {...fieldProps}
                       type="text"
                       value={formData.sampleQuantity}
-                      onChange={(e) => {
-                        setFormData({ ...formData, sampleQuantity: e.target.value });
-                      }}
+                      onChange={(e) => setFormData({ ...formData, sampleQuantity: e.target.value })}
                       onBlur={() => markTouched('sampleQuantity')}
                       placeholder="Ex: 3 échantillons de 500g"
-                      className={`w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-lg border transition-colors focus:outline-none bg-white dark:bg-slate-800 text-slate-900 dark:text-white ${
-                        touched.sampleQuantity && errors.sampleQuantity
-                          ? 'border-red-500 focus:border-red-600 bg-red-50/20'
-                          : touched.sampleQuantity && !errors.sampleQuantity
-                          ? 'border-emerald-500 focus:border-emerald-600'
-                          : 'border-slate-300 dark:border-slate-700 focus:border-emerald-600 dark:focus:border-amber-400'
-                      }`}
+                      className={fieldInputClass(fieldState(touched.sampleQuantity, errors.sampleQuantity, !!formData.sampleQuantity.trim()))}
                     />
-                    {touched.sampleQuantity && errors.sampleQuantity && (
-                      <p className="mt-1 text-[11px] text-red-600 dark:text-red-400 flex items-center space-x-1">
-                        <AlertCircle className="w-3 h-3 flex-shrink-0" />
-                        <span>{errors.sampleQuantity}</span>
-                      </p>
-                    )}
-                  </div>
+                  )}
+                </Field>
 
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                      {language === 'en' ? 'Deposit Location' : 'Ville de Dépôt'}
-                    </label>
+                <Field label={language === 'en' ? 'Deposit Location' : 'Ville de Dépôt'}>
+                  {(fieldProps) => (
                     <select
-                      id="form-city"
+                      {...fieldProps}
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className="w-full text-xs sm:text-sm px-3.5 py-2.5 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-emerald-700 dark:focus:border-amber-400 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                      className={fieldInputClass()}
                     >
                       <option>Lubumbashi (Laboratoire Principal)</option>
                       <option>Kinshasa (Antenne de Liaison CRAA)</option>
                       <option>Kolwezi / Likasi (Point Relais)</option>
                     </select>
-                  </div>
+                  )}
+                </Field>
+              </div>
+            </div>
+
+            {/* Section 3: Analysis Selection & Calculator */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between border-b border-line pb-2">
+                <h4 className="text-sm font-semibold text-ink flex items-center gap-2">
+                  <FlaskConical className="w-4 h-4 text-accent" aria-hidden="true" />
+                  <span>{language === 'en' ? '3. Required Parameters & Testing Packages' : '3. Paramètres & Analyses Requises'}</span>
+                </h4>
+                <span className="text-sm text-muted">
+                  {formData.analysisTypes.length} {language === 'en' ? 'selected' : 'sélectionné(s)'}
+                </span>
+              </div>
+
+              {showError('analysisTypes') && (
+                <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-300 flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{errors.analysisTypes}</span>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {AVAILABLE_ANALYSES.map((analysis) => {
+                  const isChecked = formData.analysisTypes.includes(analysis.id);
+                  return (
+                    <label
+                      key={analysis.id}
+                      className={`p-3 rounded-lg border text-sm flex items-start gap-2.5 cursor-pointer transition-colors duration-150 ${
+                        isChecked
+                          ? 'border-accent bg-accent/5 text-ink'
+                          : 'border-line bg-surface text-muted hover:border-muted'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={() => toggleAnalysis(analysis.id)}
+                        className="mt-0.5 accent-[var(--color-accent)]"
+                      />
+                      <span className="flex-1">
+                        <span className="block leading-snug">
+                          {language === 'en' ? analysis.labelEn : analysis.label}
+                        </span>
+                        <span className="flex justify-between items-center mt-1 text-caption text-muted">
+                          <span>{analysis.lab}</span>
+                          <span className="font-semibold text-accent">{analysis.price} USD</span>
+                        </span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Urgency & Total */}
+            <div className="rounded-xl border border-line bg-surface p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div>
+                <div className="text-sm font-semibold text-ink flex items-center gap-1.5">
+                  <Calendar className="w-4 h-4 text-accent" aria-hidden="true" />
+                  <span>{language === 'en' ? 'Processing Time' : 'Délai de Traitement'}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-5 mt-2 text-sm">
+                  <label className="flex items-center gap-2 text-muted cursor-pointer">
+                    <input
+                      type="radio"
+                      name="urgency"
+                      checked={formData.urgency === 'standard'}
+                      onChange={() => setFormData({ ...formData, urgency: 'standard' })}
+                      className="accent-[var(--color-accent)]"
+                    />
+                    <span>{language === 'en' ? 'Standard (3-5 days)' : 'Standard (3 - 5 jours)'}</span>
+                  </label>
+                  <label className="flex items-center gap-2 text-ink font-medium cursor-pointer">
+                    <input
+                      type="radio"
+                      name="urgency"
+                      checked={formData.urgency === 'express'}
+                      onChange={() => setFormData({ ...formData, urgency: 'express' })}
+                      className="accent-[var(--color-accent)]"
+                    />
+                    <span>{language === 'en' ? 'Express 48h (+35%)' : 'Express 48h (+35%)'}</span>
+                  </label>
                 </div>
               </div>
 
-              {/* Section 3: Analysis Selection & Calculator */}
-              <div className="space-y-3">
-                <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-1.5">
-                  <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider flex items-center space-x-2">
-                    <FlaskConical className="w-4 h-4 text-emerald-700 dark:text-amber-400" />
-                    <span>{language === 'en' ? '3. Required Parameters & Testing Packages' : '3. Paramètres & Analyses Requises'}</span>
-                  </h4>
-                  <span className="text-xs text-emerald-800 dark:text-amber-400 font-semibold">
-                    {formData.analysisTypes.length} {language === 'en' ? 'selected parameter(s)' : 'paramètre(s) sélectionné(s)'}
+              <div className="sm:text-right">
+                <div className="text-caption text-muted">
+                  {language === 'en' ? 'Indicative fee estimate:' : 'Estimation devis indicatif :'}
+                </div>
+                <div className="text-2xl font-bold text-ink">
+                  ~ {estimatedTotal} USD{' '}
+                  <span className="text-sm font-normal text-muted">
+                    {language === 'en' ? '/ sample' : '/ échantillon'}
                   </span>
                 </div>
+              </div>
+            </div>
 
-                {touched.analysisTypes && errors.analysisTypes && (
-                  <div className="p-2.5 rounded-lg bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-xs text-red-600 dark:text-red-400 flex items-center space-x-2">
-                    <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                    <span>{errors.analysisTypes}</span>
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {AVAILABLE_ANALYSES.map((analysis) => {
-                    const isChecked = formData.analysisTypes.includes(analysis.id);
-                    return (
-                      <label
-                        key={analysis.id}
-                        className={`p-3 rounded-xl border text-xs flex items-start space-x-2.5 cursor-pointer transition-all ${
-                          isChecked
-                            ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-600 dark:border-amber-400 text-emerald-950 dark:text-amber-200 font-medium shadow-xs ring-1 ring-emerald-500/30'
-                            : 'bg-white dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/60'
-                        }`}
-                      >
-                        <input
-                          type="checkbox"
-                          checked={isChecked}
-                          onChange={() => toggleAnalysis(analysis.id)}
-                          className="mt-0.5 rounded text-emerald-800 focus:ring-emerald-700"
-                        />
-                        <div className="flex-1">
-                          <div className="leading-tight">
-                            {language === 'en' ? analysis.labelEn : analysis.label}
-                          </div>
-                          <div className="flex justify-between items-center mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                            <span>Lab: {analysis.lab}</span>
-                            <span className="font-bold text-emerald-800 dark:text-amber-400">{analysis.price} USD</span>
-                          </div>
-                        </div>
-                      </label>
-                    );
-                  })}
-                </div>
+            {/* Submit */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+              <div className="text-caption text-muted flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-accent" aria-hidden="true" />
+                <span>
+                  {language === 'en' ? 'Protocols aligned with ISO & Codex Alimentarius' : 'Protocoles conformes aux normes ISO & Codex'}
+                </span>
               </div>
 
-              {/* Urgency & Total Calculator Card */}
-              <div className="bg-emerald-950 text-white p-4 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4 border border-emerald-800/80 shadow-md">
-                <div>
-                  <div className="text-xs text-emerald-300 font-semibold uppercase flex items-center space-x-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-amber-400" />
-                    <span>{language === 'en' ? 'Processing Time' : 'Délai de Traitement'}</span>
-                  </div>
-                  <div className="flex items-center space-x-4 mt-1.5">
-                    <label className="flex items-center space-x-1.5 text-xs cursor-pointer">
-                      <input
-                        type="radio"
-                        name="urgency"
-                        checked={formData.urgency === 'standard'}
-                        onChange={() => setFormData({ ...formData, urgency: 'standard' })}
-                      />
-                      <span>Standard (3 - 5 jours)</span>
-                    </label>
-                    <label className="flex items-center space-x-1.5 text-xs cursor-pointer">
-                      <input
-                        type="radio"
-                        name="urgency"
-                        checked={formData.urgency === 'express'}
-                        onChange={() => setFormData({ ...formData, urgency: 'express' })}
-                      />
-                      <span className="text-amber-400 font-bold">Express 48h (+35%)</span>
-                    </label>
-                  </div>
-                </div>
-
-                <div className="text-right">
-                  <div className="text-xs text-slate-300">
-                    {language === 'en' ? 'Indicative Fee Estimate:' : 'Estimation Devis Indicatif :'}
-                  </div>
-                  <div className="text-2xl font-extrabold text-amber-400">
-                    ~ {estimatedTotal} USD{' '}
-                    <span className="text-xs text-slate-300 font-normal">
-                      {language === 'en' ? '/ sample' : '/ échantillon'}
-                    </span>
-                  </div>
-                </div>
+              <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
+                <Button type="button" variant="secondary" onClick={onClose}>
+                  {language === 'en' ? 'Cancel' : 'Annuler'}
+                </Button>
+                <Button
+                  id="submit-analysis-btn"
+                  type="submit"
+                  icon={<Send className="w-4 h-4" />}
+                  iconPosition="start"
+                >
+                  {language === 'en' ? 'Prepare My Request Sheet' : 'Préparer ma fiche de demande'}
+                </Button>
               </div>
-
-              {/* Submit CTA */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-                <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center space-x-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-amber-400" />
-                  <span>
-                    {language === 'en' ? 'Protocols aligned with ISO & Codex Alimentarius' : 'Protocoles conformes aux normes ISO & Codex'}
-                  </span>
-                </div>
-
-                <div className="flex items-center space-x-3 w-full sm:w-auto justify-end">
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-                  >
-                    {language === 'en' ? 'Cancel' : 'Annuler'}
-                  </button>
-                  
-                  <button
-                    id="submit-analysis-btn"
-                    type="submit"
-                    className="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs sm:text-sm px-6 py-2.5 rounded-xl transition-all shadow-md inline-flex items-center space-x-2 cursor-pointer hover:shadow-amber-400/20 active:scale-95"
-                  >
-                    <Send className="w-4 h-4 text-emerald-950" />
-                    <span>{language === 'en' ? 'Prepare My Request Sheet' : 'Préparer ma fiche de demande'}</span>
-                  </button>
-                </div>
-              </div>
-
-            </form>
-          )}
-        </div>
-
+            </div>
+          </form>
+        )}
       </div>
-    </div>
+    </Modal>
   );
 };

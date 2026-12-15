@@ -44,7 +44,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' 
   return (
     <nav
       aria-label={language === 'en' ? 'Breadcrumb Navigation' : 'Fil d’Ariane'}
-      className={`flex items-center text-xs text-slate-500 dark:text-slate-400 ${className}`}
+      className={`flex items-center text-caption text-muted ${className}`}
     >
       <script
         type="application/ld+json"
@@ -58,12 +58,12 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' 
           return (
             <li key={index} className="flex items-center">
               {index > 0 && (
-                <ChevronRight className="w-3.5 h-3.5 mx-1 text-slate-400 dark:text-slate-500 shrink-0" aria-hidden="true" />
+                <ChevronRight className="w-3.5 h-3.5 mx-1 text-muted shrink-0" aria-hidden="true" />
               )}
               {index === 0 ? (
                 <a
                   href={item.href || '#'}
-                  className="inline-flex items-center space-x-1 text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-amber-400 font-medium transition-colors"
+                  className="inline-flex items-center gap-1 text-muted hover:text-accent font-medium transition-colors"
                 >
                   <Home className="w-3.5 h-3.5" />
                   <span className="sr-only sm:not-sr-only sm:inline-block">{item.label}</span>
@@ -71,7 +71,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' 
               ) : isLast ? (
                 <span
                   aria-current="page"
-                  className="font-semibold text-emerald-800 dark:text-amber-300 truncate max-w-[200px] sm:max-w-xs md:max-w-md"
+                  className="font-semibold text-ink truncate max-w-[200px] sm:max-w-xs md:max-w-md"
                   title={item.label}
                 >
                   {item.label}
@@ -79,7 +79,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' 
               ) : (
                 <a
                   href={item.href || '#'}
-                  className="text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-amber-400 font-medium transition-colors truncate max-w-[150px] sm:max-w-xs"
+                  className="text-muted hover:text-accent font-medium transition-colors truncate max-w-[150px] sm:max-w-xs"
                 >
                   {item.label}
                 </a>

@@ -49,12 +49,15 @@ export const LaboratoryDetailModal: React.FC<LaboratoryDetailModalProps> = ({
     setTimeout(() => window.print(), 200);
   };
 
+  const secondaryBtn =
+    'px-3.5 py-2 rounded-lg border border-line text-sm font-medium text-ink hover:bg-bg transition-colors cursor-pointer inline-flex items-center gap-1.5';
+
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 max-w-3xl w-full overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200">
-        
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 flex items-center justify-center p-3 sm:p-6">
+      <div className="bg-surface border border-line rounded-xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[92vh]">
+
         {/* Header with image */}
-        <div className="relative h-48 sm:h-56 bg-slate-900 overflow-hidden">
+        <div className="relative h-48 sm:h-56 bg-ink overflow-hidden">
           <img
             src={laboratory.image}
             alt={`Laboratoire CRAA : ${laboratory.title}`}
@@ -63,8 +66,8 @@ export const LaboratoryDetailModal: React.FC<LaboratoryDetailModalProps> = ({
             className="w-full h-full object-cover"
             referrerPolicy="no-referrer"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/70 to-transparent" />
-          
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+
           <button
             onClick={onClose}
             className="absolute top-4 right-4 p-2 rounded-full bg-black/50 text-white hover:bg-black/80 transition-colors cursor-pointer"
@@ -74,15 +77,15 @@ export const LaboratoryDetailModal: React.FC<LaboratoryDetailModalProps> = ({
           </button>
 
           <div className="absolute bottom-4 left-6 right-6 text-white">
-            <span className="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-amber-500 text-slate-900 mb-1.5">
+            <span className="inline-block px-2.5 py-0.5 rounded text-caption font-semibold bg-gold text-ink mb-1.5">
               {laboratory.badge}
             </span>
-            <h3 className="text-xl sm:text-2xl font-extrabold">{laboratory.title}</h3>
+            <h3 className="text-xl sm:text-2xl font-semibold">{laboratory.title}</h3>
           </div>
         </div>
 
         {/* Modal Breadcrumbs Navigation */}
-        <div className="px-6 py-2.5 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800">
+        <div className="px-6 py-2.5 bg-bg border-b border-line">
           <Breadcrumbs
             items={[
               { label: 'Laboratoires & Services', href: '#laboratoires' },
@@ -92,27 +95,27 @@ export const LaboratoryDetailModal: React.FC<LaboratoryDetailModalProps> = ({
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 overflow-y-auto flex-1 text-slate-800 dark:text-slate-200 space-y-6">
+        <div className="p-6 overflow-y-auto flex-1 text-ink space-y-6">
           {/* Overview text */}
           <div>
-            <h4 className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+            <h4 className="text-caption font-semibold text-muted mb-1">
               Description & Missions du Pôle
             </h4>
-            <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-muted leading-relaxed">
               {laboratory.fullDesc}
             </p>
           </div>
 
           {/* Capabilities Grid */}
           <div className="space-y-2">
-            <h4 className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <h4 className="text-caption font-semibold text-muted">
               Analyses & Paramètres Maîtrisés
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {laboratory.capabilities.map((cap, i) => (
-                <div key={i} className="flex items-start space-x-2 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700">
-                  <CheckCircle className="w-4 h-4 text-emerald-700 dark:text-amber-400 mt-0.5 flex-shrink-0" />
-                  <span className="text-xs font-medium text-slate-800 dark:text-slate-200">{cap}</span>
+                <div key={i} className="flex items-start gap-2 bg-bg p-2.5 rounded-lg border border-line">
+                  <CheckCircle className="w-4 h-4 text-accent mt-0.5 shrink-0" aria-hidden="true" />
+                  <span className="text-sm text-ink">{cap}</span>
                 </div>
               ))}
             </div>
@@ -120,64 +123,64 @@ export const LaboratoryDetailModal: React.FC<LaboratoryDetailModalProps> = ({
 
           {/* Equipments & Technical Specs */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-emerald-50/70 dark:bg-emerald-950/40 p-4 rounded-xl border border-emerald-100 dark:border-emerald-900/60 space-y-2">
-              <h5 className="text-xs font-bold text-emerald-900 dark:text-amber-300 uppercase tracking-wider flex items-center space-x-1.5">
-                <Microscope className="w-4 h-4 text-emerald-700 dark:text-amber-400" />
+            <div className="bg-bg p-4 rounded-xl border border-line space-y-2">
+              <h5 className="text-caption font-semibold text-ink flex items-center gap-1.5">
+                <Microscope className="w-4 h-4 text-accent" aria-hidden="true" />
                 <span>Plateau Technique & Équipements</span>
               </h5>
-              <ul className="text-xs text-slate-700 dark:text-slate-300 space-y-1">
+              <ul className="text-sm text-muted space-y-1">
                 {laboratory.equipment.map((eq, i) => (
                   <li key={i}>• {eq}</li>
                 ))}
               </ul>
             </div>
 
-            <div className="bg-amber-50/70 dark:bg-amber-950/30 p-4 rounded-xl border border-amber-100 dark:border-amber-900/50 space-y-2">
-              <h5 className="text-xs font-bold text-amber-900 dark:text-amber-300 uppercase tracking-wider flex items-center space-x-1.5">
-                <ShieldCheck className="w-4 h-4 text-amber-700 dark:text-amber-400" />
+            <div className="bg-bg p-4 rounded-xl border border-line space-y-2">
+              <h5 className="text-caption font-semibold text-ink flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-accent" aria-hidden="true" />
                 <span>Conformité & Normes</span>
               </h5>
-              <p className="text-xs text-slate-700 dark:text-slate-300">
-                <strong>Référentiel :</strong> {laboratory.accreditation}
+              <p className="text-sm text-muted">
+                <strong className="text-ink">Référentiel :</strong> {laboratory.accreditation}
               </p>
-              <p className="text-xs text-slate-700 dark:text-slate-300">
-                <strong>Responsable :</strong> {laboratory.leadResearcher}
+              <p className="text-sm text-muted">
+                <strong className="text-ink">Responsable :</strong> {laboratory.leadResearcher}
               </p>
-              <div className="flex items-center space-x-1 text-xs font-bold text-emerald-900 dark:text-amber-300 mt-1">
-                <Clock className="w-3.5 h-3.5" />
+              <p className="flex items-center gap-1.5 text-sm font-medium text-ink mt-1">
+                <Clock className="w-4 h-4 text-accent" aria-hidden="true" />
                 <span>Délai standard : {laboratory.turnaroundTime}</span>
-              </div>
+              </p>
             </div>
           </div>
 
           {/* Bottom Action */}
-          <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center space-x-2">
+          <div className="pt-3 border-t border-line flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
               <button
                 id="lab-download-pdf-btn"
                 onClick={handleDownloadFactSheet}
-                className="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center space-x-1.5 cursor-pointer transition-colors"
+                className={secondaryBtn}
                 title="Télécharger la fiche technique au format PDF"
               >
-                <Download className="w-3.5 h-3.5 text-emerald-700 dark:text-amber-400" />
+                <Download className="w-4 h-4 text-accent" aria-hidden="true" />
                 <span>Fiche PDF</span>
               </button>
 
               <button
                 id="lab-print-btn"
                 onClick={handlePrint}
-                className="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center space-x-1.5 cursor-pointer transition-colors"
+                className={secondaryBtn}
                 title="Imprimer cette fiche"
               >
-                <Printer className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
+                <Printer className="w-4 h-4" aria-hidden="true" />
                 <span>Imprimer</span>
               </button>
             </div>
 
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center gap-3">
               <button
                 onClick={onClose}
-                className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className={secondaryBtn}
               >
                 Fermer
               </button>
@@ -186,9 +189,9 @@ export const LaboratoryDetailModal: React.FC<LaboratoryDetailModalProps> = ({
                   onClose();
                   onOpenAnalysisModal();
                 }}
-                className="bg-emerald-800 hover:bg-emerald-900 dark:bg-amber-400 dark:hover:bg-amber-300 dark:text-emerald-950 text-white text-xs sm:text-sm font-semibold px-5 py-2 rounded-lg transition-colors shadow-sm inline-flex items-center space-x-2 cursor-pointer"
+                className="bg-accent hover:opacity-90 text-on-accent text-sm font-semibold px-5 py-2.5 rounded-lg transition-opacity cursor-pointer inline-flex items-center gap-2"
               >
-                <FlaskConical className="w-4 h-4 text-amber-400 dark:text-emerald-950" />
+                <FlaskConical className="w-4 h-4" aria-hidden="true" />
                 <span>Demander une Analyse dans ce Lab</span>
               </button>
             </div>
@@ -200,4 +203,3 @@ export const LaboratoryDetailModal: React.FC<LaboratoryDetailModalProps> = ({
     </div>
   );
 };
-
