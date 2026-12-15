@@ -57,12 +57,12 @@ export function getDynamicSitemapEntries(): SitemapEntry[] {
       category: 'Actualités',
     },
     {
-      url: `${baseUrl}/#medias`,
+      url: `${baseUrl}/#mot-dg`,
       lastMod: today,
-      changeFreq: 'weekly',
-      priority: 0.75,
-      title: 'Publications & Médias CRAA',
-      category: 'Médias',
+      changeFreq: 'monthly',
+      priority: 0.65,
+      title: 'Mot du Directeur Général',
+      category: 'Institutionnel',
     },
     {
       url: `${baseUrl}/#partenaires`,
@@ -71,14 +71,6 @@ export function getDynamicSitemapEntries(): SitemapEntry[] {
       priority: 0.75,
       title: 'Partenaires Institutionnels, Tutelle ESURSI & OCC',
       category: 'Partenariats',
-    },
-    {
-      url: `${baseUrl}/#citations`,
-      lastMod: today,
-      changeFreq: 'monthly',
-      priority: 0.65,
-      title: 'Vision Stratégique & Citations',
-      category: 'Institutionnel',
     },
     {
       url: `${baseUrl}/#contact`,

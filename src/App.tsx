@@ -4,7 +4,6 @@
  */
 
 import React, { useState } from 'react';
-import { motion, type Variants } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { StatsBanner } from './components/StatsBanner';
@@ -12,7 +11,6 @@ import { DirectorWord } from './components/DirectorWord';
 import { LaboratoriesSection } from './components/LaboratoriesSection';
 import { ResearchPolesSection } from './components/ResearchPolesSection';
 import { NewsSection } from './components/NewsSection';
-import { MediaSection } from './components/MediaSection';
 import { AIAssistantWidget } from './components/AIAssistantWidget';
 import { AnalysisRequestModal } from './components/AnalysisRequestModal';
 import { LaboratoryDetailModal } from './components/LaboratoryDetailModal';
@@ -29,19 +27,6 @@ import { ToastProvider } from './context/ToastContext';
 import { Laboratory, MediaItem } from './types';
 import { useSeo } from './hooks/useSeo';
 import { CRAA_SITE } from './data/site';
-
-// Fade-in-up animation preset for smooth scroll reveals
-const fadeInUpVariants: Variants = {
-  hidden: { opacity: 0, y: 36 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.65,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
 
 export default function App() {
   return (
@@ -125,13 +110,13 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased transition-colors duration-300">
+    <div className="min-h-screen flex flex-col bg-bg text-ink antialiased transition-colors duration-300">
       {/* 1. Navbar (64px) with language, theme and analysis CTA */}
       <Navbar onOpenAnalysisModal={handleOpenAnalysisModal} />
 
-      {/* Main Content Sections with Framer Motion scroll animations */}
-      <main className="flex-1 overflow-hidden">
-        
+      {/* Main Content Sections */}
+      <main className="flex-1">
+
         {/* 2. Hero (static image, single H1) */}
         <Hero
           onOpenAnalysisModal={handleOpenAnalysisModal}
@@ -141,60 +126,24 @@ function AppContent() {
         {/* 3. Chiffres clés */}
         <StatsBanner />
 
-        {/* 4. Section Mot du Directeur Général (Professeur Olivier BOMOLO) */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={fadeInUpVariants}
-        >
-          <DirectorWord />
-        </motion.div>
+        {/* 4. Laboratoires & Services (2×2 cards) */}
+        <LaboratoriesSection
+          onSelectLaboratory={handleSelectLaboratory}
+        />
 
-        {/* 5. Grille des Laboratoires & Services (Cards Interactives) */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={fadeInUpVariants}
-        >
-          <LaboratoriesSection
-            onSelectLaboratory={handleSelectLaboratory}
-            onOpenAnalysisModal={handleOpenAnalysisModal}
-          />
-        </motion.div>
+        {/* 5. Pôles de Recherche & Innovations Filières (tabs) */}
+        <ResearchPolesSection />
 
-        {/* 6. Section Pôles de Recherche & Innovations Filières */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={fadeInUpVariants}
-        >
-          <ResearchPolesSection />
-        </motion.div>
+        {/* 6. Actualités & Publications (news + media merged) */}
+        <NewsSection
+          onOpenAnalysisModal={handleOpenAnalysisModal}
+          onSelectMedia={handleSelectMedia}
+        />
 
-        {/* 7. Actualités du CRAA (Avancées de la recherche, publications, missions de terrain) */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={fadeInUpVariants}
-        >
-          <NewsSection />
-        </motion.div>
+        {/* 7. Mot du Directeur Général (citation + paragraph + signature) */}
+        <DirectorWord />
 
-        {/* 8. Section Médias & Chaîne YouTube (avec mode Plein Écran) */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={fadeInUpVariants}
-        >
-          <MediaSection onSelectMedia={handleSelectMedia} />
-        </motion.div>
-
-        {/* 9. Section Nos Partenaires Institutionnels (Carrousel de logos, niveaux de gris au repos, couleur au survol) */}
+        {/* 8. Partenaires institutionnels (static name row) */}
         <PartnersSection />
       </main>
 

@@ -1,32 +1,5 @@
-import { SlideItem, StatItem, Laboratory, ResearchPole, MediaItem, QuoteItem, NewsArticle, Partner } from '../types';
+import { StatItem, Laboratory, ResearchPole, MediaItem, NewsArticle, Partner } from '../types';
 import { CRAA_SITE } from './site';
-
-export const CRAA_SLIDES: SlideItem[] = [
-  {
-    id: 'slide-1',
-    tag: 'SOUVERAINETÉ ALIMENTAIRE & R&D',
-    title: 'Excellence Scientifique au Service de la Sécurité Alimentaire',
-    subtitle: 'Centre de Référence National en Analyses & Recherche Agro-Industrielle',
-    description: 'Le CRAA déploie des laboratoires de pointe à Lubumbashi pour garantir la conformité sanitaire, la qualité nutritionnelle et la valorisation des matières premières locales en République Démocratique du Congo.',
-    image: 'https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=1920&q=80&fm=webp',
-  },
-  {
-    id: 'slide-2',
-    tag: 'CERTIFICATION & CONTRÔLE QUALITÉ',
-    title: 'Accompagnement et Certification des PME & Coopératives',
-    subtitle: 'Normes Internationales, Contrôle Sanitaire & Conformité Marché',
-    description: 'Bénéficiez d’analyses physico-chimiques et microbiologiques certifiées pour positionner vos produits transformés sur les marchés nationaux et régionaux (SADC, ZLECAF).',
-    image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1920&q=80&fm=webp',
-  },
-  {
-    id: 'slide-3',
-    tag: 'INNOVATION & VALORISATION LOCALE',
-    title: 'Transfert Technologique & Filières Stratégiques',
-    subtitle: 'Farines Composites, Fortification Nutritionnelle & Valorisation Post-Récolte',
-    description: 'Du manioc panifiable HQCF au maïs enrichi et aux légumineuses du Katanga, le CRAA transforme les résultats de laboratoire en opportunités économiques durables.',
-    image: 'https://images.unsplash.com/photo-1595278069441-2cf29f8005a4?auto=format&fit=crop&w=1920&q=80&fm=webp',
-  },
-];
 
 export const CRAA_STATS: StatItem[] = [
   {
@@ -146,6 +119,7 @@ export const CRAA_RESEARCH_POLES: ResearchPole[] = [
   {
     id: 'pole-mais',
     title: 'Filière Maïs & Céréales du Katanga',
+    shortTitle: 'Maïs & Céréales',
     subtitle: 'Stockage sécurisé, lutte contre les aflatoxines et transformation',
     tag: 'Filière Stratégique',
     description: 'Le maïs constitue la base énergétique alimentaire dans l’espace Grand Katanga. Le CRAA conduit des recherches avancées sur la préservation post-récolte en silos hermétiques, la détection précoce des mycotoxines et le développement de semoules fines standardisées pour l’industrie minotière.',
@@ -161,6 +135,7 @@ export const CRAA_RESEARCH_POLES: ResearchPole[] = [
   {
     id: 'pole-manioc',
     title: 'Filière Manioc & Farine Panifiable (HQCF)',
+    shortTitle: 'Manioc HQCF',
     subtitle: 'Substitution du blé importé par le manioc de haute qualité',
     tag: 'Souveraineté Économique',
     description: 'Dans le cadre de la politique nationale de réduction de la facture d’importation de blé, le CRAA a validé des procédés de production de Farine de Manioc de Haute Qualité (HQCF) permettant une incorporation de 10% à 20% dans le pain sans altérer le volume ni la texture.',
@@ -176,6 +151,7 @@ export const CRAA_RESEARCH_POLES: ResearchPole[] = [
   {
     id: 'pole-soja',
     title: 'Filière Soja & Fortification Nutritionnelle',
+    shortTitle: 'Soja & Nutrition',
     subtitle: 'Lutte contre la malnutrition protéino-énergétique infantile',
     tag: 'Nutrition & Santé Publique',
     description: 'Mise au point de compléments alimentaires et farines infantiles fortifiées à base de soja local torréfié, maïs et patate douce à chair orange (riche en pro-vitamine A) pour les zones minières et rurales.',
@@ -191,6 +167,7 @@ export const CRAA_RESEARCH_POLES: ResearchPole[] = [
   {
     id: 'pole-fruits',
     title: 'Transformation des Fruits & Maraîchers',
+    shortTitle: 'Fruits & Maraîchers',
     subtitle: 'Séchage solaire, jus naturels pasteurisés et confitures',
     tag: 'Agro-Transformation',
     description: 'Développement d’unités modulaires de transformation de mangues, ananas, goyaves et tomates pour valoriser les pics de production saisonniers et créer des emplois pour les jeunes et femmes entrepreneures.',
@@ -328,30 +305,6 @@ export const CRAA_NEWS: NewsArticle[] = [
     author: 'Pôle Sécurité Sanitaire des Aliments',
     tags: ['Aflatoxines', 'Mycotoxines', 'Contrôle Sanitaire', 'Stockage Silo'],
     tagsEn: ['Aflatoxins', 'Mycotoxins', 'Sanitary Inspection', 'Silo Storage'],
-  },
-];
-
-export const CRAA_QUOTES: QuoteItem[] = [
-  {
-    id: 'quote-1',
-    author: 'Professeur Olivier BOMOLO',
-    role: 'Directeur Général du CRAA',
-    institution: 'Centre de Recherche en Agro-Alimentaire (Lubumbashi)',
-    quote: 'La souveraineté d’une nation commence par ce qu’elle met dans son assiette. Au CRAA, chaque analyse, chaque brevet et chaque protocole vise à garantir que la RDC consomme ce qu’elle produit en toute sécurité sanitaire.',
-  },
-  {
-    id: 'quote-2',
-    author: "Ministère de l'ESURSI",
-    role: 'Tutelle Institutionnelle',
-    institution: "Gouvernement de la RDC (Enseignement Supérieur, Recherche & Innovation)",
-    quote: 'L’essor de notre industrie agroalimentaire repose sur la rigueur scientifique de nos centres de recherche. Le CRAA incarne ce pont essentiel entre le laboratoire universitaire et l’usine.',
-  },
-  {
-    id: 'quote-3',
-    author: 'Fédération des Entreprises du Congo (FEC)',
-    role: 'Chambre Agro-Industrielle',
-    institution: 'Secteur Privé RDC',
-    quote: 'Disposer d’un laboratoire de référence à Lubumbashi permet à nos industriels de certifier localement leurs productions sans devoir envoyer systématiquement leurs échantillons à l’étranger.',
   },
 ];
 

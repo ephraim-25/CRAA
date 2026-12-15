@@ -1,12 +1,3 @@
-export interface SlideItem {
-  id: string;
-  tag: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  image: string;
-}
-
 export interface StatItem {
   id: string;
   value: string;
@@ -33,6 +24,8 @@ export interface Laboratory {
 export interface ResearchPole {
   id: string;
   title: string;
+  /** Short label used for the tab navigation. */
+  shortTitle: string;
   subtitle: string;
   tag: string;
   description: string;
@@ -55,15 +48,6 @@ export interface MediaItem {
   description: string;
   downloadUrl?: string;
   fileSize?: string;
-}
-
-export interface QuoteItem {
-  id: string;
-  author: string;
-  role: string;
-  quote: string;
-  institution: string;
-  image?: string;
 }
 
 export interface NewsArticle {
