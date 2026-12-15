@@ -1,5 +1,6 @@
 import { jsPDF } from 'jspdf';
-import { Laboratory, NewsArticle, MediaItem, AnalysisRequestFormData } from '../types';
+import { Laboratory, NewsArticle, AnalysisRequestFormData } from '../types';
+import { CRAA_SITE } from '../data/site';
 
 /**
  * Utility functions to generate real, styled, institutional PDF documents for CRAA RDC.
@@ -55,7 +56,7 @@ const drawHeader = (doc: jsPDF, title: string, subtitle: string) => {
     align: 'center',
   });
   doc.setTextColor(220, 240, 230);
-  doc.text('Portail Officiel : https://craa.cd • Contact : contact@craa.cd', pageWidth / 2, 28, {
+  doc.text(`Portail Officiel : ${CRAA_SITE.url} • Contact : ${CRAA_SITE.email}`, pageWidth / 2, 28, {
     align: 'center',
   });
 
@@ -87,7 +88,7 @@ const drawFooter = (doc: jsPDF, pageNumber: number, totalPages: number) => {
   doc.setTextColor(148, 163, 184);
   doc.setFont('helvetica', 'normal');
   doc.text(
-    'CRAA RDC — Établissement sous tutelle du Ministère de l’ESURSI • Accréditation conforme OCC & ISO 17025',
+    'CRAA RDC — Établissement sous tutelle du Ministère de l’ESURSI • Démarche d’accréditation en cours (OCC & ISO 17025)',
     14,
     pageHeight - 10
   );
@@ -479,7 +480,7 @@ export const generateLabFactSheetPdf = (lab: Laboratory): void => {
 
   drawHeader(
     doc,
-    `FICHE TECHNIQUE & ACCRÉDITATION : ${lab.title.toUpperCase()}`,
+    `FICHE TECHNIQUE & RÉFÉRENTIELS : ${lab.title.toUpperCase()}`,
     `Référentiel Sanitaire & Capacités Analytiques du CRAA Lubumbashi`
   );
 
@@ -511,7 +512,7 @@ export const generateLabFactSheetPdf = (lab: Laboratory): void => {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
   doc.text(`Responsable Scientifique : ${lab.leadResearcher}`, 18, y + 5.5);
-  doc.text(`Accréditation & Normes : ${lab.accreditation}`, 18, y + 10.5);
+  doc.text(`Référentiel & Normes : ${lab.accreditation}`, 18, y + 10.5);
   doc.text(`Délai Moyen d'Analyse : ${lab.turnaroundTime}`, 120, y + 5.5);
 
   y += 22;

@@ -5,7 +5,7 @@ import { CRAA_QUOTES } from '../data/craaData';
 import { useLanguage } from '../context/LanguageContext';
 
 export const QuotesSection: React.FC = () => {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {

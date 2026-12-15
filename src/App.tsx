@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import { motion, type Variants } from 'motion/react';
 import { TopBar } from './components/TopBar';
 import { Navbar } from './components/Navbar';
 import { HeroSlider } from './components/HeroSlider';
@@ -14,7 +14,6 @@ import { LaboratoriesSection } from './components/LaboratoriesSection';
 import { ResearchPolesSection } from './components/ResearchPolesSection';
 import { NewsSection } from './components/NewsSection';
 import { MediaSection } from './components/MediaSection';
-import { SocialFeedSection } from './components/SocialFeedSection';
 import { QuotesSection } from './components/QuotesSection';
 import { AIAssistantWidget } from './components/AIAssistantWidget';
 import { AnalysisRequestModal } from './components/AnalysisRequestModal';
@@ -23,6 +22,7 @@ import { MediaModal } from './components/MediaModal';
 import { PricingModal } from './components/PricingModal';
 import { BrochureModal } from './components/BrochureModal';
 import { DynamicSitemapModal } from './components/DynamicSitemapModal';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { PartnersSection } from './components/PartnersSection';
 import { Footer } from './components/Footer';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
@@ -30,9 +30,10 @@ import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import { Laboratory, MediaItem } from './types';
 import { useSeo } from './hooks/useSeo';
+import { CRAA_SITE } from './data/site';
 
 // Fade-in-up animation preset for smooth scroll reveals
-const fadeInUpVariants = {
+const fadeInUpVariants: Variants = {
   hidden: { opacity: 0, y: 36 },
   visible: {
     opacity: 1,
@@ -73,7 +74,7 @@ function AppContent() {
     description: language === 'en'
       ? 'Official portal of CRAA RDC: Scientific research, quality control, microbiological & physico-chemical laboratory analyses for the agri-food industry in DR Congo.'
       : 'Portail officiel du CRAA RDC : Recherche scientifique appliquée, contrôle qualité, analyses en laboratoire microbiologique et physico-chimique pour l’industrie agroalimentaire en RD Congo.',
-    canonical: 'https://craa.cd/',
+    canonical: `${CRAA_SITE.url}/`,
     ogImage: 'https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1200&q=80&fm=webp',
   });
 
@@ -166,12 +167,7 @@ function AppContent() {
           viewport={{ once: true, amount: 0.15 }}
           variants={fadeInUpVariants}
         >
-          <DirectorWord
-            onOpenPublications={() => {
-              const el = document.querySelector('#medias');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
-          />
+          <DirectorWord />
         </motion.div>
 
         {/* 5. Grille des Laboratoires & Services (Cards Interactives) */}
@@ -220,16 +216,6 @@ function AppContent() {
         {/* 9. Section Nos Partenaires Institutionnels (Carrousel de logos, niveaux de gris au repos, couleur au survol) */}
         <PartnersSection />
 
-        {/* 10. Widget Flux Social Officiel CRAA (En direct du Siège de Lubumbashi) */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={fadeInUpVariants}
-        >
-          <SocialFeedSection />
-        </motion.div>
-
         {/* 10. Section Citations & Vision Agroalimentaire */}
         <motion.div
           initial="hidden"
@@ -251,38 +237,40 @@ function AppContent() {
         onOpenSitemapModal={handleOpenSitemapModal}
       />
 
-      {/* Interactive Modals */}
-      <AnalysisRequestModal
-        isOpen={isAnalysisModalOpen}
-        onClose={handleCloseAnalysisModal}
-      />
+      {/* Interactive Modals (isolated so a modal crash never blanks the page) */}
+      <ErrorBoundary>
+        <AnalysisRequestModal
+          isOpen={isAnalysisModalOpen}
+          onClose={handleCloseAnalysisModal}
+        />
 
-      <LaboratoryDetailModal
-        laboratory={selectedLab}
-        onClose={handleCloseLabModal}
-        onOpenAnalysisModal={handleOpenAnalysisModal}
-      />
+        <LaboratoryDetailModal
+          laboratory={selectedLab}
+          onClose={handleCloseLabModal}
+          onOpenAnalysisModal={handleOpenAnalysisModal}
+        />
 
-      <MediaModal
-        media={selectedMedia}
-        onClose={handleCloseMediaModal}
-      />
+        <MediaModal
+          media={selectedMedia}
+          onClose={handleCloseMediaModal}
+        />
 
-      <PricingModal
-        isOpen={isPricingModalOpen}
-        onClose={handleClosePricingModal}
-        onOpenAnalysisModal={handleOpenAnalysisModal}
-      />
+        <PricingModal
+          isOpen={isPricingModalOpen}
+          onClose={handleClosePricingModal}
+          onOpenAnalysisModal={handleOpenAnalysisModal}
+        />
 
-      <BrochureModal
-        isOpen={isBrochureModalOpen}
-        onClose={handleCloseBrochureModal}
-      />
+        <BrochureModal
+          isOpen={isBrochureModalOpen}
+          onClose={handleCloseBrochureModal}
+        />
 
-      <DynamicSitemapModal
-        isOpen={isSitemapModalOpen}
-        onClose={handleCloseSitemapModal}
-      />
+        <DynamicSitemapModal
+          isOpen={isSitemapModalOpen}
+          onClose={handleCloseSitemapModal}
+        />
+      </ErrorBoundary>
     </div>
   );
 }

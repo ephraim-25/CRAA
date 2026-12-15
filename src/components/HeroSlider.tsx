@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, ArrowRight, ShieldCheck, Sparkles, Award, Play, Pause } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight, ShieldCheck, Sparkles, Play, Pause } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CRAA_SLIDES } from '../data/craaData';
 import { useLanguage } from '../context/LanguageContext';
@@ -44,7 +44,9 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
     }
   };
 
-  // Build localized slide data based on the selected language
+  // Label and action are defined together here so they can never drift apart.
+  // 'open-modal' opens the analysis request form, 'open-pricing' the price grid,
+  // '#anchor' scrolls to a page section.
   const localizedSlides = [
     {
       ...CRAA_SLIDES[0],
@@ -52,8 +54,10 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
       title: t.hero.slide1Title,
       subtitle: t.hero.slide1Subtitle,
       description: t.hero.slide1Desc,
-      primaryBtnText: t.hero.primaryBtn1,
-      secondaryBtnText: t.hero.secondaryBtn1,
+      primaryBtnText: t.hero.primaryBtn1, // "Demander une Analyse"
+      primaryBtnAction: 'open-modal',
+      secondaryBtnText: t.hero.secondaryBtn1, // "Explorer nos Laboratoires"
+      secondaryBtnAction: '#laboratoires',
     },
     {
       ...CRAA_SLIDES[1],
@@ -61,8 +65,10 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
       title: t.hero.slide2Title,
       subtitle: t.hero.slide2Subtitle,
       description: t.hero.slide2Desc,
-      primaryBtnText: t.hero.primaryBtn2,
-      secondaryBtnText: t.hero.secondaryBtn2,
+      primaryBtnText: t.hero.primaryBtn2, // "Découvrir nos Pôles R&D"
+      primaryBtnAction: '#recherche',
+      secondaryBtnText: t.hero.secondaryBtn2, // "Grille Tarifaire Indicative"
+      secondaryBtnAction: 'open-pricing',
     },
     {
       ...CRAA_SLIDES[2],
@@ -70,8 +76,10 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
       title: t.hero.slide3Title,
       subtitle: t.hero.slide3Subtitle,
       description: t.hero.slide3Desc,
-      primaryBtnText: t.hero.primaryBtn3,
-      secondaryBtnText: t.hero.secondaryBtn3,
+      primaryBtnText: t.hero.primaryBtn3, // "Soumettre un Échantillon"
+      primaryBtnAction: 'open-modal',
+      secondaryBtnText: t.hero.secondaryBtn3, // "Consulter nos Publications"
+      secondaryBtnAction: '#medias',
     },
   ];
 

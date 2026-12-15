@@ -5,15 +5,8 @@ import {
   Clock,
   ArrowRight,
   Sparkles,
-  Tag,
   Share2,
   X,
-  CheckCircle2,
-  Building2,
-  Filter,
-  Microscope,
-  FileCheck,
-  ChevronRight,
   Download,
   Printer,
 } from 'lucide-react';
@@ -24,6 +17,7 @@ import { Breadcrumbs } from './Breadcrumbs';
 import { useSeo } from '../hooks/useSeo';
 import { useToast } from '../context/ToastContext';
 import { generateArticlePdf } from '../utils/pdfGenerator';
+import { CRAA_SITE } from '../data/site';
 
 interface NewsSectionProps {
   onOpenAnalysisModal?: () => void;
@@ -46,7 +40,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ onOpenAnalysisModal })
         ? selectedArticle.summaryEn
         : selectedArticle.summary
       : undefined,
-    canonical: selectedArticle ? `https://craa.cd/#article-${selectedArticle.id}` : undefined,
+    canonical: selectedArticle ? `${CRAA_SITE.url}/#article-${selectedArticle.id}` : undefined,
     keywords: selectedArticle
       ? `${selectedArticle.tags.join(', ')}, CRAA actualités, recherche agroalimentaire Katanga`
       : undefined,

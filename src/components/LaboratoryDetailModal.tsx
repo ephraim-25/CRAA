@@ -1,10 +1,11 @@
 import React from 'react';
-import { X, CheckCircle, Clock, Award, User, ShieldCheck, Microscope, ArrowRight, FlaskConical, Download, Printer } from 'lucide-react';
+import { X, CheckCircle, Clock, ShieldCheck, Microscope, FlaskConical, Download, Printer } from 'lucide-react';
 import { Laboratory } from '../types';
 import { Breadcrumbs } from './Breadcrumbs';
 import { useSeo } from '../hooks/useSeo';
 import { useToast } from '../context/ToastContext';
 import { generateLabFactSheetPdf } from '../utils/pdfGenerator';
+import { CRAA_SITE } from '../data/site';
 
 interface LaboratoryDetailModalProps {
   laboratory: Laboratory | null;
@@ -23,7 +24,7 @@ export const LaboratoryDetailModal: React.FC<LaboratoryDetailModalProps> = ({
   useSeo({
     title: laboratory ? `${laboratory.title} | Laboratoires CRAA Lubumbashi RDC` : undefined,
     description: laboratory ? laboratory.shortDesc : undefined,
-    canonical: laboratory ? `https://craa.cd/#lab-${laboratory.id}` : undefined,
+    canonical: laboratory ? `${CRAA_SITE.url}/#lab-${laboratory.id}` : undefined,
     keywords: laboratory ? `CRAA, ${laboratory.title}, ${laboratory.badge}, laboratoire Lubumbashi, RDC, analyses agroalimentaires, ${laboratory.capabilities.slice(0, 3).join(', ')}` : undefined,
     ogImage: laboratory?.image,
   });

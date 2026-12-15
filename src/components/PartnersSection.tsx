@@ -11,7 +11,6 @@ import {
   ChevronRight,
   ShieldCheck,
   Award,
-  Sparkles,
   Info,
 } from 'lucide-react';
 import { CRAA_PARTNERS } from '../data/craaData';
@@ -22,7 +21,6 @@ export const PartnersSection: React.FC = () => {
   const { language } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<'all' | 'tutelle' | 'international' | 'academic' | 'industry'>('all');
   const [selectedPartner, setSelectedPartner] = useState<Partner | null>(null);
-  const [isPaused, setIsPaused] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const filteredPartners = CRAA_PARTNERS.filter((partner) => {
@@ -169,11 +167,7 @@ export const PartnersSection: React.FC = () => {
         </div>
 
         {/* Continuous Interactive Logo Carousel (Grayscale at rest, full color on hover) */}
-        <div
-          className="relative group/carousel"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
+        <div className="relative group/carousel">
           {/* Subtle gradient fades at the edges for smooth carouselling */}
           <div className="absolute left-0 inset-y-0 w-12 bg-gradient-to-r from-white dark:from-slate-900 to-transparent pointer-events-none z-10 hidden sm:block" />
           <div className="absolute right-0 inset-y-0 w-12 bg-gradient-to-l from-white dark:from-slate-900 to-transparent pointer-events-none z-10 hidden sm:block" />
@@ -207,19 +201,16 @@ export const PartnersSection: React.FC = () => {
                     </span>
                   </div>
 
-                  {/* Logo Container with Grayscale-to-Color Transition */}
+                  {/* Partner name in text — official logos pending */}
                   <div className="h-28 w-full bg-white dark:bg-slate-900 rounded-xl border border-slate-200/60 dark:border-slate-800/80 flex items-center justify-center p-3 overflow-hidden relative shadow-inner">
-                    <img
-                      src={partner.logo}
-                      alt={`Logo institutionnel partenaire : ${partner.name}`}
-                      loading="lazy"
-                      decoding="async"
-                      className="max-h-full max-w-full object-cover rounded-lg filter grayscale contrast-125 opacity-70 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
-                      referrerPolicy="no-referrer"
-                    />
-
-                    {/* Hover Glow Border Effect */}
-                    <div className="absolute inset-0 rounded-xl border-2 border-transparent group-hover:border-emerald-600/30 dark:group-hover:border-amber-400/30 transition-colors pointer-events-none" />
+                    <div className="text-center px-2">
+                      <div className="text-lg font-extrabold tracking-tight text-emerald-950 dark:text-emerald-300 leading-none">
+                        {partner.acronym}
+                      </div>
+                      <div className="mt-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-snug line-clamp-3">
+                        {partner.name}
+                      </div>
+                    </div>
                   </div>
 
                   {/* Partner Name & Scope */}

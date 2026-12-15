@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageCircle, X, Send, User, Sparkles, Phone, Mail, FileText, CheckCircle2 } from 'lucide-react';
+import { MessageCircle, X, Send, Sparkles } from 'lucide-react';
 import { COMMON_FAQ_RESPONSES } from '../data/craaData';
+import { CRAA_SITE } from '../data/site';
 
 interface Message {
   id: string;
@@ -57,7 +58,7 @@ export const AIAssistantWidget: React.FC<{ onOpenAnalysisModal: () => void }> = 
     // Simulate smart CRAA expert response
     setTimeout(() => {
       const lower = userText.toLowerCase();
-      let responseText = "Pour toute question technique spécifique, vous pouvez joindre directement le secrétariat technique du CRAA à contact@craa.cd ou au +243 (0) 997 000 000.";
+      let responseText = `Pour toute question technique spécifique, vous pouvez joindre directement le secrétariat technique du CRAA à ${CRAA_SITE.email} ou au ${CRAA_SITE.phoneDisplay}.`;
 
       for (const faq of COMMON_FAQ_RESPONSES) {
         if (faq.keywords.some((kw) => lower.includes(kw))) {

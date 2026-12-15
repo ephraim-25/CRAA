@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { Wheat, Layers, HeartPulse, Apple, Check, ArrowRight, Lightbulb, Users, Target } from 'lucide-react';
+import { Wheat, Layers, HeartPulse, Apple, Check, Lightbulb, Users, Target } from 'lucide-react';
 import { motion } from 'motion/react';
 import { CRAA_RESEARCH_POLES } from '../data/craaData';
-import { ResearchPole } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 
 const poleIcons: Record<string, React.ReactNode> = {

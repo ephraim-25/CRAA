@@ -7,8 +7,6 @@ import {
   AlertTriangle,
   Download,
   X,
-  FileCheck,
-  Sparkles,
 } from 'lucide-react';
 
 export type ToastType = 'success' | 'info' | 'warning' | 'error' | 'download';

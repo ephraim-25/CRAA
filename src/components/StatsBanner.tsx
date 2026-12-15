@@ -1,5 +1,4 @@
 import React from 'react';
-import { Award, FlaskConical, Lightbulb, Building2, TrendingUp } from 'lucide-react';
 import { motion } from 'motion/react';
 import { CRAA_STATS } from '../data/craaData';
 import { useLanguage } from '../context/LanguageContext';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Check, ShieldCheck, ArrowRight, Download, FlaskConical } from 'lucide-react';
+import { X, Check, ArrowRight } from 'lucide-react';
 
 interface PricingModalProps {
   isOpen: boolean;

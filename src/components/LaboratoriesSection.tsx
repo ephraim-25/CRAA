@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Microscope, TestTube2, Sparkles, ShieldCheck, ArrowRight, CheckCircle, Clock, Award, Info, FlaskConical, ChevronRight } from 'lucide-react';
+import { Microscope, TestTube2, Sparkles, ShieldCheck, ArrowRight, CheckCircle, Clock, Award, FlaskConical } from 'lucide-react';
 import { motion } from 'motion/react';
 import { CRAA_LABORATORIES } from '../data/craaData';
 import { Laboratory } from '../types';
@@ -21,7 +21,7 @@ export const LaboratoriesSection: React.FC<LaboratoriesSectionProps> = ({
   onSelectLaboratory,
   onOpenAnalysisModal,
 }) => {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const [filter, setFilter] = useState<'all' | 'analyses' | 'rd'>('all');
 
   const filteredLabs = CRAA_LABORATORIES.filter((lab) => {

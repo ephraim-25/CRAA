@@ -5,14 +5,6 @@ import {
   Download,
   FileText,
   CheckCircle2,
-  Building,
-  Microscope,
-  ShieldCheck,
-  Award,
-  Phone,
-  Mail,
-  MapPin,
-  ExternalLink,
   Sparkles,
   Printer
 } from 'lucide-react';
@@ -212,7 +204,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({
                     <p className="text-xs text-slate-600 dark:text-slate-400">
                       <strong>Direction Générale :</strong> Prof. Olivier BOMOLO<br />
                       <strong>Siège :</strong> Lubumbashi, Province du Haut-Katanga<br />
-                      <strong>Accréditations :</strong> Conformité ISO 17025 / Partenariat OCC
+                      <strong>Accréditation :</strong> Démarche en cours (ISO 17025 / OCC)
                     </p>
                   </div>
                 </div>

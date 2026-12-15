@@ -5,10 +5,6 @@ export interface SlideItem {
   subtitle: string;
   description: string;
   image: string;
-  primaryBtnText: string;
-  primaryBtnAction: string;
-  secondaryBtnText: string;
-  secondaryBtnAction: string;
 }
 
 export interface StatItem {
@@ -89,26 +85,6 @@ export interface NewsArticle {
   tags: string[];
   tagsEn: string[];
   highlight?: boolean;
-}
-
-export interface SocialPost {
-  id: string;
-  platform: 'twitter' | 'linkedin' | 'communique';
-  handle: string;
-  authorName: string;
-  avatar: string;
-  badgeOfficial: boolean;
-  date: string;
-  dateEn: string;
-  content: string;
-  contentEn: string;
-  image?: string;
-  tags: string[];
-  likes: number;
-  reposts: number;
-  comments: number;
-  officialRef?: string;
-  url: string;
 }
 
 export interface Partner {

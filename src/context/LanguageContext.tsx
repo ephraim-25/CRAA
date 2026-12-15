@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
+import { CRAA_SITE } from '../data/site';
 
 export type Language = 'fr' | 'en';
 
@@ -179,8 +180,8 @@ export const translationsData: Record<Language, Translations> = {
   fr: {
     topBar: {
       tutelage: "Sous la tutelle du Ministère de l'ESURSI",
-      phone: '+243 81 234 5678 / +243 99 700 0000',
-      email: 'contact@craa-rdc.org',
+      phone: CRAA_SITE.phoneDisplay,
+      email: CRAA_SITE.email,
       location: 'Lubumbashi & Kinshasa, RDC',
       langFr: 'FR',
       langEn: 'EN',
@@ -204,7 +205,7 @@ export const translationsData: Record<Language, Translations> = {
     hero: {
       slide1Tag: 'Centre National de Référence',
       slide1Title: 'L’Excellence Scientifique au Service de la Sécurité Alimentaire',
-      slide1Subtitle: 'Analyses de pointe, microbiologie et contrôle qualité aux normes internationales (ISO 17025).',
+      slide1Subtitle: 'Analyses de pointe, microbiologie et contrôle qualité selon les référentiels internationaux.',
       slide1Desc: 'Le CRAA garantit la salubrité des denrées, certifie la conformité des productions locales et accompagne les industriels congolais.',
       slide2Tag: 'Valorisation & Substitution des Importations',
       slide2Title: 'Recherche & Innovation pour les PME & Industries',
@@ -222,14 +223,14 @@ export const translationsData: Record<Language, Translations> = {
       secondaryBtn3: 'Consulter nos Publications',
     },
     stats: {
-      stat1Label: 'Échantillons Analysés / An',
-      stat1Desc: 'Contrôles microbiologiques, physico-chimiques et toxicologiques rigoureux',
-      stat2Label: 'Laboratoires Spécialisés',
-      stat2Desc: 'Microbiologie, Physico-Chimie, HPLC, Technologie Céréalière & Eaux',
-      stat3Label: 'Chercheurs & Ingénieurs',
-      stat3Desc: 'Docteurs en sciences agroalimentaires, biochimistes et technologues',
-      stat4Label: 'Entreprises & PME Accompagnées',
-      stat4Desc: 'Minoteries, boulangeries, brasseries, coopératives et fermes agropastorales',
+      stat1Label: "Ans d'Expertise",
+      stat1Desc: 'Pionnier de la recherche agroalimentaire en RDC',
+      stat2Label: 'Analyses Certifiées / An',
+      stat2Desc: 'Échantillons testés sous protocoles stricts de contrôle qualité',
+      stat3Label: 'Brevets & Formulations',
+      stat3Desc: 'Technologies et procédés de panification développés',
+      stat4Label: 'PME & Coopératives',
+      stat4Desc: 'Entreprises accompagnées vers la certification et la mise en marché',
     },
     director: {
       badge: 'Direction Générale',
@@ -239,7 +240,7 @@ export const translationsData: Record<Language, Translations> = {
       p1: 'Le Centre de Recherche en Agro-Alimentaire (CRAA) s’affirme aujourd’hui comme le pilier scientifique incontournable de la souveraineté alimentaire et de l’innovation agro-industrielle en République Démocratique du Congo.',
       p2: 'Pleinement aligné sur les orientations stratégiques du Ministère de l’ESURSI (Enseignement Supérieur, Universitaire, Recherche Scientifique et Innovation) et la vision du Gouvernement, le CRAA mobilise ses laboratoires de pointe et ses chercheurs pour accompagner les minoteries, boulangeries, coopératives agricoles et transformateurs vers la certification et la compétitivité.',
       p3: 'La substitution des importations par des farines locales panifiables (Manioc HQCF, Maïs, Soja), la valorisation des innovations de laboratoire et l’éradication des risques de mycotoxines constituent nos priorités d’action immédiates.',
-      pillar1: 'Analyses accréditées & Contrôle OCC',
+      pillar1: 'Analyses accréditables & Contrôle OCC',
       pillar2: 'Transfert technologique vers les PME',
       pillar3: 'Valorisation des cultures locales',
       pillar4: 'Formation continue des cadres techniques',
@@ -310,13 +311,13 @@ export const translationsData: Record<Language, Translations> = {
       badge: 'Document Officiel Téléchargeable',
       title: 'Brochure Institutionnelle & Guide Analytique CRAA',
       desc: 'Téléchargez le dossier de présentation officiel : nos 4 plateformes d’analyses, équipements de pointe, protocoles d’échantillonnage et grille tarifaire indicative.',
-      downloadBtn: 'Télécharger la Brochure PDF (4.8 Mo)',
+      downloadBtn: 'Télécharger la Brochure PDF',
       previewBtn: 'Consulter la Brochure en Ligne',
       modalTitle: 'Brochure Institutionnelle du CRAA (RDC)',
-      pages: '28 Pages A4 couleur',
-      size: 'Format PDF • 4.8 Mo',
+      pages: '2 pages A4',
+      size: 'Format PDF',
       format: 'Édition Officielle 2026',
-      summary: 'Dossier complet comprenant le mot du DG, les accréditations ISO 17025 / OCC, les fiches techniques des laboratoires et les procédures de soumission d’échantillons.',
+      summary: 'Dossier complet comprenant le mot du DG, la démarche d’accréditation (ISO 17025 / OCC), les fiches techniques des laboratoires et les procédures de soumission d’échantillons.',
       successMsg: 'Votre téléchargement a débuté avec succès !',
       closeBtn: 'Fermer',
     },
@@ -351,8 +352,8 @@ export const translationsData: Record<Language, Translations> = {
   en: {
     topBar: {
       tutelage: 'Under the Oversight of the Ministry of ESURSI',
-      phone: '+243 81 234 5678 / +243 99 700 0000',
-      email: 'contact@craa-rdc.org',
+      phone: CRAA_SITE.phoneDisplay,
+      email: CRAA_SITE.email,
       location: 'Lubumbashi & Kinshasa, DR Congo',
       langFr: 'FR',
       langEn: 'EN',
@@ -376,7 +377,7 @@ export const translationsData: Record<Language, Translations> = {
     hero: {
       slide1Tag: 'National Reference Center',
       slide1Title: 'Scientific Excellence Dedicated to Food Safety',
-      slide1Subtitle: 'Cutting-edge testing, microbiology, and quality control meeting international standards (ISO 17025).',
+      slide1Subtitle: 'Cutting-edge testing, microbiology, and quality control under international frameworks.',
       slide1Desc: 'CRAA certifies local food safety, inspects domestic production compliance, and empowers Congolese agri-food industries.',
       slide2Tag: 'Value Creation & Import Substitution',
       slide2Title: 'Research & Innovation for SMEs & Industries',
@@ -394,14 +395,14 @@ export const translationsData: Record<Language, Translations> = {
       secondaryBtn3: 'Read Publications',
     },
     stats: {
-      stat1Label: 'Samples Tested / Year',
-      stat1Desc: 'Rigorous microbiological, physico-chemical, and toxicological inspections',
-      stat2Label: 'Specialized Laboratories',
-      stat2Desc: 'Microbiology, Physico-Chemistry, HPLC, Cereal Processing & Water Testing',
-      stat3Label: 'Researchers & Engineers',
-      stat3Desc: 'Ph.Ds in food science, bio-chemists, and certified laboratory technologists',
-      stat4Label: 'Enterprises & SMEs Supported',
-      stat4Desc: 'Flour mills, bakeries, beverage plants, agricultural cooperatives, and agro-farms',
+      stat1Label: 'Years of Expertise',
+      stat1Desc: 'Pioneer of agri-food research in DR Congo',
+      stat2Label: 'Certified Analyses / Year',
+      stat2Desc: 'Samples tested under strict quality control protocols',
+      stat3Label: 'Patents & Formulations',
+      stat3Desc: 'Technologies and baking processes developed',
+      stat4Label: 'SMEs & Cooperatives',
+      stat4Desc: 'Enterprises supported toward certification and market access',
     },
     director: {
       badge: 'Executive Direction',
@@ -411,7 +412,7 @@ export const translationsData: Record<Language, Translations> = {
       p1: 'The Food and Agricultural Research Center (CRAA) stands today as a central scientific pillar for food security, research excellence, and agro-industrial innovation across the Democratic Republic of the Congo.',
       p2: 'In full strategic alignment with the directives of the Ministry of ESURSI (Higher Education, University, Scientific Research and Innovation) and the Government’s vision, CRAA leverages state-of-the-art laboratories and renowned research fellows to empower flour mills, bakeries, agricultural cooperatives, and food processors toward national certification and regional competitiveness.',
       p3: 'Import substitution through local flour formulations (HQCF Cassava, Maize, Soy), university research valorization, and aflatoxin risk eradication represent our foremost priorities.',
-      pillar1: 'Accredited Testing & OCC Compliance',
+      pillar1: 'Accreditation-Ready Testing & OCC Compliance',
       pillar2: 'Technology Transfer to SMEs',
       pillar3: 'Local Crop Value Creation',
       pillar4: 'Technical Capacity Building',
@@ -482,13 +483,13 @@ export const translationsData: Record<Language, Translations> = {
       badge: 'Downloadable Official Document',
       title: 'CRAA Institutional Brochure & Analytical Guide',
       desc: 'Download our official presentation dossier: our 4 analytical platforms, state-of-the-art instruments, sampling guidelines, and standard price sheet.',
-      downloadBtn: 'Download PDF Brochure (4.8 MB)',
+      downloadBtn: 'Download PDF Brochure',
       previewBtn: 'View Brochure Online',
       modalTitle: 'CRAA Institutional Brochure (DRC)',
-      pages: '28 Pages Full Color A4',
-      size: 'PDF Format • 4.8 MB',
+      pages: '2 Pages A4',
+      size: 'PDF Format',
       format: 'Official 2026 Edition',
-      summary: 'Comprehensive guide including DG address, ISO 17025 / OCC certifications, laboratory fact sheets, and analytical sample submission guidelines.',
+      summary: 'Comprehensive guide including DG address, the ISO 17025 / OCC accreditation pathway, laboratory fact sheets, and analytical sample submission guidelines.',
       successMsg: 'Your download has started successfully!',
       closeBtn: 'Close',
     },
@@ -497,7 +498,7 @@ export const translationsData: Record<Language, Translations> = {
       aboutDesc: 'The Food and Agricultural Research Center (CRAA) is the premier national scientific institution dedicated to food safety testing, laboratory analytics, nutritional innovation, and agri-industry development in DR Congo.',
       tutelage: 'Under the Authority of the Ministry of ESURSI',
       brochureCtaTitle: '2026 Institutional Brochure',
-      brochureCtaDesc: 'Explore all our testing capabilities, accreditation standards, and services in our printable official brochure.',
+      brochureCtaDesc: 'Explore all our testing capabilities, accreditation pathway, and services in our printable official brochure.',
       brochureCtaBtn: 'Download Brochure (PDF)',
       newsletterTitle: 'Scientific Newsletter & Regulatory Watch',
       newsletterDesc: 'Receive our quarterly research bulletins, food safety regulatory alerts, and invitations to CRAA scientific symposiums.',
@@ -541,7 +542,7 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
       if (metaDesc) {
         metaDesc.setAttribute(
           'content',
-          'Official Scientific Research Institution in the DRC: Accredited microbiological and physico-chemical analysis, food safety testing, R&D innovation, and tech transfer.'
+          'Official Scientific Research Institution in the DRC: accreditation-ready microbiological and physico-chemical analysis, food safety testing, R&D innovation, and tech transfer.'
         );
       }
     } else {
@@ -550,7 +551,7 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
       if (metaDesc) {
         metaDesc.setAttribute(
           'content',
-          'Établissement public d\'excellence scientifique en RDC : Analyses microbiologiques et physico-chimiques accréditées, contrôle qualité des denrées, recherche & innovation agroalimentaire, transfert technologique et formation.'
+          'Établissement public d\'excellence scientifique en RDC : Analyses microbiologiques et physico-chimiques accréditables, contrôle qualité des denrées, recherche & innovation agroalimentaire, transfert technologique et formation.'
         );
       }
     }

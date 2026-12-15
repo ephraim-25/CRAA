@@ -12,19 +12,15 @@ import {
   Minimize2,
   Volume2,
   VolumeX,
-  Settings,
-  Sparkles,
   Tv,
-  Film,
-  RotateCcw,
   Printer,
-  FileText,
 } from 'lucide-react';
 import { MediaItem } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { useSeo } from '../hooks/useSeo';
 import { useToast } from '../context/ToastContext';
 import { generateArticlePdf } from '../utils/pdfGenerator';
+import { CRAA_SITE } from '../data/site';
 
 interface MediaModalProps {
   media: MediaItem | null;
@@ -45,7 +41,7 @@ export const MediaModal: React.FC<MediaModalProps> = ({ media, onClose }) => {
   useSeo({
     title: media ? `${media.title} | Vidéothèque & Médias CRAA RDC` : undefined,
     description: media ? media.description : undefined,
-    canonical: media ? `https://craa.cd/#media-${media.id}` : undefined,
+    canonical: media ? `${CRAA_SITE.url}/#media-${media.id}` : undefined,
     ogImage: media?.thumbnail,
     ogType: 'video.other',
   });
@@ -337,9 +333,9 @@ export const MediaModal: React.FC<MediaModalProps> = ({ media, onClose }) => {
                   <Download className="w-4 h-4" />
                   <span>{language === 'en' ? 'Download PDF' : 'Télécharger le PDF'} ({media.fileSize})</span>
                 </button>
-              ) : (
+              ) : media.type === 'video' && media.videoUrl ? (
                 <a
-                  href="https://youtube.com"
+                  href={media.videoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-semibold px-5 py-2 rounded-xl transition-colors inline-flex items-center space-x-2 shadow-sm cursor-pointer"
@@ -347,7 +343,7 @@ export const MediaModal: React.FC<MediaModalProps> = ({ media, onClose }) => {
                   <span>{language === 'en' ? 'Watch on YouTube' : 'Ouvrir sur YouTube'}</span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
-              )}
+              ) : null}
             </div>
           </div>
         </div>

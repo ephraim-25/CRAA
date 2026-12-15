@@ -4,6 +4,7 @@ import {
   CRAA_NEWS,
   CRAA_MEDIA,
 } from '../data/craaData';
+import { CRAA_SITE } from '../data/site';
 
 export interface SitemapEntry {
   url: string;
@@ -19,7 +20,7 @@ export interface SitemapEntry {
  * from the live dataset (laboratories, research poles, articles, media, sections).
  */
 export function getDynamicSitemapEntries(): SitemapEntry[] {
-  const baseUrl = 'https://craa.cd';
+  const baseUrl = CRAA_SITE.url;
   const today = new Date().toISOString().split('T')[0];
 
   const staticSections: SitemapEntry[] = [
@@ -60,7 +61,7 @@ export function getDynamicSitemapEntries(): SitemapEntry[] {
       lastMod: today,
       changeFreq: 'weekly',
       priority: 0.75,
-      title: 'Vidéothèque & Bulletins CRAA',
+      title: 'Publications & Médias CRAA',
       category: 'Médias',
     },
     {
@@ -70,14 +71,6 @@ export function getDynamicSitemapEntries(): SitemapEntry[] {
       priority: 0.75,
       title: 'Partenaires Institutionnels, Tutelle ESURSI & OCC',
       category: 'Partenariats',
-    },
-    {
-      url: `${baseUrl}/#flux-social`,
-      lastMod: today,
-      changeFreq: 'daily',
-      priority: 0.7,
-      title: 'Flux Social & Déclarations Officielles',
-      category: 'Communication',
     },
     {
       url: `${baseUrl}/#citations`,

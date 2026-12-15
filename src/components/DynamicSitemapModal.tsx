@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   X,
-  Map,
   ExternalLink,
   Download,
   Copy,
@@ -9,11 +8,11 @@ import {
   Search,
   Layers,
   Sparkles,
-  ArrowRight,
   Compass,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { getDynamicSitemapEntries, generateDynamicSitemapXml, SitemapEntry } from '../utils/sitemapGenerator';
+import { getDynamicSitemapEntries, generateDynamicSitemapXml } from '../utils/sitemapGenerator';
+import { CRAA_SITE } from '../data/site';
 
 interface DynamicSitemapModalProps {
   isOpen: boolean;
@@ -204,7 +203,7 @@ export const DynamicSitemapModal: React.FC<DynamicSitemapModalProps> = ({ isOpen
                       </span>
                       <span className="capitalize">{item.changeFreq}</span>
                       <a
-                        href={item.url.replace('https://craa.cd', '')}
+                        href={item.url.replace(CRAA_SITE.url, '')}
                         onClick={onClose}
                         className="p-1 rounded-md text-slate-400 hover:text-emerald-700 dark:hover:text-amber-400 transition-colors"
                         title="Visiter"

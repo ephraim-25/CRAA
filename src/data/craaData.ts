@@ -1,4 +1,5 @@
-import { SlideItem, StatItem, Laboratory, ResearchPole, MediaItem, QuoteItem, NewsArticle, SocialPost, Partner } from '../types';
+import { SlideItem, StatItem, Laboratory, ResearchPole, MediaItem, QuoteItem, NewsArticle, Partner } from '../types';
+import { CRAA_SITE } from './site';
 
 export const CRAA_SLIDES: SlideItem[] = [
   {
@@ -8,10 +9,6 @@ export const CRAA_SLIDES: SlideItem[] = [
     subtitle: 'Centre de Référence National en Analyses & Recherche Agro-Industrielle',
     description: 'Le CRAA déploie des laboratoires de pointe à Lubumbashi pour garantir la conformité sanitaire, la qualité nutritionnelle et la valorisation des matières premières locales en République Démocratique du Congo.',
     image: 'https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=1920&q=80&fm=webp',
-    primaryBtnText: 'Explorer nos Laboratoires',
-    primaryBtnAction: '#laboratoires',
-    secondaryBtnText: 'Demander une Analyse',
-    secondaryBtnAction: 'open-modal',
   },
   {
     id: 'slide-2',
@@ -20,10 +17,6 @@ export const CRAA_SLIDES: SlideItem[] = [
     subtitle: 'Normes Internationales, Contrôle Sanitaire & Conformité Marché',
     description: 'Bénéficiez d’analyses physico-chimiques et microbiologiques certifiées pour positionner vos produits transformés sur les marchés nationaux et régionaux (SADC, ZLECAF).',
     image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1920&q=80&fm=webp',
-    primaryBtnText: 'Découvrir nos Services',
-    primaryBtnAction: '#services',
-    secondaryBtnText: 'Grille Tarifaire',
-    secondaryBtnAction: 'open-pricing',
   },
   {
     id: 'slide-3',
@@ -32,18 +25,14 @@ export const CRAA_SLIDES: SlideItem[] = [
     subtitle: 'Farines Composites, Fortification Nutritionnelle & Valorisation Post-Récolte',
     description: 'Du manioc panifiable HQCF au maïs enrichi et aux légumineuses du Katanga, le CRAA transforme les résultats de laboratoire en opportunités économiques durables.',
     image: 'https://images.unsplash.com/photo-1595278069441-2cf29f8005a4?auto=format&fit=crop&w=1920&q=80&fm=webp',
-    primaryBtnText: 'Pôles de Recherche',
-    primaryBtnAction: '#recherche',
-    secondaryBtnText: 'Consulter les Publications',
-    secondaryBtnAction: '#medias',
   },
 ];
 
 export const CRAA_STATS: StatItem[] = [
   {
     id: 'stat-1',
-    value: '+50 Ans',
-    label: "D'Expertise Scientifique",
+    value: '+50',
+    label: "Ans d'Expertise",
     description: "Pionnier de la recherche agroalimentaire en RDC depuis 1974",
     iconName: 'Award',
   },
@@ -216,41 +205,8 @@ export const CRAA_RESEARCH_POLES: ResearchPole[] = [
   },
 ];
 
+// Vidéos et bulletins masqués : en attente des vrais liens/fichiers officiels.
 export const CRAA_MEDIA: MediaItem[] = [
-  {
-    id: 'media-1',
-    type: 'video',
-    title: 'Intervention au 2ème Forum du Génie Scientifique Congolais',
-    category: 'Événement Officiel',
-    date: '15 Novembre 2025',
-    duration: '14:20 min',
-    thumbnail: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80&fm=webp',
-    videoUrl: 'https://www.youtube.com/watch?v=mock-craa-forum',
-    description: 'Le Professeur Olivier BOMOLO présente les percées du CRAA sur l’incorporation de la farine de manioc dans la panification devant le Chef de l’État et la communauté scientifique.',
-  },
-  {
-    id: 'media-2',
-    type: 'video',
-    title: 'Reportage RTNC : Immersion dans les laboratoires ultra-modernes du CRAA Lubumbashi',
-    category: 'Reportage Télévisé',
-    date: '28 Janvier 2026',
-    duration: '09:45 min',
-    thumbnail: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80&fm=webp',
-    videoUrl: 'https://www.youtube.com/watch?v=mock-craa-rtnc',
-    description: 'Découverte des équipements d’analyse de pointe acquis pour le contrôle sanitaire des aliments et la certification des produits locaux.',
-  },
-  {
-    id: 'media-3',
-    type: 'bulletin',
-    title: 'Bulletin Scientifique CRAA - Vol. 38 : Normes et Teneur en Mycotoxines',
-    category: 'Publication Scientifique',
-    date: 'Février 2026',
-    readTime: 'PDF - 32 pages',
-    fileSize: '4.8 Mo',
-    thumbnail: 'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=800&q=80&fm=webp',
-    downloadUrl: '#download-bulletin-38',
-    description: 'Étude approfondie sur la prévalence des aflatoxines dans le maïs commercialisé au Haut-Katanga et recommandations pour le stockage.',
-  },
   {
     id: 'media-4',
     type: 'article',
@@ -305,19 +261,19 @@ export const CRAA_NEWS: NewsArticle[] = [
     summary: 'Mise en service d’une nouvelle plateforme d’absorption atomique haute précision pour quantifier les traces de plomb, cadmium et arsenic dans les aliments et les eaux de consommation.',
     summaryEn: 'Commissioning of a brand-new high-precision atomic absorption spectrometer platform to quantify lead, cadmium, and arsenic traces in food matrices and drinking water.',
     content: [
-      'Le laboratoire de Physico-Chimie & Minéraux du CRAA a finalisé l’installation et l’étalonnage d’un spectromètre d’absorption atomique (AAS) de dernière génération, répondant aux exigences strictes de la norme ISO 17025.',
+      'Le laboratoire de Physico-Chimie & Minéraux du CRAA a finalisé l’installation et l’étalonnage d’un spectromètre d’absorption atomique (AAS) de dernière génération, dans le cadre de sa démarche d’accréditation selon les référentiels internationaux.',
       'Cet équipement de pointe renforce les capacités de contrôle des denrées issues des bassins miniers et maraîchers du Katanga, garantissant des certificats d’analyse incontestables pour les industriels et l’exportation.',
       'Les techniciens et chimistes du CRAA ont bénéficié d’une formation avancée sur la validation des méthodes métrologiques appliquées aux matrices complexes.',
     ],
     contentEn: [
-      'The CRAA Physico-Chemistry & Minerals Laboratory finalized the installation and calibration of a state-of-the-art atomic absorption spectrometer (AAS), adhering to strict ISO 17025 compliance standards.',
+      'The CRAA Physico-Chemistry & Minerals Laboratory finalized the installation and calibration of a state-of-the-art atomic absorption spectrometer (AAS), as part of its accreditation pathway under international frameworks.',
       'This advanced instrument elevates inspection capabilities for food products from mining and peri-urban farming zones in Katanga, guaranteeing undeniable test certificates for domestic industries and export clearance.',
       'CRAA chemists and laboratory technicians underwent specialized metrological calibration training on complex food matrices.',
     ],
     image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80&fm=webp',
     author: 'Département Physico-Chimie Analytique',
-    tags: ['Spectrométrie', 'Métaux Lourds', 'ISO 17025', 'Qualité Sanitaire'],
-    tagsEn: ['Spectrometry', 'Heavy Metals', 'ISO 17025', 'Sanitary Quality'],
+    tags: ['Spectrométrie', 'Métaux Lourds', 'Accréditation', 'Qualité Sanitaire'],
+    tagsEn: ['Spectrometry', 'Heavy Metals', 'Accreditation', 'Sanitary Quality'],
   },
   {
     id: 'news-3',
@@ -395,7 +351,7 @@ export const CRAA_QUOTES: QuoteItem[] = [
     author: 'Fédération des Entreprises du Congo (FEC)',
     role: 'Chambre Agro-Industrielle',
     institution: 'Secteur Privé RDC',
-    quote: 'Disposer de laboratoires accrédités à Lubumbashi permet à nos industriels de certifier localement leurs productions sans devoir envoyer systématiquement leurs échantillons à l’étranger.',
+    quote: 'Disposer d’un laboratoire de référence à Lubumbashi permet à nos industriels de certifier localement leurs productions sans devoir envoyer systématiquement leurs échantillons à l’étranger.',
   },
 ];
 
@@ -422,84 +378,7 @@ export const COMMON_FAQ_RESPONSES = [
   },
   {
     keywords: ['contact', 'adresse', 'téléphone', 'email', 'localisation', 'siège'],
-    answer: "Le siège principal du CRAA est situé à Lubumbashi, Province du Haut-Katanga (RDC). Téléphone : +243 997 000 000 / +243 812 345 678. Email : contact@craa.cd / direction@craa.cd.",
-  },
-];
-
-export const CRAA_SOCIAL_POSTS: SocialPost[] = [
-  {
-    id: 'post-1',
-    platform: 'twitter',
-    handle: '@CRAA_RDC',
-    authorName: 'CRAA Officiel (R&D Agroalimentaire RDC)',
-    avatar: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=120&q=80&fm=webp',
-    badgeOfficial: true,
-    date: 'Il y a 2 heures',
-    dateEn: '2 hours ago',
-    content: '🔬 #Lubumbashi | Réception ce matin de 45 nouveaux lots de farines enrichies de la région du Katanga au laboratoire de Physico-Chimie pour analyse de conformité minérale et contrôle des mycotoxines. La sécurité sanitaire de nos populations reste notre priorité absolue ! 🇨🇩🌾',
-    contentEn: '🔬 #Lubumbashi | Reception this morning of 45 new batches of fortified flours from the Katanga region at the Physico-Chemistry laboratory for mineral compliance analysis and mycotoxin testing. The health security of our population remains our top priority! 🇨🇩🌾',
-    image: 'https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=800&q=80&fm=webp',
-    tags: ['#SécuritéAlimentaire', '#RechercheRDC', '#CRAA', '#Laboratoire'],
-    likes: 142,
-    reposts: 38,
-    comments: 19,
-    officialRef: 'CRAA-TWT-2026-084',
-    url: 'https://x.com/CRAA_RDC',
-  },
-  {
-    id: 'post-2',
-    platform: 'linkedin',
-    handle: 'Centre de Recherche en Agro-Alimentaire (CRAA)',
-    authorName: 'Direction Générale CRAA • Suivi Institutionnel',
-    avatar: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=120&q=80&fm=webp',
-    badgeOfficial: true,
-    date: 'Hier à 16:30',
-    dateEn: 'Yesterday at 4:30 PM',
-    content: '🤝 Signature d’un protocole de coopération scientifique entre le CRAA et l’Office Congolais de Contrôle (OCC). Ce partenariat stratégique permettra l’interopérabilité des résultats analytiques et accélérera l’homologation des produits des coopératives agricoles pour l’exportation dans la zone ZLECAF.',
-    contentEn: '🤝 Signing of a scientific cooperation agreement between CRAA and the Congolese Control Office (OCC). This strategic partnership will enable analytical result interoperability and accelerate the certification of agricultural cooperatives for export in the AfCFTA zone.',
-    image: 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=800&q=80&fm=webp',
-    tags: ['#InnovationAgro', '#CoopérationOCC', '#ZLECAF', '#Katanga'],
-    likes: 289,
-    reposts: 64,
-    comments: 32,
-    officialRef: 'CRAA-LKD-2026-042',
-    url: 'https://linkedin.com/company/craa-rdc',
-  },
-  {
-    id: 'post-3',
-    platform: 'communique',
-    handle: 'Secrétariat Général du CRAA',
-    authorName: 'COMMUNIQUÉ OFFICIEL N°018/CRAA/DG/2026',
-    avatar: 'https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=120&q=80&fm=webp',
-    badgeOfficial: true,
-    date: '20 Août 2026',
-    dateEn: 'Aug 20, 2026',
-    content: '📢 AVIS AUX MINOTERIES ET BOULANGERIES INDUSTRIELLES : Le CRAA informe les opérateurs économiques du déploiement de son nouveau banc d’alvéographe Chopin pour le test de force boulangère (W) des farines composées manioc-blé. Les dépôts d’échantillons sont ouverts du lundi au vendredi.',
-    contentEn: '📢 NOTICE TO INDUSTRIAL FLOUR MILLS & BAKERY PRODUCERS: CRAA informs economic operators of the deployment of its new Chopin alveograph bench for baking strength (W) testing of composite cassava-wheat flours. Sample submissions are open Monday to Friday.',
-    tags: ['#CommuniquéOfficiel', '#Alvéographe', '#Panification', '#Normes'],
-    likes: 198,
-    reposts: 72,
-    comments: 14,
-    officialRef: 'RÉF: CRAA/DG/SEC/018-2026',
-    url: '#communique',
-  },
-  {
-    id: 'post-4',
-    platform: 'twitter',
-    handle: '@Prof_OBomolo',
-    authorName: 'Professeur Olivier BOMOLO (DG CRAA)',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80&fm=webp',
-    badgeOfficial: true,
-    date: '19 Août 2026',
-    dateEn: 'Aug 19, 2026',
-    content: '« Valoriser nos racines, c’est nourrir l’avenir. Les résultats de notre programme d’enrichissement protéique des farines locales prouvent que la science congolaise a toutes les réponses aux défis de malnutrition. » Fiers des équipes du CRAA à Lubumbashi ! 🇨🇩🌱',
-    contentEn: '« Valuing our roots is nourishing the future. The results of our local flour protein fortification program demonstrate that Congolese science holds the answers to nutritional challenges. » Proud of the CRAA teams in Lubumbashi! 🇨🇩🌱',
-    tags: ['#ScienceCongolaise', '#SouverainetéAlimentaire', '#CRAA'],
-    likes: 356,
-    reposts: 91,
-    comments: 48,
-    officialRef: 'TWT-DIR-2026-019',
-    url: 'https://x.com/CRAA_RDC',
+    answer: `Le siège principal du CRAA est situé à Lubumbashi, Province du Haut-Katanga (RDC). Téléphone : ${CRAA_SITE.phoneDisplay}. Email : ${CRAA_SITE.email} / ${CRAA_SITE.directionEmail}.`,
   },
 ];
 

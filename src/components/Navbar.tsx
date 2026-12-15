@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ChevronDown, FlaskConical, FileCheck, ArrowRight, Wheat, Newspaper, FileText } from 'lucide-react';
+import { Menu, X, FlaskConical, FileText } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface NavbarProps {
@@ -32,7 +32,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAnalysisModal, onOpenBroch
     { name: t.nav.news, href: '#news' },
     { name: t.nav.media, href: '#medias' },
     { name: 'Partenaires', href: '#partenaires' },
-    { name: t.nav.social, href: '#flux-social' },
     { name: t.nav.contact, href: '#contact' },
   ];
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChevronRight, Home } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { CRAA_SITE } from '../data/site';
 
 export interface BreadcrumbItem {
   label: string;
@@ -36,7 +37,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' 
       '@type': 'ListItem',
       position: index + 1,
       name: item.label,
-      item: item.href ? `https://craa.cd/${item.href}` : 'https://craa.cd/',
+      item: item.href ? `${CRAA_SITE.url}/${item.href}` : `${CRAA_SITE.url}/`,
     })),
   };
 

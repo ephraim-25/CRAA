@@ -7,22 +7,19 @@ import {
   ShieldCheck,
   Send,
   Building,
-  Phone,
   Mail,
-  User,
   Package,
   Calendar,
   Check,
   Info,
-  Sparkles,
   Download,
   Printer,
-  FileText,
 } from 'lucide-react';
 import { AnalysisRequestFormData } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 import { generateAnalysisReceiptPdf } from '../utils/pdfGenerator';
+import { CRAA_SITE } from '../data/site';
 
 interface AnalysisRequestModalProps {
   isOpen: boolean;
@@ -61,8 +58,6 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [generatedRef, setGeneratedRef] = useState<string>('');
 
-  if (!isOpen) return null;
-
   const markTouched = (field: string) => {
     setTouched((prev) => ({ ...prev, [field]: true }));
   };
@@ -94,7 +89,7 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
     }
 
     // Phone validation (accepts DRC formats like +243..., 081..., 099...)
-    const cleanPhone = formData.phone.replace(/[\s\-\(\)\.]/g, '');
+    const cleanPhone = formData.phone.replace(/[\s().-]/g, '');
     const phoneRegex = /^(\+?\d{8,15})$/;
     if (!formData.phone.trim()) {
       errs.phone = language === 'en' ? 'Phone number / WhatsApp is required.' : 'Le numéro de téléphone / WhatsApp est obligatoire.';
@@ -171,10 +166,10 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
       setIsSubmitted(true);
 
       toast.success(
-        language === 'en' ? 'Analysis Request Submitted!' : 'Demande d’Analyse Transmise !',
+        language === 'en' ? 'Your request sheet is ready' : 'Votre fiche est prête',
         language === 'en'
-          ? `File registered under reference ${refNumber}. Confirmation sent to ${formData.email}.`
-          : `Votre dossier a été enregistré sous la référence ${refNumber}. Un accusé de réception a été préparé.`
+          ? `Reference ${refNumber}. Download the PDF or send it by email to finalize your request.`
+          : `Référence ${refNumber}. Téléchargez le PDF ou envoyez-la par email pour finaliser votre demande.`
       );
     } else {
       toast.error(
@@ -207,6 +202,53 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
   const handlePrint = () => {
     window.print();
   };
+
+  // No backend yet: the request is finalized by downloading the PDF
+  // or sending it by email to the CRAA secretariat.
+  const buildMailtoLink = () => {
+    const ref = generatedRef || 'CRAA-REC-DRAFT';
+    const analysisLines = formData.analysisTypes
+      .map((id) => {
+        const item = AVAILABLE_ANALYSES.find((a) => a.id === id);
+        return item
+          ? `- ${language === 'en' ? item.labelEn : item.label} (${item.price} USD)`
+          : `- ${id}`;
+      })
+      .join('\n');
+
+    const subject = encodeURIComponent(
+      language === 'en'
+        ? `[CRAA] Analysis request ${ref}`
+        : `[CRAA] Demande d'analyse ${ref}`
+    );
+
+    const bodyLines = [
+      language === 'en'
+        ? `Hello CRAA team,\n\nPlease find my analysis request ${ref} below.\n`
+        : `Bonjour,\n\nVeuillez trouver ci-dessous ma demande d'analyse ${ref}.\n`,
+      '',
+      `- ${language === 'en' ? 'Organization' : 'Entreprise'} : ${formData.organizationName}`,
+      `- ${language === 'en' ? 'Contact' : 'Contact'} : ${formData.contactPerson}`,
+      `- ${language === 'en' ? 'Email' : 'Email'} : ${formData.email}`,
+      `- ${language === 'en' ? 'Phone' : 'Téléphone'} : ${formData.phone}`,
+      `- ${language === 'en' ? 'Drop-off city' : 'Ville de dépôt'} : ${formData.city}`,
+      `- ${language === 'en' ? 'Product' : 'Produit'} : ${formData.productType}`,
+      `- ${language === 'en' ? 'Quantity' : 'Quantité / lots'} : ${formData.sampleQuantity}`,
+      `- ${language === 'en' ? 'Processing' : 'Traitement'} : ${formData.urgency === 'express' ? 'Express 48h' : 'Standard (3-5 days)'}`,
+      `- ${language === 'en' ? 'Estimated total' : 'Total estimé'} : ~ ${estimatedTotal} USD`,
+      '',
+      language === 'en' ? 'Requested analyses:' : 'Analyses demandées :',
+      analysisLines,
+    ];
+
+    if (formData.notes.trim()) {
+      bodyLines.push('', `${language === 'en' ? 'Notes' : 'Remarques'} : ${formData.notes}`);
+    }
+
+    return `mailto:${CRAA_SITE.email}?subject=${subject}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+  };
+
+  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
@@ -276,19 +318,19 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
                 <CheckCircle2 className="w-10 h-10" />
               </div>
               <h4 className="text-xl font-extrabold text-slate-900 dark:text-white">
-                {language === 'en' ? 'Analysis Request Successfully Submitted!' : 'Demande transmise avec succès !'}
+                {language === 'en' ? 'Your request sheet is ready' : 'Votre fiche est prête'}
               </h4>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 {language === 'en'
-                  ? 'Your pre-deposit folder has been registered under reference '
-                  : 'Votre dossier de pré-dépôt a été enregistré sous la référence '}
+                  ? 'This sheet summarizes your analysis request under reference '
+                  : 'Cette fiche récapitule votre demande d’analyse sous la référence '}
                 <strong className="text-emerald-700 dark:text-amber-400 font-mono text-base block mt-1">
                   {generatedRef || 'CRAA-REC-2026-042'}
                 </strong>
                 <span className="block mt-1">
                   {language === 'en'
-                    ? 'The CRAA technical secretariat will contact you within 24 business hours for sample reception.'
-                    : 'Le secrétariat technique du CRAA vous contactera sous 24h ouvrées pour la réception des échantillons.'}
+                    ? 'No request has been sent yet: download the PDF or send it by email to the CRAA secretariat to finalize it.'
+                    : 'Aucune demande n’a encore été envoyée : téléchargez le PDF ou envoyez-la par email au secrétariat du CRAA pour la finaliser.'}
                 </span>
               </p>
               
@@ -318,6 +360,15 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
                   <Download className="w-4 h-4" />
                   <span>{language === 'en' ? 'Download PDF Receipt Voucher' : 'Télécharger le Récépissé (PDF)'}</span>
                 </button>
+
+                <a
+                  id="send-request-email-btn"
+                  href={buildMailtoLink()}
+                  className="w-full sm:w-auto flex items-center justify-center space-x-2 bg-emerald-800 hover:bg-emerald-900 dark:bg-amber-400 dark:hover:bg-amber-300 dark:text-emerald-950 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition-all shadow-md cursor-pointer"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>{language === 'en' ? 'Send by Email' : 'Envoyer par email'}</span>
+                </a>
 
                 <button
                   id="print-receipt-btn"
@@ -349,8 +400,8 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
                 <Info className="w-4 h-4 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
                 <p>
                   {language === 'en'
-                    ? 'This interactive form allows food manufacturers, flour mills, bakeries, cooperatives and researchers to calculate exact fees and pre-register batches with real-time input verification.'
-                    : 'Ce formulaire avec validation instantanée permet aux industriels, minoteries, boulangeries, coopératives et chercheurs d’estimer leurs coûts et de pré-enregistrer leurs lots pour un traitement prioritaire.'}
+                    ? 'This form helps food manufacturers, flour mills, bakeries, cooperatives and researchers estimate costs and prepare a request sheet with real-time input verification. You will then download the PDF or send it by email to the CRAA.'
+                    : 'Ce formulaire permet aux industriels, minoteries, boulangeries, coopératives et chercheurs d’estimer leurs coûts et de préparer une fiche de demande avec validation instantanée. Vous pourrez ensuite télécharger le PDF ou l’envoyer par email au CRAA.'}
                 </p>
               </div>
 
@@ -748,7 +799,7 @@ export const AnalysisRequestModal: React.FC<AnalysisRequestModalProps> = ({ isOp
                     className="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs sm:text-sm px-6 py-2.5 rounded-xl transition-all shadow-md inline-flex items-center space-x-2 cursor-pointer hover:shadow-amber-400/20 active:scale-95"
                   >
                     <Send className="w-4 h-4 text-emerald-950" />
-                    <span>{language === 'en' ? 'Submit Analysis Order' : 'Soumettre ma Demande au CRAA'}</span>
+                    <span>{language === 'en' ? 'Prepare My Request Sheet' : 'Préparer ma fiche de demande'}</span>
                   </button>
                 </div>
               </div>
